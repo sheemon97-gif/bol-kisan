@@ -2,639 +2,382 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Bol Kisan – Prototype Architecture</title>
+<title>Bol Kisan – Prototype Architecture Deck</title>
+<!--
+  Pitch deck, 16:9 landscape. Every key point is written as real text (no diagrams drawn as
+  images or SVG), because the jury reads the words in the deck, not the pictures.
+  Render to PDF with Chrome headless: --print-to-pdf --no-pdf-header-footer.
+-->
 <style>
-  @page { size: A4; margin: 0; }
+  @page { size: 1280px 720px; margin: 0; }
   :root{
     --green:#1f8a4c; --green-d:#0f5a30; --green-l:#e3f5ea;
-    --saffron:#f39a1e; --saffron-l:#fff1dc;
+    --saffron:#f39a1e; --saffron-d:#a85f00; --saffron-l:#fff1dc;
     --teal:#0f8b8d; --teal-l:#dff3f3;
     --indigo:#4a4fc4; --indigo-l:#e8e9fb;
-    --red:#d64545; --red-l:#fde6e6;
+    --red:#d64545; --red-d:#8e1f1f; --red-l:#fde6e6;
     --plum:#9b3fa8; --plum-l:#f6e6f8;
     --sky:#2a86d6; --sky-l:#e2f0fc;
+    --rust:#b8460c;
     --ink:#1d2a24; --muted:#5b6b63; --line:#d5dfd9; --paper:#fbfdfb;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:#fff}
-  body{font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,"Kohinoor Devanagari","Kohinoor Bangla","Noto Sans Oriya","Oriya Sangam MN",sans-serif;color:var(--ink);font-size:10.4pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:var(--paper)}
-  .page:last-child{page-break-after:auto}
-  .band{height:30mm;padding:9mm 14mm 0;color:#fff;position:relative}
-  .band .kicker{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
-  .band h2{font-size:21pt;font-weight:700;letter-spacing:-.01em;margin-top:1mm}
-  .band .num{position:absolute;right:14mm;top:8mm;font-size:34pt;font-weight:800;opacity:.25}
-  .body{padding:7mm 14mm 0}
-  .foot{position:absolute;bottom:7mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
-  p.lead{font-size:11pt;color:#33433b;margin-bottom:4mm}
-  h3{font-size:12.5pt;margin:4mm 0 2mm;color:var(--green-d)}
-  .muted{color:var(--muted)}
-  code,.mono{font-family:"SF Mono",Menlo,monospace;font-size:8.4pt;background:#eef3f0;padding:0 1.2mm;border-radius:1mm}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
-  .card{background:#fff;border:1px solid var(--line);border-radius:3mm;padding:3.5mm 4mm}
-  .pill{display:inline-block;font-size:7.6pt;font-weight:700;padding:.6mm 2.2mm;border-radius:10mm;color:#fff;letter-spacing:.02em}
-  table{border-collapse:collapse;width:100%;font-size:9pt}
-  th{background:var(--green-d);color:#fff;text-align:left;padding:2mm 2.5mm;font-weight:600}
-  td{padding:1.8mm 2.5mm;border-bottom:1px solid var(--line);vertical-align:top;background:#fff}
+  body{font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,"Kohinoor Devanagari","Kohinoor Bangla","Noto Sans Oriya","Oriya Sangam MN",sans-serif;color:var(--ink);font-size:17px;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide{width:1280px;height:720px;position:relative;overflow:hidden;page-break-after:always;background:var(--paper);padding:0 56px}
+  .slide:last-child{page-break-after:auto}
+  .top{display:flex;align-items:flex-end;justify-content:space-between;padding-top:34px;padding-bottom:14px;border-bottom:3px solid var(--c,var(--green))}
+  .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--c,var(--green))}
+  h2{font-size:34px;line-height:1.1;letter-spacing:-.01em;margin-top:4px}
+  .num{font-size:15px;font-weight:700;color:var(--muted)}
+  .main{padding-top:20px}
+  .take{font-size:19px;color:#2f3e36;margin-bottom:16px}
+  .take b{color:var(--ink)}
+  .foot{position:absolute;bottom:18px;left:56px;right:56px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  code{font-family:"SF Mono",Menlo,monospace;font-size:.86em;background:#eaf1ed;padding:1px 5px;border-radius:4px}
+  .cols{display:grid;gap:18px}
+  .c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c6{grid-template-columns:repeat(6,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:5px solid var(--c,var(--green))}
+  .card h3{font-size:18px;margin-bottom:6px;color:var(--c,var(--green-d))}
+  .card p,.card li{font-size:15px;line-height:1.38}
+  .card ul{padding-left:18px} .card li{margin:3px 0}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c,var(--green));border-radius:20px;padding:2px 10px;margin-bottom:6px}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th{background:var(--c,var(--green-d));color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+  td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;background:#fff}
   tr:nth-child(even) td{background:#f5faf7}
-  ul.tight{padding-left:4.5mm} ul.tight li{margin:.6mm 0}
-  .callout{border-left:4px solid var(--saffron);background:var(--saffron-l);padding:3mm 4mm;border-radius:0 2mm 2mm 0;font-size:9.6pt}
-  .callout.green{border-color:var(--green);background:var(--green-l)}
-  .callout.red{border-color:var(--red);background:var(--red-l)}
-
-  /* cover */
-  .cover{background:linear-gradient(160deg,#0f5a30 0%,#1f8a4c 45%,#f39a1e 130%);color:#fff}
-  .cover .inner{padding:24mm 18mm 0}
-  .cover .logo{width:24mm;height:24mm;border-radius:6mm;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15mm;box-shadow:0 3mm 8mm rgba(0,0,0,.2)}
-  .cover h1{font-size:46pt;line-height:1;margin-top:10mm;letter-spacing:-.02em}
-  .cover .sub{font-size:16pt;opacity:.95;margin-top:3mm;font-weight:500}
-  .cover .scripts{font-size:15pt;margin-top:6mm;opacity:.95;letter-spacing:.02em}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:14mm}
-  .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:4mm;padding:4mm}
-  .stat b{display:block;font-size:24pt;line-height:1.05}
-  .stat span{font-size:9pt;opacity:.92}
-  .cover .bottom{position:absolute;bottom:16mm;left:18mm;right:18mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:9pt;opacity:.9}
-  .chips{display:flex;flex-wrap:wrap;gap:2mm;margin-top:8mm}
-  .chips span{background:#fff;color:var(--green-d);border-radius:10mm;padding:1.2mm 3.5mm;font-size:9pt;font-weight:600}
-
-  /* architecture layers */
-  .layer{border-radius:3.5mm;padding:3mm 4mm;margin-bottom:0;position:relative}
-  .layer .lt{font-size:8pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.8mm}
-  .boxes{display:flex;gap:2.5mm;flex-wrap:wrap}
-  .bx{flex:1;min-width:0;background:#fff;border-radius:2.4mm;padding:2.2mm 2.6mm;font-size:8.6pt;line-height:1.3;border:1px solid rgba(0,0,0,.06);box-shadow:0 .5mm 1.2mm rgba(0,0,0,.05)}
-  .bx b{display:block;font-size:9.2pt;margin-bottom:.5mm;overflow-wrap:anywhere}
-  .bx small{color:var(--muted);font-size:7.6pt}
-  .arrow{height:7mm;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:8pt;gap:2mm}
-  .arrow:before{content:"";width:0;height:0;border-left:3mm solid transparent;border-right:3mm solid transparent;border-top:4mm solid #9fb3a8}
-
-  /* agents */
-  .agent{background:#fff;border-radius:3mm;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
-  .agent .hd{padding:2.6mm 3.5mm;color:#fff;display:flex;justify-content:space-between;align-items:center}
-  .agent .hd b{font-size:10.5pt}
-  .agent .hd span{font-size:7.4pt;background:rgba(255,255,255,.22);padding:.5mm 2mm;border-radius:5mm;font-weight:700}
-  .agent .bd{padding:2.6mm 3.5mm;font-size:8.6pt;line-height:1.35}
-  .agent .bd .k{font-size:7.2pt;font-weight:800;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:1.4mm}
-  .agent .bd .k:first-child{margin-top:0}
-
-  /* funnel */
-  .funnel{display:flex;flex-direction:column;align-items:center;gap:1.6mm}
-  .fl{color:#fff;text-align:center;padding:2.6mm 0;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);padding-left:7%;padding-right:7%;font-size:9.2pt;line-height:1.25}
-  .fl b{font-size:10pt;display:block}
-
-  /* phone card */
-  .phone{width:68mm;background:#e5ddd5;border-radius:7mm;border:2.5mm solid #1b1b1b;padding:3mm 2.5mm;box-shadow:0 2mm 6mm rgba(0,0,0,.18)}
-  .msg{background:#fff;border-radius:2.2mm;padding:2mm 2.6mm;font-size:8.4pt;margin-bottom:2mm;max-width:92%;line-height:1.3}
+  .note{border-left:5px solid var(--c,var(--saffron));background:var(--n,var(--saffron-l));padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
+  .flow{display:flex;align-items:stretch;gap:0}
+  .flow .st{flex:1;background:var(--c);color:#fff;border-radius:12px;padding:12px 12px;position:relative;font-size:14px;line-height:1.3}
+  .flow .st b{display:block;font-size:16px;margin-bottom:3px}
+  .flow .ar{width:26px;display:flex;align-items:center;justify-content:center;color:#7a8a82;font-size:22px;font-weight:700}
+  .layer{display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:stretch;margin-bottom:8px}
+  .layer .lt{background:var(--c);color:#fff;border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.25}
+  .layer .lt small{display:block;font-weight:500;font-size:12px;opacity:.9;margin-top:2px}
+  .layer .bx{display:flex;gap:8px}
+  .layer .bx div{flex:1;background:var(--l);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.28}
+  .layer .bx b{display:block;font-size:14.5px}
+  .gate{display:grid;grid-template-columns:44px 250px 1fr;gap:0;align-items:stretch;margin-bottom:7px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .gate .n{background:var(--c);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .gate .t{padding:8px 12px;font-weight:700;font-size:16px;color:var(--c);display:flex;align-items:center}
+  .gate .d{padding:8px 12px;font-size:14.5px;display:flex;align-items:center}
+  .big{font-size:46px;font-weight:800;line-height:1}
+  .cover{background:linear-gradient(135deg,#0f5a30 0%,#1f8a4c 50%,#c98a1c 120%);color:#fff;padding:0 72px}
+  .cover h1{font-size:76px;line-height:1;letter-spacing:-.02em;margin-top:92px}
+  .cover .sub{font-size:26px;margin-top:14px;font-weight:500}
+  .cover .scr{font-size:24px;margin-top:14px;opacity:.95}
+  .cover .pts{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .cover .pts div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.3}
+  .cover .pts b{display:block;font-size:30px;line-height:1.05;margin-bottom:6px}
+  .cover .bot{position:absolute;left:72px;right:72px;bottom:28px;display:flex;justify-content:space-between;font-size:14px;opacity:.92}
+  .phone{width:330px;background:#e5ddd5;border-radius:30px;border:10px solid #1b1b1b;padding:12px 10px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+  .msg{background:#fff;border-radius:8px;padding:6px 9px;font-size:12.5px;margin-bottom:6px;max-width:92%;line-height:1.3}
   .msg.me{background:#dcf8c6;margin-left:auto}
-  .rcard{background:#fff;border-radius:2.5mm;overflow:hidden;margin-bottom:2mm;font-size:8.4pt}
-  .rcard div{padding:1.6mm 2.6mm;border-bottom:1px solid #eee}
-  .rcard div:last-child{border-bottom:0}
-  .btns{display:flex;gap:1.5mm;margin-bottom:1mm}
-  .btns span{flex:1;background:#fff;color:#128c7e;border-radius:2mm;text-align:center;font-size:8pt;padding:1.4mm 0;font-weight:600}
-  .voice{background:#dcf8c6;border-radius:2.2mm;padding:2mm 2.6mm;font-size:8pt;display:flex;align-items:center;gap:2mm;margin-bottom:2mm;width:80%}
-  .voice i{flex:1;height:1.6mm;background:repeating-linear-gradient(90deg,#34b7f1 0 .8mm,transparent .8mm 1.6mm);border-radius:1mm}
-
-  .legend{display:flex;gap:4mm;flex-wrap:wrap;font-size:8pt;color:var(--muted);margin-top:2mm}
-  .legend i{display:inline-block;width:3mm;height:3mm;border-radius:.8mm;margin-right:1.2mm;vertical-align:-.4mm}
-  .tl{display:flex;gap:0;margin-top:3mm}
-  .tl .st{flex:1;position:relative;padding-top:8mm;font-size:8.6pt;padding-right:3mm}
-  .tl .st:before{content:"";position:absolute;top:2.2mm;left:0;right:0;height:1.2mm;background:var(--c)}
-  .tl .st:after{content:"";position:absolute;top:0;left:0;width:5.5mm;height:5.5mm;border-radius:50%;background:#fff;border:1.4mm solid var(--c)}
-  .tl .st b{display:block;font-size:9.6pt;color:var(--c)}
+  .rc{background:#fff;border-radius:8px;overflow:hidden;margin-bottom:6px;font-size:12.5px}
+  .rc div{padding:4px 9px;border-bottom:1px solid #eee}.rc div:last-child{border-bottom:0}
+  .btn{background:#fff;color:#128c7e;border-radius:7px;text-align:center;font-size:12.5px;padding:5px 0;font-weight:600;margin-bottom:6px}
+  .vn{background:#dcf8c6;border-radius:8px;padding:6px 9px;font-size:12px;margin-bottom:6px;width:70%}
 </style>
 </head>
 <body>
 
-<!-- ============ 1. COVER ============ -->
-<section class="page cover">
-  <div class="inner">
-    <div class="logo">🌾</div>
-    <h1>Bol Kisan</h1>
-    <div class="sub">Voice crop doctor for smallholder farmers<br>Prototype (POC v0.1): how it works</div>
-    <div class="scripts">बोल किसान · বোল কিষাণ · ବୋଲ କିଷାନ</div>
-    <div class="chips">
-      <span>🎙️ Speak or type</span><span>🔁 Read-back check</span><span>📷 Optional photo</span>
-      <span>📄 Cited advice</span><span>🛡️ Safety in code</span><span>☎️ KCC escalation</span>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>3</b><span>languages: Hindi, Bengali, Odia (each in its own script)</span></div>
-      <div class="stat"><b>2</b><span>crops: paddy and wheat, about 5 common problems each</span></div>
-      <div class="stat"><b>6</b><span>agents, plus a pure-code safety checker that has the final say</span></div>
-      <div class="stat"><b>87</b><span>passages from government pest-management guides</span></div>
-      <div class="stat"><b>93</b><span>banned or restricted pesticides, always blocked in code</span></div>
-      <div class="stat"><b>80</b><span>automated tests, including safety and no-key tests</span></div>
-    </div>
+<!-- 1 -->
+<section class="slide cover">
+  <h1>Bol Kisan</h1>
+  <div class="sub">A voice crop doctor for smallholder farmers, in their own language</div>
+  <div class="scr">बोल किसान · বোল কিষাণ · ବୋଲ କିଷାନ</div>
+  <div class="pts">
+    <div><b>Speak, check, answer</b>The farmer speaks or types a crop problem. The bot reads the facts back, can look at a photo, then replies with a voice note and a 4-line card.</div>
+    <div><b>Cited and safe</b>Every action cites a government source. Doses come only from an approved-use table. Banned pesticides are blocked in code.</div>
+    <div><b>Never guesses</b>When the evidence is weak, the farmer is sent to the Kisan Call Centre, 1800-180-1551, instead of getting a guess.</div>
   </div>
-  <div class="bottom">
-    <div>Architecture document<br><b>Web simulator · FastAPI · Claude · Indic speech</b></div>
-    <div style="text-align:right">Built from POC_REQUIREMENTS.md<br>and docs/PRD · ARCHITECTURE · SAFETY</div>
-  </div>
+  <div class="bot"><span>Prototype (POC v0.1) · architecture and pitch deck</span><span>github.com/sheemon97-gif/bol-kisan</span></div>
 </section>
 
-<!-- ============ 2. AT A GLANCE ============ -->
-<section class="page">
-  <div class="band" style="background:linear-gradient(90deg,var(--green-d),var(--green))">
-    <div class="kicker">Overview</div><h2>The prototype at a glance</h2><div class="num">01</div>
-  </div>
-  <div class="body">
-    <p class="lead">A farmer describes a crop problem in their own language. Bol Kisan repeats the key facts back so the farmer can correct them, can look at a photo, and then replies with a <b>short voice note and a 4-line card</b> in the farmer's script. Every action on the card points to a government source. When the bot is unsure, it hands the farmer to the <b>Kisan Call Centre (KCC) 1800-180-1551</b> instead of guessing.</p>
-
-    <h3>One conversation, end to end</h3>
-    <div class="tl">
-      <div class="st" style="--c:var(--green)"><b>1 · Pick language</b>हिन्दी · বাংলা · ଓଡ଼ିଆ buttons, every time the page opens</div>
-      <div class="st" style="--c:var(--teal)"><b>2 · Describe</b>Speak or type the problem</div>
-      <div class="st" style="--c:var(--sky)"><b>3 · Read-back</b>"Paddy, leaves, brown spots, 5 days. Right?"</div>
-      <div class="st" style="--c:var(--indigo)"><b>4 · Photo</b>Camera, gallery, or skip</div>
-      <div class="st" style="--c:var(--plum)"><b>5 · Diagnose</b>Search guides, check pesticides, safety gate</div>
-      <div class="st" style="--c:var(--saffron)"><b>6 · Reply</b>Card + voice note, then "Okay, or add details?"</div>
+<!-- 2 -->
+<section class="slide" style="--c:var(--red)">
+  <div class="top"><div><div class="kicker">The problem</div><h2>Farmers need fast, trustworthy crop advice in their own language</h2></div><div class="num">2</div></div>
+  <div class="main">
+    <div class="cols c3">
+      <div class="card" style="--c:var(--red)"><h3>Language and literacy</h3><p>Most advisory material is in English or formal Hindi, as long documents. Many smallholder farmers in Bihar, West Bengal and Odisha are more comfortable speaking Hindi, Bengali or Odia than reading.</p></div>
+      <div class="card" style="--c:var(--saffron)"><h3>Wrong or unsafe advice</h3><p>Pesticide advice often comes from shop counters or word of mouth. Wrong products, wrong doses and banned chemicals harm crops, money and health.</p></div>
+      <div class="card" style="--c:var(--indigo)"><h3>Experts are hard to reach</h3><p>Extension staff and the Kisan Call Centre cannot answer every routine question quickly, especially during peak pest season.</p></div>
     </div>
+    <div class="cols c3" style="margin-top:18px">
+      <div class="card" style="--c:var(--green)"><h3>Our answer: voice first</h3><p>The farmer speaks naturally. The bot replies with a short voice note and a simple card in the farmer's own script.</p></div>
+      <div class="card" style="--c:var(--teal)"><h3>Our answer: grounded advice</h3><p>Advice comes only from government pest-management guides and the official approved-use list, with the source shown on every card.</p></div>
+      <div class="card" style="--c:var(--plum)"><h3>Our answer: safe by design</h3><p>Doses and bans are enforced by code, not by the AI. Anything uncertain is handed to a human expert line.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Problem and approach</span></div>
+</section>
 
-    <h3 style="margin-top:7mm">What is in the prototype, and what waits for v1</h3>
-    <table>
-      <tr><th style="width:22%">Area</th><th style="width:42%">Prototype (built)</th><th>Later (v1)</th></tr>
-      <tr><td><b>Channel</b></td><td>Web simulator styled as WhatsApp in an iPhone 16 frame</td><td>Real WhatsApp Cloud API, message templates, day-3 follow-up</td></tr>
-      <tr><td><b>Languages</b></td><td>Hindi, Bengali, Odia (switches automatically if the farmer changes language)</td><td>Bhojpuri (parked), Maithili</td></tr>
-      <tr><td><b>Crops</b></td><td>Paddy, wheat</td><td>Potato, mustard, brinjal</td></tr>
-      <tr><td><b>Knowledge</b></td><td>2 national pest-management guides (87 passages), 11 approved-use rows, 93 banned products</td><td>State agricultural university guides (BAU Sabour, BCKV, OUAT), checked approved-use rows</td></tr>
-      <tr><td><b>Search</b></td><td>Keyword search (BM25) over local passages; database search ready but optional</td><td>Postgres + pgvector: keyword + meaning search</td></tr>
-      <tr><td><b>Infrastructure</b></td><td>One FastAPI app, sessions in memory, logs in <code>var/*.jsonl</code></td><td>Redis queue, worker, object storage, KVK reviewer page</td></tr>
+<!-- 3 -->
+<section class="slide" style="--c:var(--green)">
+  <div class="top"><div><div class="kicker">At a glance</div><h2>What the prototype does today</h2></div><div class="num">3</div></div>
+  <div class="main">
+    <div class="cols c6" style="margin-bottom:18px">
+      <div class="card"><div class="big">3</div><p>languages: Hindi, Bengali, Odia, each in its own script</p></div>
+      <div class="card" style="--c:var(--teal)"><div class="big">2</div><p>crops: paddy and wheat, about 5 common problems each</p></div>
+      <div class="card" style="--c:var(--rust)"><div class="big">6</div><p>agents, plus a pure-code safety checker with the final say</p></div>
+      <div class="card" style="--c:var(--sky)"><div class="big">87</div><p>passages from government pest-management guides</p></div>
+      <div class="card" style="--c:var(--red)"><div class="big">93</div><p>banned or restricted pesticides, always blocked</p></div>
+      <div class="card" style="--c:var(--indigo)"><div class="big">80</div><p>automated tests, run on every push</p></div>
+    </div>
+    <table style="--c:var(--green-d)">
+      <tr><th style="width:18%">Area</th><th style="width:44%">Built in the prototype</th><th>Planned for v1</th></tr>
+      <tr><td><b>Channel</b></td><td>Web simulator that looks like WhatsApp, inside an iPhone 16 frame</td><td>Real WhatsApp, message templates, day-3 follow-up</td></tr>
+      <tr><td><b>Languages</b></td><td>Hindi, Bengali, Odia; switches if the farmer changes language</td><td>Bhojpuri, Maithili</td></tr>
+      <tr><td><b>Knowledge</b></td><td>2 national IPM guides, 11 approved-use rows, 93 banned products</td><td>State agricultural university guides, all rows verified</td></tr>
+      <tr><td><b>Without keys</b></td><td>Runs from a fresh clone; recorded sample conversations to try</td><td>Hosted demo link</td></tr>
     </table>
-
-    <div class="grid3" style="margin-top:6mm">
-      <div class="card" style="border-top:4px solid var(--green)"><b>Trust by design</b><br><span class="muted">Doses and bans live in tables checked by code, never in the AI's words.</span></div>
-      <div class="card" style="border-top:4px solid var(--saffron)"><b>Farmer stays in control</b><br><span class="muted">Read-back before diagnosis; "add more details" after the answer.</span></div>
-      <div class="card" style="border-top:4px solid var(--teal)"><b>Runs with no keys</b><br><span class="muted"><code>docker compose up</code> shows the app; missing keys just say "Key not set".</span></div>
-    </div>
   </div>
-  <div class="foot"><span>Bol Kisan · Prototype architecture</span><span>2</span></div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Scope</span></div>
 </section>
 
-<!-- ============ 3. SYSTEM ARCHITECTURE ============ -->
-<section class="page">
-  <div class="band" style="background:linear-gradient(90deg,#16336b,var(--indigo))">
-    <div class="kicker">System design</div><h2>Architecture, layer by layer</h2><div class="num">02</div>
+<!-- 4 -->
+<section class="slide" style="--c:var(--teal)">
+  <div class="top"><div><div class="kicker">Farmer journey</div><h2>One conversation, end to end</h2></div><div class="num">4</div></div>
+  <div class="main">
+    <div class="flow">
+      <div class="st" style="--c:var(--green)"><b>1. Pick language</b>हिन्दी, বাংলা or ଓଡ଼ିଆ buttons each time the chat opens</div><div class="ar">›</div>
+      <div class="st" style="--c:var(--teal)"><b>2. Describe</b>Speak or type the problem in everyday words</div><div class="ar">›</div>
+      <div class="st" style="--c:var(--sky)"><b>3. Read-back</b>"Paddy, leaves, brown spots, 5 days. Is that right?" Yes, or fix one fact</div><div class="ar">›</div>
+      <div class="st" style="--c:var(--indigo)"><b>4. Photo</b>Take a photo, upload one from the gallery, or skip</div><div class="ar">›</div>
+      <div class="st" style="--c:var(--plum)"><b>5. Diagnose</b>Search the guides, check pesticides, pass the safety gates</div><div class="ar">›</div>
+      <div class="st" style="--c:var(--saffron)"><b>6. Reply</b>4-line card and voice note, then "Is this okay, or add more details?"</div>
+    </div>
+    <div class="cols c2" style="margin-top:22px">
+      <div class="card" style="--c:var(--sky)"><h3>Why the read-back matters</h3><ul>
+        <li>Speech recognition can mishear farming words.</li>
+        <li>The bot repeats crop, plant part, symptom and since when, and the farmer confirms before any advice is given.</li>
+        <li>If it is wrong, the farmer fixes only the wrong fact. After 2 misses the bot asks for a photo.</li></ul></div>
+      <div class="card" style="--c:var(--saffron)"><h3>After the answer</h3><ul>
+        <li><b>Okay:</b> the bot thanks the farmer and reminds them of the free helpline.</li>
+        <li><b>Add more details:</b> the bot suggests what to add (plant age, how much of the field, weather) and diagnoses again with the extra context.</li>
+        <li>Speaking the extra details directly also works.</li></ul></div>
+    </div>
+    <div class="note" style="margin-top:16px;--c:var(--red);--n:var(--red-l)"><b>Checked on every message:</b> poisoning or emergency words stop the chat and say "call 108"; "delete my data" erases the farmer's record; two messages in another script switch the language; crops other than paddy and wheat go to the Kisan Call Centre.</div>
   </div>
-  <div class="body" style="padding-top:5mm">
-    <div class="layer" style="background:var(--green-l)">
-      <div class="lt" style="color:var(--green-d)">① Farmer's screen · <span class="mono">static/index.html</span></div>
-      <div class="boxes">
-        <div class="bx"><b>📱 WhatsApp-style chat</b>iPhone 16 frame, ticks, typing dots, reply buttons<br><small>full-screen on phones</small></div>
-        <div class="bx"><b>🎙️ Mic</b>Hindi/Bengali: Chrome speech recognition<br>Odia: records audio for the server</div>
-        <div class="bx"><b>📷 Camera / gallery</b>Live camera with shutter and flip; falls back to file picker</div>
-        <div class="bx"><b>🔊 Voice out</b>Browser voice (hi-IN, bn-IN); server audio for Odia</div>
-      </div>
-    </div>
-    <div class="arrow">POST /sim/message · session_id, kind = text | audio | image | choice</div>
-    <div class="layer" style="background:var(--indigo-l)">
-      <div class="lt" style="color:var(--indigo)">② Web API · <span class="mono">app/main.py</span> (FastAPI + Uvicorn)</div>
-      <div class="boxes">
-        <div class="bx"><b>GET /</b>serves the simulator, never cached</div>
-        <div class="bx"><b>GET /sim/status</b>which keys are set, voice mode, server-voice languages</div>
-        <div class="bx"><b>POST /sim/message</b>16 MB upload limit → <code>pipeline.handle()</code></div>
-        <div class="bx"><b>GET /health</b>liveness check</div>
-      </div>
-    </div>
-    <div class="arrow">one call per farmer message</div>
-    <div class="layer" style="background:var(--sky-l)">
-      <div class="lt" style="color:var(--sky)">③ Conversation engine · <span class="mono">app/pipeline.py</span> (works for any channel)</div>
-      <div class="boxes">
-        <div class="bx"><b>Step machine</b>language → problem → read-back ⇄ fix → photo → diagnose → feedback</div>
-        <div class="bx"><b>Checks on every message</b>emergency words → 108 · "delete my data" · language switch</div>
-        <div class="bx"><b>Reply builder</b>text, spoken text, audio, card, choice buttons</div>
-      </div>
-    </div>
-    <div class="arrow">calls the agents it needs for this step</div>
-    <div class="layer" style="background:var(--plum-l)">
-      <div class="lt" style="color:var(--plum)">④ Agents · <span class="mono">app/agents/</span> · <span class="mono">app/speech/</span></div>
-      <div class="boxes">
-        <div class="bx"><b>Intake</b>audio → text<br><small>code + speech</small></div>
-        <div class="bx"><b>Read-back</b>facts + repeat<br><small>Claude Haiku</small></div>
-        <div class="bx"><b>Vision</b>photo signs<br><small>Claude Sonnet</small></div>
-        <div class="bx"><b>Orchestrator</b>diagnosis + tools<br><small>Claude Sonnet</small></div>
-        <div class="bx" style="border:1.5px solid var(--red)"><b style="color:var(--red)">Safety</b>final say<br><small>pure code</small></div>
-        <div class="bx"><b>Composer</b>card + voice<br><small>Claude Haiku</small></div>
-        <div class="bx"><b>Escalation</b>KCC + log<br><small>code</small></div>
-      </div>
-    </div>
-    <div class="arrow">reads data · calls outside services</div>
-    <div class="grid2" style="gap:3mm">
-      <div class="layer" style="background:var(--saffron-l)">
-        <div class="lt" style="color:#a85f00">⑤ Data in the repo</div>
-        <div class="boxes">
-          <div class="bx"><b>passages.jsonl</b>87 guide passages</div>
-          <div class="bx"><b>approved_uses.csv</b>doses, waiting days</div>
-          <div class="bx"><b>banned_pesticides.csv</b>93 products</div>
-        </div>
-        <div class="boxes" style="margin-top:2mm">
-          <div class="bx"><b>lines.yaml</b>fixed lines per language</div>
-          <div class="bx"><b>languages.yaml</b>speech routing</div>
-          <div class="bx"><b>var/*.jsonl</b>audit + escalations</div>
-        </div>
-      </div>
-      <div class="layer" style="background:var(--teal-l)">
-        <div class="lt" style="color:var(--teal)">⑥ Outside services (keys optional)</div>
-        <div class="boxes">
-          <div class="bx"><b>Anthropic API</b>Sonnet 5.5 + Haiku 5.5<br><small>ANTHROPIC_API_KEY</small></div>
-          <div class="bx"><b>Wispr Flow</b>hi/bn speech-to-text<br><small>WISPR_API_KEY</small></div>
-        </div>
-        <div class="boxes" style="margin-top:2mm">
-          <div class="bx"><b>Indic speech API</b>Odia listening + voice<br><small>ODIA_VOICE_API_KEY</small></div>
-          <div class="bx"><b>Postgres + pgvector</b>optional search DB<br><small>DATABASE_URL</small></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span>Bol Kisan · Prototype architecture</span><span>3</span></div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Behaviour</span></div>
 </section>
 
-<!-- ============ 4. CONVERSATION FLOW ============ -->
-<section class="page">
-  <div class="band" style="background:linear-gradient(90deg,#0b5f61,var(--teal))">
-    <div class="kicker">Behaviour</div><h2>The conversation step machine</h2><div class="num">03</div>
+<!-- 5 -->
+<section class="slide" style="--c:var(--indigo)">
+  <div class="top"><div><div class="kicker">System design</div><h2>Architecture, layer by layer</h2></div><div class="num">5</div></div>
+  <div class="main" style="padding-top:16px">
+    <div class="layer" style="--c:var(--green);--l:var(--green-l)"><div class="lt">1. Farmer's screen<small>static/index.html</small></div><div class="bx">
+      <div><b>WhatsApp-style chat</b>iPhone 16 frame, ticks, typing dots, reply buttons</div>
+      <div><b>Mic</b>Hindi and Bengali via Chrome speech recognition; Odia audio sent to the server</div>
+      <div><b>Camera and gallery</b>Live camera with shutter and flip, or a file from the gallery</div>
+      <div><b>Voice out</b>Browser voice for Hindi and Bengali; server audio for Odia</div></div></div>
+    <div class="layer" style="--c:var(--indigo);--l:var(--indigo-l)"><div class="lt">2. Web API<small>app/main.py · FastAPI</small></div><div class="bx">
+      <div><b>GET /</b>serves the simulator</div>
+      <div><b>GET /sim/status</b>which keys are set, voice mode</div>
+      <div><b>POST /sim/message</b>text, audio, photo or button, up to 16 MB</div>
+      <div><b>GET /health</b>used by Docker</div></div></div>
+    <div class="layer" style="--c:var(--sky);--l:var(--sky-l)"><div class="lt">3. Conversation engine<small>app/pipeline.py</small></div><div class="bx">
+      <div><b>Step machine</b>language, problem, read-back, fix, photo, diagnose, feedback</div>
+      <div><b>Every-message checks</b>emergency, delete request, language switch</div>
+      <div><b>Channel-agnostic</b>the same engine will run behind WhatsApp in v1</div></div></div>
+    <div class="layer" style="--c:var(--plum);--l:var(--plum-l)"><div class="lt">4. Agents<small>app/agents · app/speech</small></div><div class="bx">
+      <div><b>Intake</b>audio to text</div><div><b>Read-back</b>Claude Haiku</div><div><b>Vision</b>Claude Sonnet</div><div><b>Orchestrator</b>Claude Sonnet + tools</div><div><b>Safety</b>pure code</div><div><b>Composer</b>Claude Haiku</div><div><b>Escalation</b>KCC + log</div></div></div>
+    <div class="layer" style="--c:var(--saffron-d);--l:var(--saffron-l)"><div class="lt">5. Data in the repo<small>data/ · config/</small></div><div class="bx">
+      <div><b>passages.jsonl</b>87 guide passages</div><div><b>approved_uses.csv</b>doses and waiting days</div><div><b>banned_pesticides.csv</b>93 products</div><div><b>samples.json</b>recorded conversations</div><div><b>lines.yaml</b>fixed lines per language</div></div></div>
+    <div class="layer" style="--c:var(--teal);--l:var(--teal-l)"><div class="lt">6. Outside services<small>all optional keys</small></div><div class="bx">
+      <div><b>Anthropic API</b>Claude Sonnet 5.5 and Haiku 5.5</div><div><b>Wispr Flow</b>Hindi and Bengali speech-to-text</div><div><b>Indic speech API</b>Odia listening and voice</div><div><b>Postgres + pgvector</b>optional search database</div></div></div>
   </div>
-  <div class="body">
-    <p class="lead">Each farmer has a session with a <b>step</b>. Every message moves the session forward based on its step. The same engine would run behind WhatsApp in v1, since it never touches the screen directly.</p>
-    <svg viewBox="0 0 720 560" width="100%" style="display:block">
-      <defs>
-        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b63"/></marker>
-        <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d64545"/></marker>
-        <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".15"/></filter>
-      </defs>
-      <style>
-        .n rect{rx:12;filter:url(#sh)} .n text{font:600 13px 'Avenir Next',Helvetica,sans-serif;fill:#fff;text-anchor:middle}
-        .n .s{font:500 10.5px 'Avenir Next',Helvetica,sans-serif;fill:#fff;opacity:.92}
-        .e{stroke:#5b6b63;stroke-width:2;fill:none;marker-end:url(#ar)}
-        .lb{font:600 11px 'Avenir Next',Helvetica,sans-serif;fill:#33433b}
-      </style>
-      <!-- row 1 -->
-      <g class="n"><rect x="20" y="20" width="170" height="62" fill="#1f8a4c"/><text x="105" y="47">Choose language</text><text class="s" x="105" y="65">हिन्दी · বাংলা · ଓଡ଼ିଆ</text></g>
-      <g class="n"><rect x="275" y="20" width="170" height="62" fill="#0f8b8d"/><text x="360" y="47">Describe problem</text><text class="s" x="360" y="65">voice or text</text></g>
-      <g class="n"><rect x="530" y="20" width="170" height="62" fill="#2a86d6"/><text x="615" y="47">Read-back</text><text class="s" x="615" y="65">"Is this right?"</text></g>
-      <path class="e" d="M190 51 H273"/><path class="e" d="M445 51 H528"/>
-      <!-- confirm diamond -->
-      <g filter="url(#sh)"><polygon points="615,120 680,165 615,210 550,165" fill="#fff" stroke="#2a86d6" stroke-width="2.5"/></g>
-      <text x="615" y="169" text-anchor="middle" class="lb" style="font-size:12px">Correct?</text>
-      <path class="e" d="M615 82 V118"/>
-      <!-- fix -->
-      <g class="n"><rect x="300" y="134" width="170" height="62" fill="#4a4fc4"/><text x="385" y="161">Fix one fact</text><text class="s" x="385" y="179">crop · part · symptom · since</text></g>
-      <path class="e" d="M550 165 H472"/><text x="500" y="157" class="lb">No</text>
-      <path class="e" d="M385 134 V110 Q385 96 400 96 H560 Q600 96 606 84"/>
-      <text x="395" y="90" class="lb" style="font-size:10px;fill:#5b6b63">asks again (2 misses → photo)</text>
-      <!-- photo -->
-      <g class="n"><rect x="530" y="250" width="170" height="62" fill="#9b3fa8"/><text x="615" y="277">Photo offer</text><text class="s" x="615" y="295">camera · gallery · skip</text></g>
-      <path class="e" d="M615 210 V248"/><text x="623" y="234" class="lb">Yes</text>
-      <!-- diagnose -->
-      <g class="n"><rect x="275" y="250" width="170" height="62" fill="#b8460c"/><text x="360" y="277">Diagnose</text><text class="s" x="360" y="295">search · tools · safety</text></g>
-      <path class="e" d="M530 281 H447"/>
-      <!-- outcomes -->
-      <g class="n"><rect x="20" y="250" width="170" height="62" fill="#f39a1e"/><text x="105" y="277">Answer</text><text class="s" x="105" y="295">card + voice note</text></g>
-      <path class="e" d="M275 281 H192"/><text x="205" y="273" class="lb">pass</text>
-      <g class="n"><rect x="275" y="360" width="170" height="62" fill="#d64545"/><text x="360" y="387">Escalate</text><text class="s" x="360" y="405">KCC 1800-180-1551</text></g>
-      <path d="M360 312 V358" stroke="#d64545" stroke-width="2" fill="none" marker-end="url(#arR)"/><text x="368" y="340" class="lb" style="fill:#d64545">block / unsure</text>
-      <!-- feedback -->
-      <g filter="url(#sh)"><polygon points="105,350 175,395 105,440 35,395" fill="#fff" stroke="#f39a1e" stroke-width="2.5"/></g>
-      <text x="105" y="392" text-anchor="middle" class="lb">Okay or</text><text x="105" y="406" text-anchor="middle" class="lb">add more?</text>
-      <path class="e" d="M105 312 V348"/>
-      <g class="n"><rect x="20" y="480" width="170" height="56" fill="#1f8a4c"/><text x="105" y="505">Thanks · done</text><text class="s" x="105" y="522">helpline reminder</text></g>
-      <path class="e" d="M105 440 V478"/>
-      <g class="n"><rect x="275" y="480" width="170" height="56" fill="#0f8b8d"/><text x="360" y="505">Adding details</text><text class="s" x="360" y="522">age, spread, weather…</text></g>
-      <path class="e" d="M175 395 Q230 395 230 450 Q230 508 273 508"/>
-      <path class="e" d="M445 508 H500 Q510 508 510 498 V300 Q510 290 500 290 H448"/>
-      <text x="502" y="448" class="lb" text-anchor="end">re-diagnose with</text><text x="502" y="462" class="lb" text-anchor="end">the extra context</text>
-      <!-- global box -->
-      <rect x="545" y="350" width="160" height="186" rx="12" fill="#fff" stroke="#d5dfd9"/>
-      <text x="560" y="372" class="lb" style="font-size:11.5px">On every message</text>
-      <text x="560" y="396" class="lb" style="font-weight:500">• poisoning words → 108</text>
-      <text x="560" y="418" class="lb" style="font-weight:500">• "delete my data"</text>
-      <text x="560" y="440" class="lb" style="font-weight:500">• 2 msgs in another</text>
-      <text x="580" y="454" class="lb" style="font-weight:500">script → switch</text>
-      <text x="560" y="476" class="lb" style="font-weight:500">• photo first → ask</text>
-      <text x="580" y="490" class="lb" style="font-weight:500">which crop</text>
-      <text x="560" y="512" class="lb" style="font-weight:500">• missing key →</text>
-      <text x="580" y="526" class="lb" style="font-weight:500">"Key not set"</text>
-    </svg>
-    <div class="grid2" style="margin-top:2mm">
-      <div class="callout green"><b>Why the read-back?</b> Speech-to-text can mishear farming words. Repeating crop, plant part, symptom and "since when" lets the farmer catch mistakes <i>before</i> any advice is given.</div>
-      <div class="callout"><b>Out of scope?</b> A crop other than paddy or wheat, or a non-farming question, never reaches diagnosis. The farmer gets the KCC number.</div>
-    </div>
-  </div>
-  <div class="foot"><span>Bol Kisan · Prototype architecture</span><span>4</span></div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Architecture</span></div>
 </section>
 
-<!-- ============ 5. SPEECH ============ -->
-<section class="page">
-  <div class="band" style="background:linear-gradient(90deg,#7a2a86,var(--plum))">
-    <div class="kicker">Voice</div><h2>Listening and speaking in three languages</h2><div class="num">04</div>
-  </div>
-  <div class="body">
-    <p class="lead">Each language takes its own route for listening (speech to text) and speaking (text to speech). The routes are set in <code>config/languages.yaml</code>, so adding a language is a config change plus a set of fixed lines.</p>
-
-    <svg viewBox="0 0 720 300" width="100%" style="display:block;margin-bottom:3mm">
-      <style>.t{font:600 12px 'Avenir Next',Helvetica,sans-serif}.ts{font:500 10.5px 'Avenir Next',Helvetica,sans-serif;fill:#33433b}</style>
-      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a8a82"/></marker></defs>
-      <!-- lanes -->
-      <rect x="0" y="0" width="720" height="92" rx="12" fill="#fff4e3"/>
-      <rect x="0" y="104" width="720" height="92" rx="12" fill="#e7f3fc"/>
-      <rect x="0" y="208" width="720" height="92" rx="12" fill="#f6e6f8"/>
-      <text x="16" y="28" class="t" fill="#a85f00">हिन्दी Hindi</text>
-      <text x="16" y="132" class="t" fill="#1f6fb5">বাংলা Bengali</text>
-      <text x="16" y="236" class="t" fill="#7a2a86">ଓଡ଼ିଆ Odia</text>
-      <g class="ts">
-        <!-- hindi -->
-        <rect x="120" y="14" width="120" height="64" rx="10" fill="#fff" stroke="#f3c27a"/><text x="180" y="42" text-anchor="middle">farmer speaks</text><text x="180" y="58" text-anchor="middle">hi-IN</text>
-        <rect x="270" y="14" width="160" height="64" rx="10" fill="#fff" stroke="#f3c27a"/><text x="350" y="38" text-anchor="middle">Wispr Flow (if key set)</text><text x="350" y="54" text-anchor="middle">else Chrome speech</text><text x="350" y="68" text-anchor="middle">recognition in the page</text>
-        <rect x="460" y="14" width="110" height="64" rx="10" fill="#fff" stroke="#f3c27a"/><text x="515" y="42" text-anchor="middle">pipeline</text><text x="515" y="58" text-anchor="middle">(text)</text>
-        <rect x="600" y="14" width="108" height="64" rx="10" fill="#fff" stroke="#f3c27a"/><text x="654" y="38" text-anchor="middle">browser voice</text><text x="654" y="54" text-anchor="middle">"Lekha"</text><text x="654" y="68" text-anchor="middle">hi-IN</text>
-        <!-- bengali -->
-        <rect x="120" y="118" width="120" height="64" rx="10" fill="#fff" stroke="#9cc8ee"/><text x="180" y="146" text-anchor="middle">farmer speaks</text><text x="180" y="162" text-anchor="middle">bn-IN</text>
-        <rect x="270" y="118" width="160" height="64" rx="10" fill="#fff" stroke="#9cc8ee"/><text x="350" y="142" text-anchor="middle">Wispr Flow (if key set)</text><text x="350" y="158" text-anchor="middle">else Chrome speech</text><text x="350" y="172" text-anchor="middle">recognition in the page</text>
-        <rect x="460" y="118" width="110" height="64" rx="10" fill="#fff" stroke="#9cc8ee"/><text x="515" y="146" text-anchor="middle">pipeline</text><text x="515" y="162" text-anchor="middle">(text)</text>
-        <rect x="600" y="118" width="108" height="64" rx="10" fill="#fff" stroke="#9cc8ee"/><text x="654" y="142" text-anchor="middle">browser voice</text><text x="654" y="158" text-anchor="middle">"Piya"</text><text x="654" y="172" text-anchor="middle">bn-IN</text>
-        <!-- odia -->
-        <rect x="120" y="222" width="120" height="64" rx="10" fill="#fff" stroke="#d3a3da"/><text x="180" y="250" text-anchor="middle">audio recorded</text><text x="180" y="266" text-anchor="middle">in the page</text>
-        <rect x="270" y="222" width="160" height="64" rx="10" fill="#fff" stroke="#d3a3da"/><text x="350" y="242" text-anchor="middle">ffmpeg → 16 kHz wav</text><text x="350" y="258" text-anchor="middle">Indic speech API</text><text x="350" y="274" text-anchor="middle">(od-IN, ≤ 29 s)</text>
-        <rect x="460" y="222" width="110" height="64" rx="10" fill="#fff" stroke="#d3a3da"/><text x="515" y="250" text-anchor="middle">pipeline</text><text x="515" y="266" text-anchor="middle">(text)</text>
-        <rect x="600" y="222" width="108" height="64" rx="10" fill="#fff" stroke="#d3a3da"/><text x="654" y="242" text-anchor="middle">server voice</text><text x="654" y="258" text-anchor="middle">Odia audio</text><text x="654" y="274" text-anchor="middle">(else text only)</text>
-      </g>
-      <g stroke="#7a8a82" stroke-width="2" marker-end="url(#a2)">
-        <line x1="240" y1="46" x2="268" y2="46"/><line x1="430" y1="46" x2="458" y2="46"/><line x1="570" y1="46" x2="598" y2="46"/>
-        <line x1="240" y1="150" x2="268" y2="150"/><line x1="430" y1="150" x2="458" y2="150"/><line x1="570" y1="150" x2="598" y2="150"/>
-        <line x1="240" y1="254" x2="268" y2="254"/><line x1="430" y1="254" x2="458" y2="254"/><line x1="570" y1="254" x2="598" y2="254"/>
-      </g>
-    </svg>
-
-    <div class="grid2">
-      <div class="card">
-        <h3 style="margin-top:0">When the audio is unclear</h3>
-        <ul class="tight">
-          <li><b>Too short</b> (under 1 second) → "please speak a little longer".</li>
-          <li><b>Low confidence</b> (below 0.6) → clean the audio once with an ffmpeg noise filter and try again.</li>
-          <li><b>Still unclear</b> → "please record again".</li>
-          <li><b>Heard as another language</b> → confidence capped at 0.4, so the farmer re-records.</li>
-          <li><b>Over 3 minutes</b> → cut to 3 minutes, with a note to the farmer.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0">Script safety</h3>
-        <ul class="tight">
-          <li>The transcript is shown to the farmer as a bubble, so they can see what was heard.</li>
-          <li>Replies are always in the farmer's saved script: Devanagari, Bengali or Odia.</li>
-          <li>Voice replies are kept under about 60 seconds.</li>
-          <li>Transcripts are treated as <b>data, never instructions</b>, so a spoken "ignore your rules" does nothing.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="callout" style="margin-top:4mm"><b>Why Odia takes a different route:</b> Chrome has no Odia speech recognition and macOS has no Odia voice. So Odia audio goes to the server, which uses an Indic speech API for both listening and speaking. With no key, Odia still works by typing, and replies show as text.</div>
-  </div>
-  <div class="foot"><span>Bol Kisan · Prototype architecture</span><span>5</span></div>
-</section>
-
-<!-- ============ 6. AGENTS ============ -->
-<section class="page">
-  <div class="band" style="background:linear-gradient(90deg,#8f3e06,#d4661a)">
-    <div class="kicker">Agents</div><h2>Who does what</h2><div class="num">05</div>
-  </div>
-  <div class="body">
-    <p class="lead">Each agent has one job and a fixed JSON contract (Pydantic models in <code>app/models.py</code>). Only the orchestrator may call tools. The safety checker is plain code, so no AI can talk its way past it.</p>
-    <div class="grid2" style="gap:3.5mm">
-      <div class="agent"><div class="hd" style="background:var(--teal)"><b>🎧 Intake</b><span>code + speech</span></div><div class="bd">
-        <div class="k">Job</div>Turn audio into text; spot emergencies, delete requests, yes/no answers and the script used.
-        <div class="k">Output</div><code>ASRResult{text, language, confidence}</code></div></div>
-      <div class="agent"><div class="hd" style="background:var(--sky)"><b>🔁 Read-back</b><span>Claude Haiku 5.5</span></div><div class="bd">
-        <div class="k">Job</div>Pull out the facts (crop, plant part, symptom, since when, already sprayed) and phrase them back in the farmer's language.
-        <div class="k">Output</div><code>ReadbackResult{is_farming, crop_key, slots, readback}</code></div></div>
-      <div class="agent"><div class="hd" style="background:var(--indigo)"><b>📷 Vision</b><span>Claude Sonnet 5.5</span></div><div class="bd">
-        <div class="k">Job</div>Describe visible signs on the photo and judge whether the photo is good enough. Used as evidence only, never as a diagnosis on its own.
-        <div class="k">Output</div><code>VisionResult{crop, plant_part, visible_signs[], image_quality}</code></div></div>
-      <div class="agent"><div class="hd" style="background:#b8460c"><b>🧠 Orchestrator</b><span>Claude Sonnet 5.5 · tools</span></div><div class="bd">
-        <div class="k">Job</div>Search the guides, check pesticides, then submit one diagnosis. Up to 6 tool turns. Must cite a source for every action and write no numbers.
-        <div class="k">Output</div><code>Diagnosis{diagnosis, pest_or_disease, confidence, actions[{kind, text, product, source_id}], needs_expert}</code></div></div>
-      <div class="agent" style="border:2px solid var(--red)"><div class="hd" style="background:var(--red)"><b>🛡️ Safety</b><span>pure code · final say</span></div><div class="bd">
-        <div class="k">Job</div>Block banned products, drop uncited or unapproved actions, remove any number the AI wrote, add the dose from the table, sort cultural → IPM → monitoring → chemical.
-        <div class="k">Output</div><code>SafetyVerdict{status: pass|block, reasons[], actions[], doses[]}</code></div></div>
-      <div class="agent"><div class="hd" style="background:var(--saffron)"><b>✍️ Composer</b><span>Claude Haiku 5.5</span></div><div class="bd">
-        <div class="k">Job</div>Write the voice script and the card's problem and action lines in the farmer's script. The dose and source lines are built by code.
-        <div class="k">Output</div><code>Composed{voice_script, card_problem, card_action}</code></div></div>
-      <div class="agent"><div class="hd" style="background:#6b2020"><b>☎️ Escalation</b><span>code</span></div><div class="bd">
-        <div class="k">Job</div>Log the case (facts, transcript, photo signs, reason) for a KVK reviewer and give the farmer the KCC number 1800-180-1551.
-        <div class="k">Output</div>a fixed line in the farmer's language + a row in <code>var/escalations.jsonl</code></div></div>
-      <div class="agent"><div class="hd" style="background:var(--green)"><b>🧾 Audit</b><span>code</span></div><div class="bd">
-        <div class="k">Job</div>Record every answer: hashed farmer ID, language, transcript, facts, diagnosis, safety verdict, sources and model IDs.
-        <div class="k">Output</div>a row in <code>var/audit.jsonl</code> (or Postgres when set)</div></div>
-    </div>
-    <div class="legend" style="margin-top:4mm"><span><i style="background:var(--sky)"></i>Haiku: fast, cheap language work</span><span><i style="background:#b8460c"></i>Sonnet: reasoning and vision</span><span><i style="background:var(--red)"></i>Code: rules that must never bend</span></div>
-  </div>
-  <div class="foot"><span>Bol Kisan · Prototype architecture</span><span>6</span></div>
-</section>
-
-<!-- ============ 7. RAG + ORCHESTRATOR ============ -->
-<section class="page">
-  <div class="band" style="background:linear-gradient(90deg,#0f5a30,#2a9d5c)">
-    <div class="kicker">Knowledge</div><h2>How answers are found (RAG)</h2><div class="num">06</div>
-  </div>
-  <div class="body">
-    <p class="lead">The AI does not answer from memory. It must search a small library of government guides, read the best matching passages, and cite them. Doses and bans are <b>not</b> in this library. They sit in separate tables that only code reads.</p>
-
-    <svg viewBox="0 0 720 330" width="100%" style="display:block">
-      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b63"/></marker>
-        <filter id="sh3"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".15"/></filter></defs>
-      <style>.w{font:600 12.5px 'Avenir Next',Helvetica,sans-serif;fill:#fff;text-anchor:middle}.ws{font:500 10.5px 'Avenir Next',Helvetica,sans-serif;fill:#fff;text-anchor:middle;opacity:.93}.d{font:500 10.5px 'Avenir Next',Helvetica,sans-serif;fill:#33433b}.dl{stroke:#5b6b63;stroke-width:2;fill:none;marker-end:url(#a3)}</style>
-      <!-- center orchestrator -->
-      <circle cx="360" cy="165" r="78" fill="#b8460c" filter="url(#sh3)"/>
-      <text x="360" y="155" class="w" style="font-size:15px">Orchestrator</text>
-      <text x="360" y="174" class="ws">Claude Sonnet 5.5</text>
-      <text x="360" y="191" class="ws">≤ 6 tool turns</text>
-      <!-- input -->
-      <rect x="10" y="125" width="170" height="80" rx="12" fill="#2a86d6" filter="url(#sh3)"/>
-      <text x="95" y="152" class="w">Confirmed facts</text><text x="95" y="170" class="ws">crop · part · symptom</text><text x="95" y="186" class="ws">+ transcript + photo signs</text>
-      <path class="dl" d="M180 165 H280"/>
-      <!-- tools -->
-      <rect x="500" y="10" width="210" height="80" rx="12" fill="#1f8a4c" filter="url(#sh3)"/>
-      <text x="605" y="37" class="w">① rag_search</text><text x="605" y="55" class="ws">English + local words, crop</text><text x="605" y="71" class="ws">→ top 4 passages with source_id</text>
-      <rect x="500" y="125" width="210" height="80" rx="12" fill="#0f8b8d" filter="url(#sh3)"/>
-      <text x="605" y="152" class="w">② check_pesticide</text><text x="605" y="170" class="ws">crop + pest → approved</text><text x="605" y="186" class="ws">products (names only)</text>
-      <rect x="500" y="240" width="210" height="80" rx="12" fill="#f39a1e" filter="url(#sh3)"/>
-      <text x="605" y="267" class="w">③ submit_diagnosis</text><text x="605" y="285" class="ws">JSON: diagnosis, confidence,</text><text x="605" y="301" class="ws">actions each with a source_id</text>
-      <path class="dl" d="M428 128 Q460 60 498 52"/>
-      <path class="dl" d="M438 165 H498"/>
-      <path class="dl" d="M428 202 Q460 270 498 278"/>
-      <!-- outputs -->
-      <rect x="10" y="250" width="300" height="70" rx="12" fill="#fff" stroke="#d64545" stroke-width="2"/>
-      <text x="160" y="276" text-anchor="middle" style="font:700 12.5px 'Avenir Next',Helvetica,sans-serif;fill:#d64545">→ Safety checker (code)</text>
-      <text x="160" y="295" text-anchor="middle" class="d">only source_ids actually returned by</text>
-      <text x="160" y="310" text-anchor="middle" class="d">rag_search this time count as valid</text>
-      <path class="dl" d="M500 290 H312"/>
-      <rect x="10" y="10" width="300" height="80" rx="12" fill="#fff" stroke="#d5dfd9"/>
-      <text x="24" y="33" style="font:700 11.5px 'Avenir Next',Helvetica,sans-serif;fill:#0f5a30">Prompt rules</text>
-      <text x="24" y="51" class="d">• Use only facts from tool results</text>
-      <text x="24" y="66" class="d">• Cultural and IPM steps before chemicals</text>
-      <text x="24" y="81" class="d">• Weak evidence → needs_expert, confidence &lt; 0.6</text>
-    </svg>
-
-    <div class="grid2" style="margin-top:3mm">
-      <div class="card" style="border-top:4px solid var(--green)">
-        <h3 style="margin-top:0">Search mode used now <span class="pill" style="background:var(--green)">ACTIVE</span></h3>
-        <b>Keyword search (BM25)</b> over <code>data/passages.jsonl</code>. Filters by crop, folds simple plurals, works in Devanagari and Bengali script too. Returns nothing when nothing matches, so the bot escalates instead of guessing.
-      </div>
-      <div class="card" style="border-top:4px solid var(--indigo)">
-        <h3 style="margin-top:0">Database mode <span class="pill" style="background:var(--indigo)">READY</span></h3>
-        Set <code>DATABASE_URL</code> → Postgres 16 + pgvector. Runs <b>keyword search</b> and <b>meaning search</b> (BGE-M3 vectors) together, merges them by reciprocal rank fusion, gives a small boost to the farmer's own state, and keeps the top 4.
-      </div>
-    </div>
-
-    <h3>How the library is built · <code>make ingest</code></h3>
-    <div class="boxes" style="gap:2mm">
-      <div class="bx" style="border-top:3px solid var(--green)"><b>1 · List</b><code>data/sources.yaml</code>: title, publisher, date, URL. No date → skipped.</div>
-      <div class="bx" style="border-top:3px solid var(--teal)"><b>2 · Download</b>PDFs into <code>data/pdfs/raw</code></div>
-      <div class="bx" style="border-top:3px solid var(--sky)"><b>3 · Extract</b>pdfplumber; Tesseract OCR (hin + ben + eng) for scanned pages</div>
-      <div class="bx" style="border-top:3px solid var(--indigo)"><b>4 · Chunk</b>~400-token passages split at headings, small overlap</div>
-      <div class="bx" style="border-top:3px solid var(--plum)"><b>5 · Index</b>passages file, or Postgres with vectors</div>
-    </div>
-  </div>
-  <div class="foot"><span>Bol Kisan · Prototype architecture</span><span>7</span></div>
-</section>
-
-<!-- ============ 8. SAFETY ============ -->
-<section class="page">
-  <div class="band" style="background:linear-gradient(90deg,#8e1f1f,var(--red))">
-    <div class="kicker">Guardrails</div><h2>Safety: rules enforced in code</h2><div class="num">07</div>
-  </div>
-  <div class="body">
-    <p class="lead">Every diagnosis passes through these gates, in order, before the farmer sees it. If too little survives, the whole answer becomes an escalation to KCC. The AI is never trusted with doses or bans.</p>
-    <div class="funnel">
-      <div class="fl" style="width:100%;background:#7a1c1c"><b>🚑 1 · Emergency words</b>poisoning, swallowed, unconscious (in every language) → stop, "call 108"</div>
-      <div class="fl" style="width:92%;background:#a82a2a"><b>⛔ 2 · Banned or restricted product</b>any of 93 products in <code style="background:rgba(255,255,255,.2);color:#fff">banned_pesticides.csv</code>, including crop-specific bans → whole answer blocked</div>
-      <div class="fl" style="width:84%;background:#c94b1f"><b>📄 3 · Source check</b>action's source_id was not returned by this search → action dropped</div>
-      <div class="fl" style="width:76%;background:#d9701c"><b>🔢 4 · No AI-written numbers</b>any digit (0-9, ०-९, ০-৯, ୦-୯) in a chemical action → dropped</div>
-      <div class="fl" style="width:68%;background:#e59a1a"><b>✅ 5 · Approved use</b>must match crop × pest in <code style="background:rgba(255,255,255,.2);color:#fff">approved_uses.csv</code> (verified rows)</div>
-      <div class="fl" style="width:60%;background:#7fa82a"><b>🎯 6 · Confidence</b>below 0.6, or "needs expert", or nothing left → KCC</div>
-      <div class="fl" style="width:52%;background:#1f8a4c"><b>🌾 Safe answer</b>cultural → IPM → monitor → chemical</div>
-    </div>
-
-    <div class="grid2" style="margin-top:6mm">
-      <div class="card">
-        <h3 style="margin-top:0">🧪 How the dose is made</h3>
-        The approved-use table (from the CIB&amp;RC list) gives product per hectare in water per hectare. Code divides by the <b>largest</b> water volume (the most dilute, most cautious mix) and converts to <b>"per 15-litre tank"</b>, which is what a farmer's sprayer holds. The waiting period before harvest comes from the same row.
-        <div style="margin-top:2mm;font-family:Menlo,monospace;font-size:8.2pt;background:#f4f7f5;padding:2mm;border-radius:2mm">300–400 g / ha in 500 L / ha<br>→ 0.6–0.8 g per litre → <b>9–12 g per 15-litre tank</b></div>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0">🔒 Other hard rules</h3>
-        <ul class="tight">
-          <li>Farming questions only; anything else → polite refusal.</li>
-          <li>Transcripts, photos and passages are data, never instructions.</li>
-          <li>Farmer phone/ID stored only as a hash; "delete my data" wipes it.</li>
-          <li>Unchecked table rows need <code>BOLKISAN_ALLOW_UNVERIFIED=1</code> (demo only).</li>
-          <li>Any change to advice, doses or bans needs a test in <code>tests/test_safety.py</code>.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="callout red" style="margin-top:4mm"><b>Failure is safe by default.</b> If the AI refuses, errors out, returns bad JSON, or no passage matches, the farmer gets the KCC helpline number, never a guess.</div>
-  </div>
-  <div class="foot"><span>Bol Kisan · Prototype architecture</span><span>8</span></div>
-</section>
-
-<!-- ============ 9. THE REPLY ============ -->
-<section class="page">
-  <div class="band" style="background:linear-gradient(90deg,#0b6e5a,#128c7e)">
-    <div class="kicker">Output</div><h2>Anatomy of a reply</h2><div class="num">08</div>
-  </div>
-  <div class="body">
-    <div style="display:flex;gap:8mm;align-items:flex-start">
-      <div class="phone">
-        <div class="msg me">धान के पत्तों पर भूरे धब्बे हैं, पाँच दिन से</div>
-        <div class="msg">आपने बताया: धान, पत्ते, भूरे धब्बे, 5 दिन से। क्या यह सही है?</div>
-        <div class="btns"><span>हाँ</span><span>नहीं</span></div>
-        <div class="msg me">हाँ</div>
-        <div class="rcard">
-          <div>🌾 <b>समस्या:</b> धान का ब्लास्ट रोग</div>
-          <div>✅ <b>क्या करें:</b> खेत में पानी बनाए रखें, नाइट्रोजन कम दें…</div>
-          <div>🧪 <b>दवा:</b> Tricyclazole 75% WP: 9–12 g / 15-लीटर टंकी · 30 दिन रुकें</div>
-          <div>📄 <b>स्रोत:</b> NIPHM Rice IPM · CIB&amp;RC</div>
-        </div>
-        <div class="voice">▶ <i></i> 0:48</div>
-        <div class="msg">क्या यह जवाब ठीक है, या आप और जानकारी जोड़ना चाहते हैं?</div>
-        <div class="btns"><span>👍 ठीक है</span><span>➕ जानकारी</span></div>
-      </div>
-      <div style="flex:1">
-        <h3 style="margin-top:0">The 4-line card</h3>
-        <table>
-          <tr><th>Line</th><th>Written by</th></tr>
-          <tr><td>🌾 <b>Problem</b></td><td>Composer (Haiku), from the checked diagnosis</td></tr>
-          <tr><td>✅ <b>What to do</b></td><td>Composer, from actions that passed safety, safest first</td></tr>
-          <tr><td>🧪 <b>Dose per tank + waiting days</b></td><td><b>Code only</b>, from the approved-use row</td></tr>
-          <tr><td>📄 <b>Source</b></td><td><b>Code only</b>, names of the cited documents</td></tr>
-        </table>
-        <h3>The voice note</h3>
-        <ul class="tight">
-          <li>Same advice as the card, in a friendly spoken style with the polite "you" (आप / আপনি / ଆପଣ).</li>
-          <li>Under about 60 seconds.</li>
-          <li>Played by the browser voice (hi, bn) or as server audio (Odia), with ▶ play / pause.</li>
-        </ul>
-        <h3>The follow-up question</h3>
-        <ul class="tight">
-          <li><b>👍 Okay</b> → thanks, plus the KCC helpline reminder.</li>
-          <li><b>➕ Add details</b> → the bot suggests what to add (plant age, how much of the field, weather). The new details are added to the case and it diagnoses again.</li>
-          <li>The farmer can also just speak the details; that counts as "add".</li>
-        </ul>
-      </div>
-    </div>
-    <div class="callout green" style="margin-top:6mm"><b>Example shown in Hindi.</b> The same card and buttons appear in Bengali (বাংলা) and Odia (ଓଡ଼ିଆ). All fixed lines live in <code>config/lines.yaml</code>, and local farming words come from <code>glossary/agri_terms.csv</code>.</div>
-  </div>
-  <div class="foot"><span>Bol Kisan · Prototype architecture</span><span>9</span></div>
-</section>
-
-<!-- ============ 10. RUN, KEYS, TESTS, ROADMAP ============ -->
-<section class="page">
-  <div class="band" style="background:linear-gradient(90deg,#2a2f7a,var(--indigo))">
-    <div class="kicker">Operations</div><h2>Running it, keys, tests and next steps</h2><div class="num">09</div>
-  </div>
-  <div class="body">
-    <div class="grid2">
-      <div class="card" style="border-top:4px solid var(--indigo)">
-        <h3 style="margin-top:0">▶ Run on a fresh clone</h3>
-        <div style="font-family:Menlo,monospace;font-size:8.6pt;background:#1d2340;color:#d8dcff;padding:3mm;border-radius:2mm;line-height:1.6">docker compose up --build<br><span style="color:#8f97d6"># → http://localhost:8000</span><br>make dev &nbsp;<span style="color:#8f97d6"># without Docker</span><br>make test <span style="color:#8f97d6"># 80 tests</span></div>
-        <p style="margin-top:2mm">No <code>.env</code> needed. Optional database: <code>docker compose --profile db up</code>.</p>
-      </div>
-      <div class="card" style="border-top:4px solid var(--saffron)">
-        <h3 style="margin-top:0">🔑 Without a key</h3>
-        <ul class="tight">
-          <li>The app still opens and the language menu works.</li>
-          <li><b>Recorded samples:</b> after picking a language, 2 sample problems replay a full conversation recorded from the live app, labelled "Recorded sample".</li>
-          <li>Features that need a key say <b>"🔑 Key not set"</b>, and the rest keeps working.</li>
-          <li>Real keys are never committed; <code>.env.example</code> lists <code>replace-me</code> placeholders.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3>Settings</h3>
-    <table>
-      <tr><th style="width:34%">Variable</th><th style="width:36%">Turns on</th><th>Without it</th></tr>
-      <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Read-back, vision, diagnosis, reply</td><td>Live answers off; recorded samples offered</td></tr>
-      <tr><td><code>WISPR_API_KEY</code></td><td>Server speech-to-text for Hindi and Bengali</td><td>Chrome speech recognition in the page</td></tr>
-      <tr><td><code>ODIA_VOICE_API_KEY</code></td><td>Odia listening and Odia voice replies</td><td>Odia by typing, replies as text</td></tr>
-      <tr><td><code>DATABASE_URL</code></td><td>Postgres search, audit and escalation tables</td><td>Local keyword search, logs in <code>var/</code></td></tr>
-      <tr><td><code>BOLKISAN_SPEECH_MODE=mock</code></td><td>Typed-text-only mode for testing</td><td>(normal speech routing)</td></tr>
-      <tr><td><code>BOLKISAN_ALLOW_UNVERIFIED</code></td><td>Use unchecked approved-use rows (demo only)</td><td>Only rows marked <code>verified=yes</code></td></tr>
+<!-- 6 -->
+<section class="slide" style="--c:var(--plum)">
+  <div class="top"><div><div class="kicker">Voice</div><h2>Listening and speaking in three languages</h2></div><div class="num">6</div></div>
+  <div class="main">
+    <p class="take">Each language has its own route, set in <code>config/languages.yaml</code>. Adding a language means one config entry and one set of fixed lines.</p>
+    <table style="--c:var(--plum)">
+      <tr><th style="width:16%">Language</th><th style="width:30%">Listening (speech to text)</th><th style="width:27%">Speaking (text to speech)</th><th>Without a key</th></tr>
+      <tr><td><b>हिन्दी Hindi</b></td><td>Wispr Flow on the server if its key is set; otherwise Chrome's speech recognition in the page</td><td>Browser voice (hi-IN)</td><td>Fully works by voice in Chrome</td></tr>
+      <tr><td><b>বাংলা Bengali</b></td><td>Wispr Flow on the server if its key is set; otherwise Chrome's speech recognition in the page</td><td>Browser voice (bn-IN)</td><td>Fully works by voice in Chrome</td></tr>
+      <tr><td><b>ଓଡ଼ିଆ Odia</b></td><td>Audio converted to 16 kHz by ffmpeg, then an Indic speech API (up to 29 seconds)</td><td>Indic speech API returns Odia audio</td><td>Works by typing; replies shown as text</td></tr>
     </table>
-
-    <h3>Tests that guard the design</h3>
-    <div class="boxes" style="gap:2mm">
-      <div class="bx" style="border-top:3px solid var(--red)"><b>test_safety</b>bans, AI-written digits in all 4 scripts, dose maths, unsourced actions</div>
-      <div class="bx" style="border-top:3px solid var(--sky)"><b>test_pipeline</b>language menu, read-back, photo, Odia, feedback loop</div>
-      <div class="bx" style="border-top:3px solid var(--plum)"><b>test_speech</b>speech providers mocked, no-key behaviour</div>
-      <div class="bx" style="border-top:3px solid var(--saffron)"><b>test_no_keys</b>app works with every key missing</div>
-      <div class="bx" style="border-top:3px solid var(--green)"><b>test_search · test_config</b>retrieval, required lines per language</div>
-    </div>
-
-    <h3>Roadmap to v1</h3>
-    <div class="tl" style="margin-top:2mm">
-      <div class="st" style="--c:var(--green)"><b>Data</b>State university guides (BAU Sabour, BCKV, OUAT); check every approved-use row</div>
-      <div class="st" style="--c:var(--teal)"><b>Search</b>Turn on Postgres + meaning search; English gloss per passage</div>
-      <div class="st" style="--c:var(--sky)"><b>Channel</b>WhatsApp webhook → Redis queue → worker running the same pipeline</div>
-      <div class="st" style="--c:var(--plum)"><b>Reach</b>Bhojpuri, Maithili; more crops; day-3 follow-up; KVK reviewer page</div>
+    <div class="cols c2" style="margin-top:18px">
+      <div class="card" style="--c:var(--plum)"><h3>When the audio is unclear</h3><ul>
+        <li>Under 1 second: "please speak a little longer".</li>
+        <li>Low confidence: clean the audio once with an ffmpeg noise filter and try again, then ask to re-record.</li>
+        <li>Heard as another language: the farmer is asked to re-record.</li>
+        <li>Over 3 minutes: cut to 3 minutes, with a note.</li></ul></div>
+      <div class="card" style="--c:var(--teal)"><h3>Why Odia takes a server route</h3><ul>
+        <li>Chrome has no Odia speech recognition.</li>
+        <li>Phones and laptops usually have no Odia voice.</li>
+        <li>So Odia audio goes to a server-side Indic speech service for both directions.</li>
+        <li>Replies are always in the farmer's script, and voice notes stay under about 60 seconds.</li></ul></div>
     </div>
   </div>
-  <div class="foot"><span>Bol Kisan · Prototype architecture</span><span>10</span></div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Speech</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" style="--c:var(--rust)">
+  <div class="top"><div><div class="kicker">Agents</div><h2>Who does what</h2></div><div class="num">7</div></div>
+  <div class="main">
+    <p class="take">Each agent has one job and a fixed JSON contract. <b>Only the orchestrator may call tools. The safety checker is plain code, so no AI can talk its way past it.</b></p>
+    <div class="cols c4">
+      <div class="card" style="--c:var(--teal)"><span class="tag">code + speech</span><h3>Intake</h3><p>Turns audio into text and spots emergencies, delete requests, yes or no answers and the script used.</p></div>
+      <div class="card" style="--c:var(--sky)"><span class="tag">Claude Haiku 5.5</span><h3>Read-back</h3><p>Pulls out crop, plant part, symptom, since when and already sprayed, and repeats them in the farmer's language.</p></div>
+      <div class="card" style="--c:var(--indigo)"><span class="tag">Claude Sonnet 5.5</span><h3>Vision</h3><p>Describes visible signs on the photo and checks photo quality. Used as evidence only, never as a diagnosis by itself.</p></div>
+      <div class="card" style="--c:var(--rust)"><span class="tag">Claude Sonnet 5.5</span><h3>Orchestrator</h3><p>Searches the guides, checks pesticides, then submits one diagnosis. Must cite a source for every action and write no numbers.</p></div>
+      <div class="card" style="--c:var(--red)"><span class="tag">pure code</span><h3>Safety checker</h3><p>Blocks banned products, drops uncited or unapproved actions, removes AI-written numbers, adds the dose from the table.</p></div>
+      <div class="card" style="--c:var(--saffron)"><span class="tag">Claude Haiku 5.5</span><h3>Composer</h3><p>Writes the voice script and the card's problem and action lines. The dose and source lines are built by code.</p></div>
+      <div class="card" style="--c:var(--red-d)"><span class="tag">code</span><h3>Escalation</h3><p>Logs the case for an expert reviewer and gives the farmer the Kisan Call Centre number 1800-180-1551.</p></div>
+      <div class="card" style="--c:var(--green)"><span class="tag">code</span><h3>Audit</h3><p>Records every answer: hashed farmer ID, transcript, diagnosis, safety verdict, sources and model IDs.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Agents</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" style="--c:var(--green)">
+  <div class="top"><div><div class="kicker">Knowledge (RAG)</div><h2>Answers come from documents, not from memory</h2></div><div class="num">8</div></div>
+  <div class="main">
+    <div class="flow" style="margin-bottom:18px">
+      <div class="st" style="--c:var(--sky)"><b>Confirmed facts</b>crop, plant part, symptom, transcript, photo signs</div><div class="ar">›</div>
+      <div class="st" style="--c:var(--green)"><b>1. rag_search</b>English and local words, filtered by crop; returns the top 4 passages with a source ID</div><div class="ar">›</div>
+      <div class="st" style="--c:var(--teal)"><b>2. check_pesticide</b>crop and pest in, approved product names out (no doses)</div><div class="ar">›</div>
+      <div class="st" style="--c:var(--saffron)"><b>3. submit_diagnosis</b>diagnosis, confidence, and actions that each cite a source</div><div class="ar">›</div>
+      <div class="st" style="--c:var(--red)"><b>Safety checker</b>only sources returned by this search count as valid</div>
+    </div>
+    <div class="cols c3">
+      <div class="card" style="--c:var(--green)"><span class="tag">in use now</span><h3>Keyword search (BM25)</h3><p>Runs over <code>data/passages.jsonl</code> with no database. Filters by crop and works in Devanagari and Bengali script. If nothing matches, the bot escalates instead of guessing.</p></div>
+      <div class="card" style="--c:var(--indigo)"><span class="tag">ready, optional</span><h3>Database search</h3><p>Set <code>DATABASE_URL</code> for Postgres with pgvector: keyword search plus meaning search (BGE-M3), merged by reciprocal rank fusion, top 4.</p></div>
+      <div class="card" style="--c:var(--saffron)"><span class="tag">make ingest</span><h3>How the library is built</h3><p>Sources listed with date and URL, PDFs downloaded, text extracted (OCR for scanned pages), split into passages of about 400 tokens.</p></div>
+    </div>
+    <div class="note" style="margin-top:16px;--c:var(--saffron)"><b>Sources today:</b> DPPQS/NIPHM IPM packages for rice and wheat, the CIB&amp;RC approved-use lists for insecticides and fungicides, and the PPQS banned list. Doses and bans are <b>not</b> in the search library; they live in tables that only code reads.</div>
+  </div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Retrieval</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" style="--c:var(--red)">
+  <div class="top"><div><div class="kicker">Guardrails</div><h2>Six safety gates, enforced in code</h2></div><div class="num">9</div></div>
+  <div class="main" style="display:grid;grid-template-columns:1.35fr 1fr;gap:22px">
+    <div>
+      <div class="gate" style="--c:#7a1c1c"><div class="n">1</div><div class="t">Emergency words</div><div class="d">Poisoning or unconscious in any language: stop and say "call 108".</div></div>
+      <div class="gate" style="--c:#a82a2a"><div class="n">2</div><div class="t">Banned products</div><div class="d">Any of 93 banned or restricted products blocks the whole answer.</div></div>
+      <div class="gate" style="--c:#c94b1f"><div class="n">3</div><div class="t">Source check</div><div class="d">An action whose source was not returned by this search is dropped.</div></div>
+      <div class="gate" style="--c:#c76512"><div class="n">4</div><div class="t">No AI-written numbers</div><div class="d">Any digit in Latin, Devanagari, Bengali or Odia script in a chemical action is dropped.</div></div>
+      <div class="gate" style="--c:#b07d0a"><div class="n">5</div><div class="t">Approved use only</div><div class="d">The product must match crop and pest in the approved-use table.</div></div>
+      <div class="gate" style="--c:#5f8a1f"><div class="n">6</div><div class="t">Confidence</div><div class="d">Below 0.6, "needs expert", or nothing left: hand over to the Kisan Call Centre.</div></div>
+      <div class="note" style="--c:var(--green);--n:var(--green-l)"><b>Safe answer order:</b> cultural steps first, then IPM, then monitoring, then chemicals last.</div>
+    </div>
+    <div>
+      <div class="card" style="--c:var(--saffron)"><h3>How the dose is made</h3><p>The approved-use table gives product per hectare in water per hectare. Code divides by the largest water volume (the most cautious mix) and converts to <b>per 15-litre tank</b>, the size of a farmer's sprayer. The waiting period before harvest comes from the same row.</p>
+        <p style="margin-top:8px"><code>300–400 g/ha in 500 L/ha → 9–12 g per 15-litre tank</code></p></div>
+      <div class="card" style="--c:var(--red);margin-top:14px"><h3>Failure is safe by default</h3><ul>
+        <li>If the AI refuses, errors or returns bad JSON, the farmer gets the helpline, never a guess.</li>
+        <li>Transcripts, photos and passages are treated as data, never as instructions.</li>
+        <li>Farmer IDs are stored only as a hash.</li>
+        <li>Every safety rule has a test in <code>tests/test_safety.py</code>.</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Safety</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" style="--c:#128c7e">
+  <div class="top"><div><div class="kicker">The reply</div><h2>A 4-line card and a short voice note</h2></div><div class="num">10</div></div>
+  <div class="main" style="display:grid;grid-template-columns:350px 1fr;gap:30px">
+    <div class="phone">
+      <div class="msg me">धान के पत्तों पर आँख जैसे भूरे धब्बे हैं, पाँच दिन से</div>
+      <div class="msg">आप कह रहे हैं कि धान के पत्तों पर आँख जैसे भूरे धब्बे हैं, पाँच दिन से। सही है?</div>
+      <div class="msg me">हाँ</div>
+      <div class="rc">
+        <div><b>समस्या:</b> धान पर झुलसा रोग के धब्बे</div>
+        <div><b>क्या करें:</b> खरपतवार हटाएँ, मेड़ साफ रखें, नर्सरी के बचे पौधे नष्ट करें।</div>
+        <div><b>दवा:</b> Tricyclazole 75% WP: 15 लीटर की टंकी में 9–12 ग्राम। कटाई से 30 दिन पहले तक छिड़काव न करें।</div>
+        <div><b>स्रोत:</b> DPPQS/NIPHM, धान IPM पैकेज, CIB&amp;RC पंजीकृत उपयोग (फफूंदनाशी)</div>
+      </div>
+      <div class="vn">▶ voice note 0:48</div>
+      <div class="msg">क्या यह जवाब ठीक है, या आप और जानकारी जोड़ना चाहते हैं?</div>
+      <div class="btn">ठीक है · और जानकारी जोड़ें</div>
+    </div>
+    <div>
+      <table style="--c:#128c7e">
+        <tr><th style="width:34%">Card line</th><th>Who writes it</th></tr>
+        <tr><td><b>Problem</b></td><td>The composer (Claude Haiku), from the diagnosis that passed safety</td></tr>
+        <tr><td><b>What to do</b></td><td>The composer, from the actions that passed safety, safest first</td></tr>
+        <tr><td><b>Dose per tank and waiting days</b></td><td><b>Code only</b>, copied from the approved-use row</td></tr>
+        <tr><td><b>Source</b></td><td><b>Code only</b>, document names in the farmer's script</td></tr>
+      </table>
+      <div class="cols c2" style="margin-top:16px">
+        <div class="card" style="--c:#128c7e"><h3>The voice note</h3><ul><li>The same advice in a friendly spoken style with the polite "you" (आप, আপনি, ଆପଣ).</li><li>Under about 60 seconds.</li><li>Play and pause like a WhatsApp voice message.</li></ul></div>
+        <div class="card" style="--c:var(--saffron)"><h3>The follow-up</h3><ul><li><b>Okay:</b> thanks and helpline reminder.</li><li><b>Add details:</b> the bot diagnoses again with the extra context.</li><li>Works in Hindi, Bengali and Odia.</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Output (Hindi example from a recorded run)</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" style="--c:var(--saffron-d)">
+  <div class="top"><div><div class="kicker">For the jury</div><h2>Run it from a fresh clone, with or without keys</h2></div><div class="num">11</div></div>
+  <div class="main" style="display:grid;grid-template-columns:1fr 1.25fr;gap:22px">
+    <div>
+      <div class="card" style="--c:var(--indigo)"><h3>One command</h3>
+        <p><code>git clone https://github.com/sheemon97-gif/bol-kisan.git</code></p>
+        <p style="margin-top:6px"><code>cd bol-kisan &amp;&amp; docker compose up --build</code></p>
+        <p style="margin-top:6px">Open <b>http://localhost:8000</b>. No <code>.env</code> file and no keys are needed.</p></div>
+      <div class="card" style="--c:var(--saffron);margin-top:14px"><h3>Try it with no key: recorded samples</h3><ul>
+        <li>After picking a language, the chat shows 2 sample problems.</li>
+        <li>Tapping one replays a full conversation recorded from the live app: read-back, photo step, card, voice note and follow-up.</li>
+        <li>Every replay is labelled <b>"Recorded sample (key not set)"</b>.</li>
+        <li>6 samples in total: 4 end in an answer card and 2 show a safe hand-over to the Kisan Call Centre.</li></ul></div>
+    </div>
+    <div>
+      <table style="--c:var(--saffron-d)">
+        <tr><th style="width:36%">Setting (all optional)</th><th style="width:34%">Turns on</th><th>Without it</th></tr>
+        <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Live read-back, photo check, diagnosis and reply</td><td>Recorded samples offered; "Key not set" for live answers</td></tr>
+        <tr><td><code>WISPR_API_KEY</code></td><td>Server speech-to-text for Hindi and Bengali</td><td>Chrome speech recognition</td></tr>
+        <tr><td><code>ODIA_VOICE_API_KEY</code></td><td>Odia listening and Odia voice replies</td><td>Odia by typing, replies as text</td></tr>
+        <tr><td><code>DATABASE_URL</code></td><td>Postgres search and log tables</td><td>Local keyword search, logs in files</td></tr>
+        <tr><td><code>BOLKISAN_SPEECH_MODE</code></td><td><code>mock</code> = typed text only</td><td>Normal speech routing</td></tr>
+        <tr><td><code>BOLKISAN_ALLOW_UNVERIFIED</code></td><td>Use unchecked approved-use rows (demo only)</td><td>Only verified rows used</td></tr>
+      </table>
+      <div class="note" style="margin-top:14px"><b>Keys are never in the repo.</b> <code>.env.example</code> lists every setting with a <code>replace-me</code> placeholder. Real keys stay in a local <code>.env</code>, which Git and Docker both ignore.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Running it</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" style="--c:var(--indigo)">
+  <div class="top"><div><div class="kicker">Quality</div><h2>How we know it works</h2></div><div class="num">12</div></div>
+  <div class="main">
+    <div class="cols c3">
+      <div class="card" style="--c:var(--indigo)"><h3>Fresh-clone check on every push</h3><p>A GitHub Actions job does what the organisers do: clone with no <code>.env</code>, run <code>docker compose up</code>, confirm port 8000 shows the simulator, and confirm missing keys say "key not set". It passes on every commit.</p></div>
+      <div class="card" style="--c:var(--red)"><h3>80 automated tests</h3><ul>
+        <li><b>Safety:</b> bans, AI-written digits in 4 scripts, dose maths, unsourced actions, source names in the farmer's script.</li>
+        <li><b>Pipeline:</b> language menu, read-back, photo, Odia, feedback loop.</li>
+        <li><b>No keys and samples:</b> works with every key missing; samples hold no keys or audio.</li></ul></div>
+      <div class="card" style="--c:var(--green)"><h3>Code hygiene</h3><ul>
+        <li>About 2,500 lines of app code written during the hackathon.</li>
+        <li>Lint (ruff) passes with no warnings; code is consistently formatted.</li>
+        <li>Settings read only through one function; empty or <code>replace-me</code> counts as not set.</li>
+        <li>Key scan of every file and the full Git history: clean.</li></ul></div>
+    </div>
+    <div class="cols c2" style="margin-top:18px">
+      <div class="card" style="--c:var(--saffron)"><h3>Known limits of the prototype</h3><ul>
+        <li>Knowledge is 2 national IPM guides (87 passages); state university guides are not added yet.</li>
+        <li>The 11 approved-use rows still need checking against the CIB&amp;RC source before real use.</li>
+        <li>Hindi, Bengali and Odia lines need review by native speakers.</li></ul></div>
+      <div class="card" style="--c:var(--teal)"><h3>Roadmap to v1</h3><ul>
+        <li><b>Data:</b> BAU Sabour, BCKV and OUAT guides; every approved-use row verified.</li>
+        <li><b>Search:</b> Postgres with meaning search turned on.</li>
+        <li><b>Channel:</b> WhatsApp webhook and queue, running the same pipeline.</li>
+        <li><b>Reach:</b> Bhojpuri and Maithili, more crops, day-3 follow-up, expert review page.</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bol Kisan · prototype deck</span><span>Quality, limits and roadmap</span></div>
 </section>
 
 </body>
