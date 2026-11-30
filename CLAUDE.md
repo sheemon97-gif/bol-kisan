@@ -2,7 +2,7 @@
 
 Voice crop doctor for smallholder farmers. A farmer speaks a crop problem in **Hindi, Bengali or Odia** (Bhojpuri is parked for v1); the bot reads the key facts back, optionally looks at a photo, and replies with a short voice note plus a 4-line text card in the farmer's script. Every action is cited to a state agricultural university package of practices (PoP) or a CIB&RC approved use. POC channel: **web simulator only**. Crops: **paddy, wheat**.
 
-Full scope: `POC_REQUIREMENTS.md`. Behaviour: `docs/PRD.md`. Design: `docs/ARCHITECTURE.md`. Guardrails: `docs/SAFETY.md`. Original team plan: `docs/ACTIVITY2_PLAN.md`.
+Full scope: `POC_REQUIREMENTS.md`. Behaviour: `docs/PRD.md`. Design: `docs/ARCHITECTURE.md`. Guardrails: `docs/SAFETY.md`.
 
 ## Commands
 - `docker compose up --build` – the app on http://localhost:8000; works with no `.env` (features without a key show "key not set")

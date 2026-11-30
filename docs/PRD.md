@@ -1,6 +1,6 @@
 # PRD: Bol Kisan POC v0.1
 
-Source of truth for how the bot behaves. Full background and reasoning: `ACTIVITY2_PLAN.md`. Scope and acceptance targets: `../POC_REQUIREMENTS.md`.
+Source of truth for how the bot behaves. Scope and acceptance targets: `../POC_REQUIREMENTS.md`.
 
 ## Users and languages
 Smallholder farmers in Bihar and Jharkhand (Hindi) and West Bengal (Bengali). Bhojpuri is planned for v1. Many read little but already send voice notes. Speech mixes in Hindi and English input words (urea, DAP, brand names).

@@ -15,3 +15,6 @@ data/pdfs/raw/
 
 # Pitch deck: kept locally, not part of the repo
 docs/architecture/
+
+# Team plan: kept locally, not part of the repo
+docs/ACTIVITY2_PLAN.md
