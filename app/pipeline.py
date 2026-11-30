@@ -10,7 +10,7 @@ import base64
 import logging
 from dataclasses import dataclass, field
 
-from app import config, llm, store
+from app import config, llm, samples, store
 from app.agents import composer, escalation, intake, orchestrator, readback, safety, vision
 from app.store import Session
 
@@ -98,6 +98,10 @@ def handle(session_id: str, msg: Incoming) -> list[dict]:
     except config.KeyNotSet as e:
         # A feature that needs a key is switched off: say so plainly, keep the session usable.
         log.info("feature off: %s", e)
+        offer = samples.offer_items(s.language) if e.name == "ANTHROPIC_API_KEY" and s.language else []
+        if offer:  # no live answers: offer the recorded samples instead
+            out.items += offer
+            return out.items
         out.text(f"🔑 Key not set. {KEY_HELP.get(e.name, '')}".strip(), role="system")
         if e.name in ("WISPR_API_KEY", "ODIA_VOICE_API_KEY"):
             out.text(config.line(s.language or out.lang, "voice_unavailable"))
@@ -109,6 +113,14 @@ def handle(session_id: str, msg: Incoming) -> list[dict]:
 
 
 def _handle(s: Session, msg: Incoming, out: Out) -> None:
+    # 0. recorded sample replay (offered only when ANTHROPIC_API_KEY is not set)
+    if msg.kind == "choice" and samples.is_sample_choice(msg.text):
+        lang, items = samples.play(msg.text)
+        if lang:
+            out.lang = lang
+            out.items += items
+        return
+
     # 1. language choice
     if msg.kind == "choice" and msg.text.startswith("lang:"):
         code = msg.text.split(":", 1)[1]
@@ -122,6 +134,8 @@ def _handle(s: Session, msg: Incoming, out: Out) -> None:
             else:
                 s.step = "awaiting_problem"
                 out.text(config.line(code, "ask_problem"), speak=True)
+                if not config.key_set("ANTHROPIC_API_KEY"):
+                    out.items += samples.offer_items(code)
         return
     if s.language is None:
         _language_menu(out)
@@ -169,6 +183,8 @@ def _handle(s: Session, msg: Incoming, out: Out) -> None:
             s.consent = True
             s.step = "awaiting_problem"
             out.text(config.line(lang, "ask_problem"), speak=True)
+            if not config.key_set("ANTHROPIC_API_KEY"):
+                out.items += samples.offer_items(lang)
         else:
             out.text(config.line(lang, "consent_declined"))
             out.choices(_yes_no(lang))

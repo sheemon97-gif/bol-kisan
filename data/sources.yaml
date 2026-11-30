@@ -1,8 +1,9 @@
-# Every source the bot may cite. `text_file` + `pages` feed the keyword search
+# Every source the bot may cite. short_name is shown on the card, per language (falls back to hi).
+# `text_file` + `pages` feed the keyword search
 # (python -m app.rag.build_passages). Raw PDFs live in data/pdfs/raw (not committed).
 sources:
   - id: niphm-rice-ipm
-    short_name: "DPPQS/NIPHM, धान IPM पैकेज"
+    short_name: {hi: "DPPQS/NIPHM, धान IPM पैकेज", bn: "DPPQS/NIPHM, ধান IPM প্যাকেজ", or: "DPPQS/NIPHM, ଧାନ IPM ପ୍ୟାକେଜ"}
     title: "Integrated Pest Management Package for Rice"
     publisher: Directorate of Plant Protection, Quarantine & Storage; NCIPM; NIPHM
     state: ""
@@ -16,7 +17,7 @@ sources:
     note: "Annexures I, VI, VII (2013 pesticide lists) deliberately excluded: they list products banned since."
 
   - id: niphm-wheat-ipm
-    short_name: "DPPQS/NIPHM, गेहूँ IPM पैकेज"
+    short_name: {hi: "DPPQS/NIPHM, गेहूँ IPM पैकेज", bn: "DPPQS/NIPHM, গম IPM প্যাকেজ", or: "DPPQS/NIPHM, ଗହମ IPM ପ୍ୟାକେଜ"}
     title: "AESA based IPM Package for Wheat"
     publisher: Directorate of Plant Protection, Quarantine & Storage; NIPHM
     state: ""
@@ -29,7 +30,7 @@ sources:
     pages: "9-10,23-33,37-50,54-64,69"
 
   - id: cibrc-mup-fungicides-2026-09-30
-    short_name: "CIB&RC पंजीकृत उपयोग (फफूंदनाशी)"
+    short_name: {hi: "CIB&RC पंजीकृत उपयोग (फफूंदनाशी)", bn: "CIB&RC নিবন্ধিত ব্যবহার (ছত্রাকনাশক)", or: "CIB&RC ପଞ୍ଜୀକୃତ ବ୍ୟବହାର (କବକନାଶକ)"}
     title: "Major Uses of Pesticides (Fungicides), up to 30.09.2026"
     publisher: Central Insecticides Board & Registration Committee, DPPQS
     url: "https://ppqs.gov.in/sites/default/files/Fungicide%20MUP%20%20as%20on%2030.09.2026.pdf"
@@ -38,7 +39,7 @@ sources:
     note: "Not in keyword search. Rows transcribed into data/approved_uses.csv."
 
   - id: cibrc-mup-insecticides-2026-09-30
-    short_name: "CIB&RC पंजीकृत उपयोग (कीटनाशी)"
+    short_name: {hi: "CIB&RC पंजीकृत उपयोग (कीटनाशी)", bn: "CIB&RC নিবন্ধিত ব্যবহার (কীটনাশক)", or: "CIB&RC ପଞ୍ଜୀକୃତ ବ୍ୟବହାର (କୀଟନାଶକ)"}
     title: "Major Uses of Pesticides (Insecticides), up to 30.09.2026"
     publisher: Central Insecticides Board & Registration Committee, DPPQS
     url: "https://ppqs.gov.in/sites/default/files/MUP%20%28insecticide%29%20%2030.09.2026.pdf"

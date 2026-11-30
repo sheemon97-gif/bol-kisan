@@ -13,6 +13,8 @@ docker compose up --build
 
 Open **http://localhost:8000**. No `.env` file and no keys are needed: the main screen (language choice inside the phone frame) loads, and anything that needs a key shows **"🔑 Key not set"** in the chat when you use it.
 
+**Try it without a key:** after you pick a language, the chat offers sample problems. Tapping one replays a full conversation (read-back, photo step, answer card, voice note, follow-up) that was recorded earlier from the live app and is labelled **"📋 Recorded sample (key not set)"**. The recordings hold bot replies only, no keys (`data/samples.json`, made with `python -m scripts.record_samples`).
+
 Without Docker: `uv sync && make dev` (needs Python 3.12, [uv](https://docs.astral.sh/uv/) and `ffmpeg`).
 
 ## Environment variables and API keys
@@ -21,7 +23,7 @@ All variables are optional and listed with placeholder values in [.env.example](
 
 | Variable | What it turns on | Without it |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Read-back, photo check, diagnosis and the reply (Claude Sonnet 5.5 and Haiku 5.5) | Language choice works; a problem gets "🔑 Key not set. Answers are turned off." |
+| `ANTHROPIC_API_KEY` | Read-back, photo check, diagnosis and the reply (Claude Sonnet 5.5 and Haiku 5.5) | Language choice works; live answers are off and the chat offers recorded samples instead |
 | `WISPR_API_KEY` | Server speech-to-text for Hindi and Bengali (Wispr Flow) | The page uses Chrome's own speech recognition for Hindi and Bengali |
 | `ODIA_VOICE_API_KEY` | Odia speech-to-text and Odia voice replies (an Indic speech API) | Odia works by typing; replies are shown as text |
 | `DATABASE_URL` | Postgres + pgvector search, audit and escalation tables (`docker compose --profile db up`) | Keyword search over `data/passages.jsonl`; logs go to `var/*.jsonl` |

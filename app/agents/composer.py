@@ -55,12 +55,12 @@ def dose_lines(verdict: SafetyVerdict, lang: str) -> list[str]:
     ]
 
 
-def source_names(source_ids: list[str]) -> str:
+def source_names(source_ids: list[str], lang: str = "hi") -> str:
     from app.rag.sources import short_name
 
     names = []
     for sid in source_ids:
-        n = short_name(sid)
+        n = short_name(sid, lang)
         if n not in names:
             names.append(n)
     return ", ".join(names)
@@ -87,7 +87,7 @@ def compose(diag: Diagnosis, verdict: SafetyVerdict, lang: str) -> Reply:
     )
     doses = dose_lines(verdict, lang)
     sids = [a.source_id for a in verdict.actions] + [d.source_id for d in verdict.doses]
-    sources = source_names(sids)
+    sources = source_names(sids, lang)
     voice = " ".join([composed.voice_script, *doses])
     card = {
         "problem": composed.card_problem,

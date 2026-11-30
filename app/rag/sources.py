@@ -15,7 +15,10 @@ def sources() -> dict[str, dict]:
     return {s["id"]: s for s in raw.get("sources", [])}
 
 
-def short_name(source_id: str) -> str:
-    """'bau-sabour-paddy-pop:p12:3' -> 'BAU Sabour, paddy PoP'"""
+def short_name(source_id: str, lang: str = "hi") -> str:
+    """'niphm-rice-ipm:p12:3' -> the card name in the farmer's script (falls back to Hindi)."""
     base = source_id.split(":", 1)[0]
-    return sources().get(base, {}).get("short_name", base)
+    name = sources().get(base, {}).get("short_name", base)
+    if isinstance(name, dict):
+        return name.get(lang) or name.get("hi") or base
+    return name

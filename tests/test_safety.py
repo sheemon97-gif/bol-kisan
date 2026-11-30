@@ -161,3 +161,13 @@ def test_real_banned_list_loads_and_blocks_known_products():
     assert not safety_data.banned_hits("chlorpyrifos", "paddy")  # crop-specific ban only
     assert safety_data.banned_hits("trifluralin", "paddy")
     assert not safety_data.banned_hits("trifluralin", "wheat")
+
+
+def test_card_source_uses_farmer_script():
+    """Rule 4: the card's source line is in the farmer's script too."""
+    from app.agents.composer import source_names
+
+    assert "ধান" in source_names(["niphm-rice-ipm:p10:0"], "bn")
+    assert "ଧାନ" in source_names(["niphm-rice-ipm:p10:0"], "or")
+    assert "धान" in source_names(["niphm-rice-ipm:p10:0"], "hi")
+    assert "धान" in source_names(["niphm-rice-ipm:p10:0"], "bho")  # falls back to Hindi
