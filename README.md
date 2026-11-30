@@ -2,7 +2,6 @@
 
 A voice crop doctor for smallholder farmers in **Hindi, Bengali and Odia**, demoed through a WhatsApp-style web simulator. The farmer speaks or types a paddy or wheat problem. The bot reads the key facts back, can look at a photo, then replies with a short voice note and a 4-line card in the farmer's script. Every action is cited to a government source, doses come only from an approved-use table, banned products are blocked in code, and anything uncertain is sent to the Kisan Call Centre (1800-180-1551).
 
-- Pitch deck (architecture, 12 landscape slides): [docs/architecture/Bol_Kisan_Architecture.pdf](docs/architecture/Bol_Kisan_Architecture.pdf)
 - Scope: [POC_REQUIREMENTS.md](POC_REQUIREMENTS.md) · Behaviour: [docs/PRD.md](docs/PRD.md) · Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Guardrails: [docs/SAFETY.md](docs/SAFETY.md)
 
 ## Run it
