@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+secrets/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+var/*
+!var/.gitkeep
+data/pdfs/raw/
+.claude/settings.local.json
+.DS_Store

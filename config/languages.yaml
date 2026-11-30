@@ -1,0 +1,55 @@
+# Speech routing per language. Switching a provider is a config change, not a code change.
+# ASR providers: wispr | sarvam | mock        TTS providers: browser | syspin | sarvam
+# With no Wispr key the simulator uses Chrome's speech recognition (bcp47 below).
+# BOLKISAN_SPEECH_MODE=mock overrides every provider with mock (typed text only).
+# Demo languages: Hindi, Bengali and Odia. Bhojpuri lines stay in config/lines.yaml for later.
+default: hi
+# false: skip the consent/terms line and ask for the problem right after the language pick
+# (demo setting). Set true before any real farmer uses the bot.
+ask_consent: false
+confidence_threshold: 0.6
+max_audio_seconds: 180
+min_audio_seconds: 1
+
+languages:
+  hi:
+    name: Hindi
+    native_name: हिन्दी
+    script: devanagari
+    bcp47: hi-IN              # browser voice
+    state: Bihar              # PoP documents searched first
+    doc_language: hi
+    fallback_language: hi
+    asr:
+      provider: wispr
+    tts:
+      provider: browser
+
+  bn:
+    name: Bengali
+    native_name: বাংলা
+    script: bengali
+    bcp47: bn-IN
+    state: West Bengal
+    doc_language: bn
+    fallback_language: hi
+    asr:
+      provider: wispr         # language is always passed: Wispr cannot detect Bengali
+    tts:
+      provider: browser
+
+  or:
+    name: Odia
+    native_name: ଓଡ଼ିଆ
+    script: odia
+    bcp47: or-IN
+    state: Odisha
+    doc_language: or
+    fallback_language: hi
+    asr:
+      provider: sarvam        # Chrome cannot recognise Odia speech; ODIA_VOICE_API_KEY
+      language_code: od-IN
+    tts:
+      provider: sarvam        # no Odia browser voice on macOS/Chrome; ODIA_VOICE_API_KEY
+      language_code: od-IN    # provider's code for Odia
+      fallback: browser       # without the key: text only, the simulator says "key not set"

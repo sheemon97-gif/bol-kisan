@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bol Kisan simulator</title>
+<style>
+  /* Chat colours follow a familiar messenger look so a demo reads like a real phone chat. */
+  :root {
+    --stage: #e9ecef; --stage-ink: #3b4a54; --panel: #ffffff;
+    --wall: #efeae2; --doodle: rgb(0 0 0 / 0.045);
+    --bar: #f6f5f3; --bar-line: #d9d9d9; --ink: #111b21; --muted: #667781;
+    --in: #ffffff; --out: #d9fdd3; --green: #00a884; --green-dark: #008069;
+    --tick: #53bdeb; --pill: #ffffff; --notice: #fff5c4; --notice-ink: #54656f;
+    --field: #ffffff; --btn-ink: #027eb5; --rec: #ea0038;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --stage: #12181c; --stage-ink: #aebac1; --panel: #1f2c34;
+      --wall: #0b141a; --doodle: rgb(255 255 255 / 0.035);
+      --bar: #1f2c34; --bar-line: #2a3942; --ink: #e9edef; --muted: #8696a0;
+      --in: #202c33; --out: #005c4b; --pill: #182229; --notice: #182229; --notice-ink: #ffd279;
+      --field: #2a3942; --btn-ink: #53bdeb;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--stage); color: var(--ink);
+         font: 15px/1.38 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Kohinoor Devanagari",
+               "Noto Sans Devanagari", "Kohinoor Bangla", "Noto Sans Bengali", "Helvetica Neue", sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+
+  /* ---------- stage: presenter notes beside the phone ---------- */
+  .stage { min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+           gap: 40px; padding: 16px; }
+  .notes { width: 260px; color: var(--stage-ink); font-size: 13px; }
+  .notes h2 { font-size: 17px; margin: 0 0 6px; color: var(--ink); }
+  .notes p { margin: 6px 0; }
+  .howto { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .howto li { display: flex; align-items: center; gap: 10px; }
+  .howto .ico, .howto .lang { width: 28px; height: 28px; flex: none; display: grid; place-items: center;
+                              border-radius: 50%; background: var(--panel); color: var(--btn-ink);
+                              box-shadow: 0 0 0 1px var(--bar-line); }
+  .howto .ico svg { stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .howto .dot.red { background: var(--rec); box-shadow: none; }
+  .howto .dot.green { background: var(--green); box-shadow: none; }
+  .howto .plain { font-size: 14px; }
+  .howto .lang { font-weight: 600; font-size: 14px; color: var(--ink); }
+  .notes .reset { margin-top: 10px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--bar-line);
+                  background: var(--panel); cursor: pointer; }
+  .status { margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: var(--notice);
+            color: var(--notice-ink); font-size: 12px; }
+
+  /* ---------- iPhone 16 frame (screen 393 x 852 pt) ---------- */
+  .phone-slot { width: calc(421px * var(--s, 1)); height: calc(880px * var(--s, 1)); flex: none; }
+  .phone { width: 421px; height: 880px; padding: 14px; border-radius: 68px; position: relative;
+           transform: scale(var(--s, 1)); transform-origin: top left;
+           background: linear-gradient(145deg, #3a3d42, #1d1e21 40%, #2c2e33);
+           box-shadow: 0 0 0 2px #8e9196, 0 0 0 4px #2a2b2e, 0 30px 60px rgb(0 0 0 / 0.35); }
+  .phone::before, .phone::after { content: ""; position: absolute; background: #2a2b2e; border-radius: 3px; }
+  .phone::before { left: -7px; top: 150px; width: 5px; height: 34px;   /* action button */
+                   box-shadow: 0 66px 0 #2a2b2e, 0 128px 0 #2a2b2e; }  /* volume up / down */
+  .phone::after  { right: -7px; top: 230px; width: 5px; height: 96px;   /* side button */ }
+  .screen { width: 393px; height: 852px; border-radius: 55px; overflow: hidden; position: relative;
+            background: var(--wall); display: flex; flex-direction: column; }
+  .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 125px; height: 37px;
+            border-radius: 20px; background: #000; z-index: 5; }
+  .home { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 140px; height: 5px;
+          border-radius: 3px; background: var(--ink); opacity: 0.85; z-index: 5; }
+
+  /* ---------- iOS status bar ---------- */
+  .sbar { height: 54px; flex: none; display: flex; align-items: center; justify-content: space-between;
+          padding: 6px 34px 0 46px; background: var(--bar); font-weight: 600; font-size: 16px; }
+  .sbar .right { display: flex; gap: 6px; align-items: center; }
+  .sbar svg { fill: var(--ink); }
+
+  /* ---------- chat header ---------- */
+  .chead { flex: none; display: flex; align-items: center; gap: 8px; padding: 4px 12px 8px 6px;
+           background: var(--bar); border-bottom: 0.5px solid var(--bar-line); }
+  .chead .back { display: flex; align-items: center; color: var(--btn-ink); background: none; border: 0;
+                 padding: 4px; cursor: pointer; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--green-dark); flex: none;
+            display: grid; place-items: center; font-size: 20px; }
+  .who { flex: 1; min-width: 0; line-height: 1.2; }
+  .who b { display: block; font-size: 16px; font-weight: 600; }
+  .who span { font-size: 12.5px; color: var(--muted); }
+  .chead .acts { display: flex; gap: 22px; color: var(--btn-ink); }
+  .chead .acts svg { stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+  /* ---------- messages ---------- */
+  #log { flex: 1; overflow-y: auto; padding: 8px 14px 10px; display: flex; flex-direction: column; gap: 2px;
+         background-color: var(--wall); scrollbar-width: none;
+         background-image: radial-gradient(var(--doodle) 1.4px, transparent 1.6px),
+                           radial-gradient(var(--doodle) 1.4px, transparent 1.6px);
+         background-size: 26px 26px; background-position: 0 0, 13px 13px; }
+  #log::-webkit-scrollbar { display: none; }
+  .pill { align-self: center; background: var(--pill); color: var(--muted); font-size: 12px; padding: 4px 10px;
+          border-radius: 8px; margin: 6px 0; box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13); }
+  .notice { align-self: center; max-width: 88%; text-align: center; background: var(--notice);
+            color: var(--notice-ink); font-size: 12.5px; padding: 6px 10px; border-radius: 8px; margin: 4px 0;
+            box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13); white-space: pre-wrap; }
+  .msg { position: relative; max-width: 82%; padding: 6px 8px 7px 9px; border-radius: 8px; background: var(--in);
+         align-self: flex-start; white-space: pre-wrap; word-wrap: break-word;
+         box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13); margin-top: 1px; }
+  .msg.me { align-self: flex-end; background: var(--out); }
+  .msg.tail { margin-top: 8px; }
+  .msg.tail.bot { border-top-left-radius: 0; }
+  .msg.tail.me { border-top-right-radius: 0; }
+  .msg.tail::before { content: ""; position: absolute; top: 0; width: 8px; height: 13px; }
+  .msg.tail.bot::before { left: -8px; background: var(--in); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  .msg.tail.me::before { right: -8px; background: var(--out); clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .meta { float: right; margin: 6px 0 -4px 10px; font-size: 11px; color: var(--muted);
+          display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .meta svg { fill: currentColor; }
+  .meta.read { color: var(--tick); }
+  .meta .t { color: var(--muted); }
+  .say { background: none; border: 0; padding: 0 2px; cursor: pointer; color: var(--green); font-size: 13px; }
+  .msg img { display: block; max-width: 220px; border-radius: 6px; }
+  .transcript { display: block; clear: both; margin-top: 4px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* voice note */
+  .vn { display: flex; align-items: center; gap: 8px; min-width: 210px; }
+  .vn .play { width: 34px; height: 34px; border: 0; background: none; cursor: pointer; padding: 0;
+              color: var(--muted); display: grid; place-items: center; }
+  .vn .wave { flex: 1; display: flex; align-items: center; gap: 2px; height: 26px; }
+  .vn .wave i { flex: 1; background: var(--muted); opacity: 0.55; border-radius: 2px; }
+  .vn.playing .wave i { background: var(--green); opacity: 0.9; }
+  .vn .vavatar { width: 38px; height: 38px; border-radius: 50%; background: var(--green-dark); flex: none;
+                 display: grid; place-items: center; font-size: 18px; position: relative; }
+  .vn .vavatar::after { content: "🎤"; position: absolute; right: -4px; bottom: -3px; font-size: 13px; }
+  .vn .dur { position: absolute; left: 52px; bottom: 5px; font-size: 11px; color: var(--muted); }
+
+  /* answer card */
+  .card div { margin: 2px 0; }
+  .card b { font-weight: 600; }
+
+  /* reply buttons under a bot message */
+  .choices { align-self: flex-start; width: 82%; display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+  .choices button { background: var(--in); border: 0; border-radius: 8px; padding: 9px; color: var(--btn-ink);
+                    cursor: pointer; font-weight: 500; box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13); }
+  .choices button:active { filter: brightness(0.95); }
+
+  /* typing dots */
+  .typing { display: flex; gap: 4px; padding: 10px 12px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: 0.4;
+              animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.2s; } .typing i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 50% { opacity: 1; } }
+
+  /* ---------- input bar ---------- */
+  form { flex: none; display: flex; align-items: flex-end; gap: 8px; padding: 6px 10px 30px; background: var(--bar);
+         border-top: 0.5px solid var(--bar-line); }
+  .ib { width: 34px; height: 36px; border: 0; background: none; color: var(--btn-ink); cursor: pointer; padding: 0;
+        display: grid; place-items: center; flex: none; }
+  .ib svg { stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .field { flex: 1; min-width: 0; display: flex; align-items: center; background: var(--field);
+           border: 0.5px solid var(--bar-line); border-radius: 18px; min-height: 36px; padding: 0 10px; }
+  .field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink);
+                 font: inherit; padding: 7px 0; }
+  .recbar { display: none; flex: 1; min-width: 0; align-items: center; gap: 8px; min-height: 36px; color: var(--ink);
+            font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .recbar .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rec); flex: none;
+                 animation: blink 1s infinite; }
+  .recbar span:last-child { overflow: hidden; text-overflow: ellipsis; }
+  form.recording .recbar { display: flex; }
+  form.recording .field, form.recording #cam, form.recording #plus { display: none; }
+  #mic { width: 36px; height: 36px; border-radius: 50%; }
+  #mic.send { background: var(--green); color: #fff; }
+  form.recording #mic { background: var(--rec); color: #fff; }
+
+  /* ---------- in-chat camera ---------- */
+  .cam { position: absolute; inset: 0; z-index: 4; background: #000; color: #fff; display: none;
+         flex-direction: column; }
+  .cam.open { display: flex; }
+  .cam video, .cam img { flex: 1; min-height: 0; width: 100%; object-fit: cover; background: #000; }
+  .cam .top { position: absolute; top: 58px; left: 0; right: 0; display: flex; justify-content: space-between;
+              padding: 0 18px; }
+  .cam .round { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgb(0 0 0 / 0.4); color: #fff;
+                font-size: 20px; cursor: pointer; display: grid; place-items: center; }
+  .cam .bottom { flex: none; height: 150px; display: flex; align-items: center; justify-content: space-around;
+                 padding-bottom: 26px; }
+  .cam .shutter { width: 72px; height: 72px; border-radius: 50%; border: 4px solid #fff; background: transparent;
+                  cursor: pointer; padding: 4px; }
+  .cam .shutter::after { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff; }
+  .cam .gallery { width: 44px; height: 44px; border-radius: 10px; border: 2px solid #fff; background: #333;
+                  color: #fff; cursor: pointer; font-size: 20px; }
+  .cam .sendbtn { width: 58px; height: 58px; border-radius: 50%; border: 0; background: var(--green); color: #fff;
+                  cursor: pointer; display: grid; place-items: center; }
+  .cam .hint { position: absolute; bottom: 160px; left: 0; right: 0; text-align: center; font-size: 13px;
+               opacity: 0.85; }
+  .cam [hidden] { display: none !important; }
+
+  /* ---------- phones and small windows: no frame, the chat fills the screen ---------- */
+  @media (max-width: 720px) {
+    .notes { display: none; }
+    .stage { padding: 0; display: block; }
+    .phone-slot { width: 100%; height: 100dvh; }
+    .phone { width: 100%; height: 100%; padding: 0; border-radius: 0; transform: none; box-shadow: none;
+             background: none; }
+    .phone::before, .phone::after, .island, .sbar, .home { display: none; }
+    .screen { width: 100%; height: 100%; border-radius: 0; }
+    .chead { padding-top: max(8px, env(safe-area-inset-top)); }
+    form { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="notes">
+    <h2>Bol Kisan simulator</h2>
+    <ul class="howto" id="hint">
+      <li><span class="lang">अ</span>Pick हिन्दी, বাংলা or ଓଡ଼ିଆ</li>
+      <li><span class="ico"><svg width="18" height="18" viewBox="0 0 22 22"><rect x="7" y="2" width="8" height="12" rx="4"/><path d="M4 10.5a7 7 0 0 0 14 0M11 17.5V21" stroke-linecap="round"/></svg></span>Tap to speak</li>
+      <li><span class="ico dot red"><svg width="10" height="10" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="2" fill="#fff" stroke="none"/></svg></span>Tap again to send</li>
+      <li><span class="ico dot green"><svg width="13" height="13" viewBox="0 0 18 18"><path d="M2 9h12M9 3l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Or type and send</li>
+      <li><span class="ico"><svg width="20" height="18" viewBox="0 0 26 22"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h2.6l1.6-2.2h6.6L17.9 4h2.6A2.5 2.5 0 0 1 23 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 3 17.5z" stroke-linejoin="round"/><circle cx="13" cy="11.5" r="4.2"/></svg></span>Take a leaf photo</li>
+      <li><span class="ico"><svg width="16" height="16" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke-linecap="round"/></svg></span>Choose a photo from the gallery</li>
+      <li><span class="ico plain">🔊</span>Hear a reply again</li>
+    </ul>
+    <p>Use Chrome for voice.</p>
+    <button id="reset" class="reset" type="button">↻ New farmer</button>
+    <div class="status" id="status" hidden></div>
+  </aside>
+
+  <div class="phone-slot" id="slot">
+    <div class="phone">
+      <div class="screen">
+        <div class="island"></div>
+        <div class="sbar">
+          <span id="clock">9:41</span>
+          <span class="right" aria-hidden="true">
+            <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.4l1.2-1.3A10.7 10.7 0 0 0 8 .4C5.2.4 2.6 1.5.6 3.3l1.2 1.3A8.9 8.9 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.9 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zm0 3.6c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.6c-.4-.4-.9-.6-1.5-.6z"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><rect x="24.5" y="4" width="2" height="5" rx="1" opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <div class="chead">
+          <button class="back" type="button" aria-label="Back">
+            <svg width="13" height="21" viewBox="0 0 13 21"><path d="M11 2 2.5 10.5 11 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="avatar" aria-hidden="true">🌾</div>
+          <div class="who"><b id="title">Bol Kisan</b><span id="presence">online</span></div>
+          <div class="acts" aria-hidden="true">
+            <svg width="24" height="20" viewBox="0 0 24 20"><rect x="1" y="4" width="15" height="12" rx="3"/><path d="m16 8.5 6-3.5v10l-6-3.5"/></svg>
+            <svg width="20" height="20" viewBox="0 0 20 20"><path d="M6.2 1.5 3 2.3C2 2.6 1.4 3.6 1.6 4.6c1.3 7 6.8 12.5 13.8 13.8 1 .2 2-.4 2.3-1.4l.8-3.2-3.9-1.9-1.9 2.1c-2.6-1.2-4.6-3.2-5.8-5.8l2.1-1.9z" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div id="log" aria-live="polite"></div>
+
+        <form id="f" autocomplete="off">
+          <input type="file" id="photo" accept="image/*" hidden>
+          <button class="ib" type="button" id="plus" aria-label="Attach">
+            <svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke-linecap="round"/></svg>
+          </button>
+          <div class="field">
+            <input type="text" id="t" placeholder="Message" aria-label="Message">
+          </div>
+          <div class="recbar"><span class="dot"></span><span id="rectime">0:00</span><span id="recwords"></span></div>
+          <button class="ib" type="button" id="cam" aria-label="Send photo">
+            <svg width="26" height="22" viewBox="0 0 26 22"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h2.6l1.6-2.2h6.6L17.9 4h2.6A2.5 2.5 0 0 1 23 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 3 17.5z" stroke-linejoin="round"/><circle cx="13" cy="11.5" r="4.2"/></svg>
+          </button>
+          <button class="ib" type="button" id="mic" aria-label="Tap to record"></button>
+        </form>
+        <div class="cam" id="camview" aria-label="Camera">
+          <video id="camvideo" playsinline muted></video>
+          <img id="campreview" alt="Photo preview" hidden>
+          <div class="top">
+            <button class="round" type="button" id="camclose" aria-label="Close">✕</button>
+            <button class="round" type="button" id="camflip" aria-label="Switch camera">⟲</button>
+          </div>
+          <div class="hint" id="camhint">Close-up of the sick leaf, in daylight</div>
+          <div class="bottom" id="camshoot">
+            <button class="gallery" type="button" id="camgallery" aria-label="Choose from gallery">🖼️</button>
+            <button class="shutter" type="button" id="camsnap" aria-label="Take photo"></button>
+            <span style="width:44px"></span>
+          </div>
+          <div class="bottom" id="camconfirm" hidden>
+            <button class="round" type="button" id="camretake" aria-label="Retake">↺</button>
+            <button class="sendbtn" type="button" id="camsend" aria-label="Send photo">
+              <svg width="22" height="22" viewBox="0 0 18 18"><path d="M2 9h12M9 3l6 6-6 6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const log = document.getElementById("log");
+const form = document.getElementById("f");
+const input = document.getElementById("t");
+const mic = document.getElementById("mic");
+const presence = document.getElementById("presence");
+let sid;
+let farmerLang = null;     // bcp47 of the language the farmer picked
+let voiceMode = "server";  // "browser" when there is no Wispr key (set from /sim/status)
+let serverVoice = [];      // bcp47 codes the server transcribes itself (Odia)
+// Record audio for the server, or let Chrome recognise speech in the page?
+function useBrowserRecognition() { return voiceMode === "browser" && !serverVoice.includes(farmerLang); }
+const TITLE = { "hi-IN": "बोल किसान", "bn-IN": "বোল কিষাণ", "or-IN": "ବୋଲ କିଷାନ" };
+let saidNoVoice = {};       // say "no voice" once per language, not on every message
+// Every page load is a new farmer, so it always opens on the Hindi / Bengali choice.
+newSession();
+
+function newSession() {
+  sid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).replace(/-/g, "");
+}
+
+// ---------- frame: scale the phone to fit the window ----------
+function fit() {
+  const s = Math.min(1, (innerHeight - 32) / 880, (innerWidth - 32) / 421);
+  document.getElementById("slot").style.setProperty("--s", s.toFixed(3));
+}
+addEventListener("resize", fit); fit();
+function hhmm(d = new Date()) { return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M$/i, ""); }
+function tick() { document.getElementById("clock").textContent = hhmm(); }
+tick(); setInterval(tick, 15000);
+
+// ---------- icons ----------
+const ICON = {
+  mic: '<svg width="22" height="22" viewBox="0 0 22 22"><rect x="7" y="2" width="8" height="12" rx="4"/><path d="M4 10.5a7 7 0 0 0 14 0M11 17.5V21" stroke-linecap="round"/></svg>',
+  stop: '<svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>',
+  send: '<svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 9h12M9 3l6 6-6 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ticks: '<svg width="16" height="11" viewBox="0 0 16 11"><path d="M11.1.6 4.6 7.9 1.9 5.3.8 6.4l3.9 3.8L12.2 1.7zM15.2.6 8.7 7.9l-.9-.9-1.1 1.2 2 2 7.6-8.5z"/></svg>',
+  play: '<svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3.5v15l12-7.5z" fill="currentColor"/></svg>',
+  pause: '<svg width="22" height="22" viewBox="0 0 22 22"><rect x="5" y="3.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="13" y="3.5" width="4" height="15" rx="1" fill="currentColor"/></svg>',
+};
+function setMicIcon() {
+  const typing = input.value.trim().length > 0 && !form.classList.contains("recording");
+  mic.classList.toggle("send", typing);
+  mic.innerHTML = form.classList.contains("recording") ? ICON.stop : typing ? ICON.send : ICON.mic;
+  mic.setAttribute("aria-label", form.classList.contains("recording") ? "Tap to stop" : typing ? "Send" : "Tap to record");
+}
+input.addEventListener("input", setMicIcon);
+setMicIcon();
+
+// ---------- message bubbles ----------
+function lastSide() {
+  const el = [...log.children].reverse().find((e) => e.classList.contains("msg") || e.classList.contains("choices"));
+  return el ? (el.classList.contains("me") ? "me" : "bot") : null;
+}
+function meta(side) {
+  const m = document.createElement("span");
+  m.className = "meta";
+  m.innerHTML = `<span class="t">${hhmm()}</span>` + (side === "me" ? ICON.ticks : "");
+  return m;
+}
+function bubble(side, text, extra = "") {
+  const d = document.createElement("div");
+  d.className = `msg ${side} ${extra}`.trim();
+  if (lastSide() !== side) d.classList.add("tail");
+  if (text) d.appendChild(document.createTextNode(text));
+  d.appendChild(meta(side));
+  log.appendChild(d); scrollDown(); return d;
+}
+function notice(text) {
+  const d = document.createElement("div"); d.className = "notice"; d.textContent = text;
+  log.appendChild(d); scrollDown(); return d;
+}
+function scrollDown() { log.scrollTop = log.scrollHeight; }
+function markRead() { log.querySelectorAll(".msg.me .meta").forEach((m) => m.classList.add("read")); }
+function wave(n = 34) {
+  let h = ""; for (let i = 0; i < n; i++) h += `<i style="height:${30 + Math.round(70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)))}%"></i>`;
+  return `<span class="wave">${h}</span>`;
+}
+function voiceNote(side, seconds, onPlay) {
+  const d = bubble(side, "");
+  const vn = document.createElement("div"); vn.className = "vn";
+  const mm = `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
+  vn.innerHTML = (side === "bot" ? '<span class="vavatar">🌾</span>' : "") +
+    `<button class="play" type="button" aria-label="Play">${ICON.play}</button>${wave()}<span class="dur">${mm}</span>`;
+  if (side === "me") vn.querySelector(".dur").style.left = "8px";
+  d.insertBefore(vn, d.firstChild);
+  vn.querySelector(".play").onclick = () => onPlay(vn);
+  return { d, vn };
+}
+function setPlaying(vn, on) {
+  if (!vn) return;
+  vn.classList.toggle("playing", on);
+  vn.querySelector(".play").innerHTML = on ? ICON.pause : ICON.play;
+}
+
+// ---------- replies read aloud with the browser voice (hi-IN / bn-IN) ----------
+const synth = window.speechSynthesis;
+let voices = [], nowPlaying = null;
+function loadVoices() { voices = synth ? synth.getVoices() : []; }
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+function speak(text, lang, vn = null) {
+  if (!synth) { notice("This browser cannot speak replies."); return; }
+  const base = lang.split("-")[0];
+  const voice = voices.find((v) => v.lang === lang) || voices.find((v) => v.lang.startsWith(base));
+  if (!voice) {
+    if (!saidNoVoice[lang]) notice(lang === "or-IN"
+      ? "🔑 Key not set. Odia replies are shown as text only."
+      : `No ${lang} voice installed on this device. Replies are shown as text.`);
+    saidNoVoice[lang] = true; return;
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = voice; u.lang = voice.lang; u.rate = 0.95;
+  u.onstart = () => { setPlaying(nowPlaying, false); nowPlaying = vn; setPlaying(vn, true); };
+  u.onend = u.onerror = () => { setPlaying(vn, false); if (nowPlaying === vn) nowPlaying = null; };
+  synth.speak(u);
+}
+
+function render(items) {
+  for (const m of items) {
+    if (m.kind === "text") {
+      if (m.role === "system") notice(m.text);
+      else if (m.role === "transcript") {   // what the server heard, shown under the farmer's voice note
+        const last = [...log.querySelectorAll(".msg.me")].pop();
+        const t = document.createElement("span"); t.className = "transcript"; t.textContent = m.text;
+        if (last) last.insertBefore(t, last.querySelector(".meta")); else bubble("me", m.text);
+      } else bubble("bot", m.text);
+    } else if (m.kind === "audio") {
+      const a = new Audio(`data:${m.mime};base64,${m.audio_b64}`);
+      const { vn } = voiceNote("bot", 10, () => (a.paused ? a.play() : a.pause()));
+      a.onloadedmetadata = () => { vn.querySelector(".dur").textContent = `0:${String(Math.round(a.duration)).padStart(2, "0")}`; };
+      a.onplay = () => setPlaying(vn, true); a.onpause = a.onended = () => setPlaying(vn, false);
+      a.play().catch(() => {});
+    } else if (m.kind === "speak") {
+      // Same text as the bubble just shown: add 🔊 to it. Otherwise (the final answer) show a voice note.
+      const last = log.lastElementChild;
+      if (last && last.classList.contains("bot") && last.firstChild?.textContent === m.text) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "say"; b.textContent = "🔊";
+        b.title = "Hear again"; b.onclick = () => { synth?.cancel(); speak(m.text, m.bcp47); };
+        last.querySelector(".meta").prepend(b);
+        speak(m.text, m.bcp47);
+      } else {
+        const secs = Math.max(3, Math.round(m.text.length / 13));
+        const { vn } = voiceNote("bot", secs, (v) => {
+          if (v.classList.contains("playing")) { synth?.cancel(); setPlaying(v, false); }
+          else { synth?.cancel(); speak(m.text, m.bcp47, v); }
+        });
+        speak(m.text, m.bcp47, vn);
+      }
+    } else if (m.kind === "choices") {
+      const d = document.createElement("div"); d.className = "choices";
+      for (const c of m.choices) {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = c.label;
+        b.onclick = () => {
+          if (c.id === "photo:camera") { openCamera(); return; }
+          if (c.id === "photo:upload" || c.id === "photo:send") { document.getElementById("photo").click(); return; }
+          d.remove(); bubble("me", c.label); send({ kind: "choice", text: c.id });
+        };
+        d.appendChild(b);
+      }
+      log.appendChild(d);
+    } else if (m.kind === "card") {
+      const c = m.card, d = bubble("bot", "", "card");
+      const icon = { problem: "🌾", todo: "✅", dose: "🧪", source: "📄" };
+      for (const k of ["problem", "todo", "dose", "source"]) {
+        const row = document.createElement("div");
+        const b = document.createElement("b"); b.textContent = `${icon[k]} ${c.labels[k]}: `;
+        row.appendChild(b); row.appendChild(document.createTextNode(c[k]));
+        d.insertBefore(row, d.querySelector(".meta"));
+      }
+    }
+  }
+  scrollDown();
+}
+
+function typing(on) {
+  presence.textContent = on ? "typing…" : "online";
+  const old = log.querySelector(".typing-wrap");
+  if (old) old.remove();
+  if (on) {
+    const d = document.createElement("div"); d.className = "msg bot typing-wrap";
+    if (lastSide() !== "bot") d.classList.add("tail");
+    d.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    log.appendChild(d); scrollDown();
+  }
+}
+
+async function send({ kind, text = "", blob = null, filename = "file" }) {
+  const fd = new FormData();
+  fd.append("session_id", sid); fd.append("kind", kind); fd.append("text", text);
+  if (blob) fd.append("file", blob, filename);
+  setTimeout(markRead, 400);
+  typing(true);
+  try {
+    const r = await fetch("/sim/message", { method: "POST", body: fd });
+    typing(false);
+    if (!r.ok) { notice(`Error ${r.status}`); return; }
+    const body = await r.json();
+    if (body.bcp47) { farmerLang = body.bcp47; document.getElementById("title").textContent = TITLE[farmerLang] || "Bol Kisan"; }
+    render(body.messages);
+  } catch (e) { typing(false); notice("Network error"); }
+}
+
+function submitText() {
+  if (!input.value.trim()) return;
+  bubble("me", input.value); send({ kind: "text", text: input.value });
+  input.value = ""; setMicIcon();
+}
+form.onsubmit = (e) => { e.preventDefault(); submitText(); };
+document.getElementById("cam").onclick = () => openCamera();
+document.getElementById("plus").onclick = () => document.getElementById("photo").click();
+function sendPhoto(blob, name) {
+  closeCamera();
+  log.querySelectorAll(".choices").forEach((c) => { if (c.textContent.includes("📷")) c.remove(); });
+  const d = bubble("me", ""); const img = document.createElement("img");
+  img.src = URL.createObjectURL(blob); d.insertBefore(img, d.firstChild);
+  send({ kind: "image", blob, filename: name });
+}
+document.getElementById("photo").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  sendPhoto(f, f.name); e.target.value = "";
+};
+
+// ---------- in-chat camera (like taking a photo inside a messenger) ----------
+const camView = document.getElementById("camview"), camVideo = document.getElementById("camvideo");
+const camPreview = document.getElementById("campreview");
+let camStream = null, camFacing = "environment", camShot = null;
+async function openCamera() {
+  if (synth) synth.cancel();
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: camFacing, width: { ideal: 1280 } }, audio: false });
+  } catch (err) {   // no camera or permission refused: fall back to the gallery picker
+    notice("Camera not available (" + (err.name || err.message) + "). Choose a photo instead.");
+    document.getElementById("photo").click(); return;
+  }
+  camVideo.srcObject = camStream; await camVideo.play().catch(() => {});
+  showShoot(true); camView.classList.add("open");
+}
+function showShoot(on) {
+  camVideo.hidden = !on; camPreview.hidden = on;
+  document.getElementById("camshoot").hidden = !on; document.getElementById("camconfirm").hidden = on;
+  document.getElementById("camhint").hidden = !on; document.getElementById("camflip").hidden = !on;
+}
+function closeCamera() {
+  camView.classList.remove("open");
+  if (camStream) camStream.getTracks().forEach((t) => t.stop());
+  camStream = null; camShot = null;
+}
+document.getElementById("camclose").onclick = closeCamera;
+document.getElementById("camgallery").onclick = () => { closeCamera(); document.getElementById("photo").click(); };
+document.getElementById("camflip").onclick = async () => {
+  camFacing = camFacing === "environment" ? "user" : "environment"; closeCamera(); await openCamera();
+};
+document.getElementById("camsnap").onclick = () => {
+  const c = document.createElement("canvas");
+  c.width = camVideo.videoWidth || 1280; c.height = camVideo.videoHeight || 720;
+  c.getContext("2d").drawImage(camVideo, 0, 0, c.width, c.height);
+  c.toBlob((b) => { camShot = b; camPreview.src = URL.createObjectURL(b); showShoot(false); }, "image/jpeg", 0.88);
+};
+document.getElementById("camretake").onclick = () => { camShot = null; showShoot(true); };
+document.getElementById("camsend").onclick = () => { if (camShot) sendPhoto(camShot, "photo.jpg"); };
+document.getElementById("reset").onclick = () => {
+  if (synth) synth.cancel(); cancelListen(); closeCamera(); newSession(); farmerLang = null; saidNoVoice = {};
+  document.getElementById("title").textContent = "Bol Kisan"; log.innerHTML = ""; start();
+};
+
+// ---------- recording UI ----------
+const recTime = document.getElementById("rectime");
+const recWords = document.getElementById("recwords");
+let timer, startedAt;
+function recordingOn() {
+  form.classList.add("recording"); setMicIcon();
+  startedAt = Date.now(); recTime.textContent = "0:00"; recWords.textContent = "";
+  timer = setInterval(() => {
+    const s = Math.floor((Date.now() - startedAt) / 1000);
+    recTime.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    if (s >= 180) (recog ? stopListen() : stopRec());
+  }, 250);
+}
+function resetMic() { clearInterval(timer); form.classList.remove("recording"); setMicIcon(); }
+
+// Server path (Wispr key set): record webm, the server transcribes it.
+let rec, chunks = [];
+async function startRec() {
+  if (synth) synth.cancel();  // stop the bot talking when the farmer starts
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    rec = new MediaRecorder(stream); chunks = [];
+    rec.ondataavailable = (ev) => { if (ev.data.size) chunks.push(ev.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      const secs = (Date.now() - startedAt) / 1000;
+      resetMic();
+      if (secs < 1) { notice("Too short. Tap 🎤, speak, then tap ⏹."); return; }
+      const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+      const a = new Audio(URL.createObjectURL(blob));
+      const { vn } = voiceNote("me", secs, () => (a.paused ? a.play() : a.pause()));
+      a.onplay = () => setPlaying(vn, true); a.onpause = a.onended = () => setPlaying(vn, false);
+      send({ kind: "audio", blob, filename: "note.webm" });
+    };
+    rec.start(); recordingOn();
+  } catch (err) { notice("Microphone not available: " + err.message); }
+}
+function stopRec() { if (rec && rec.state === "recording") rec.stop(); }
+
+// Fallback with no Wispr key: Chrome turns speech into text in the page (hi-IN / bn-IN) and the
+// words go to the server as a typed message. Chrome sends the audio to Google to do this.
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null, heard = "";
+function startListen() {
+  if (!Recognition) { notice("This browser has no speech recognition. Use Chrome, or type."); return; }
+  if (!farmerLang) { notice("Pick a language first, then tap 🎤."); return; }
+  if (synth) synth.cancel();
+  heard = "";
+  recog = new Recognition();
+  recog.lang = farmerLang; recog.continuous = true; recog.interimResults = true;
+  recog.onresult = (ev) => {
+    let finals = "", interim = "";
+    for (const r of ev.results) (r.isFinal ? (finals += r[0].transcript + " ") : (interim += r[0].transcript));
+    heard = finals;
+    recWords.textContent = (finals + interim).trim();
+  };
+  recog.onerror = (ev) => {
+    if (ev.error === "no-speech" || ev.error === "aborted") return;
+    const why = { "not-allowed": "microphone permission denied", network: "no internet (Chrome needs it to recognise speech)",
+                  "language-not-supported": `${farmerLang} is not supported by this browser` }[ev.error] || ev.error;
+    notice("Speech recognition failed: " + why);
+    recog = null;  // onend then only resets the mic
+  };
+  recog.onend = () => {
+    const wasOn = recog !== null; recog = null; resetMic();
+    const text = heard.trim(); heard = "";
+    if (!wasOn) return;
+    if (!text) { notice("Nothing heard. Tap 🎤, speak, then tap ⏹."); return; }
+    bubble("me", "🎤 " + text);
+    send({ kind: "text", text });
+  };
+  recog.start(); recordingOn();
+}
+function stopListen() { if (recog) recog.stop(); }
+function cancelListen() { if (recog) { const r = recog; recog = null; r.abort(); } resetMic(); }  // drop, don't send
+
+mic.addEventListener("click", () => {
+  if (input.value.trim() && !form.classList.contains("recording")) return submitText();
+  if (recog) return stopListen();
+  if (rec && rec.state === "recording") return stopRec();
+  if (useBrowserRecognition()) return startListen();
+  return rec && rec.state === "recording" ? stopRec() : startRec();
+});
+
+// Presenter notes: what is not configured yet, instead of failing later.
+fetch("/sim/status").then((r) => r.json()).then((st) => {
+  voiceMode = st.voice_mode || "server";
+  serverVoice = st.server_voice_bcp47 || [];
+  const off = Object.entries(st.keys).filter(([, v]) => v !== "set").map(([k]) =>
+    k === "WISPR_API_KEY" && Recognition ? `${k}: key not set, using Chrome speech recognition`
+                                         : `${k}: key not set (${st.features[k]} off)`);
+  if (!st.ffmpeg && voiceMode === "server") off.push("ffmpeg not installed (voice input off)");
+  // Hidden by default (clean demo screen); open /?setup to see what is not configured.
+  // A feature used without its key still says "key not set" in the chat.
+  if (off.length && new URLSearchParams(location.search).has("setup")) {
+    const b = document.getElementById("status");
+    b.textContent = "🔑 " + off.join(" · ");
+    b.hidden = false;
+  }
+}).catch(() => {});
+
+function start() {
+  const p = document.createElement("div"); p.className = "pill"; p.textContent = "Today";
+  log.appendChild(p);
+  send({ kind: "text", text: "" });
+}
+start();
+</script>
+</body>
+</html>

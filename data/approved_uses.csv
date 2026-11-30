@@ -1,0 +1,12 @@
+crop,pest,product,active_ingredient,brand_names,formulation_per_ha,unit,water_l_per_ha,waiting_period_days,source_id,source_page,verified,note
+paddy,blast|leaf blast|neck blast,Tricyclazole 75% WP,tricyclazole,,300-400,g,500,30,cibrc-mup-fungicides-2026-09-30,42,no,
+paddy,blast|leaf blast|neck blast|sheath blight,Hexaconazole 5% EC,hexaconazole,,1000,ml,500,40,cibrc-mup-fungicides-2026-09-30,13,no,
+paddy,sheath blight,Validamycin 3% L,validamycin,,2000,ml,750,14,cibrc-mup-fungicides-2026-09-30,42,no,Source prints 2000gm for this liquid; waiting period given as no residues 14 days before harvest
+paddy,sheath blight,Propiconazole 25% EC,propiconazole,,500,ml,750,30,cibrc-mup-fungicides-2026-09-30,25,no,Source prints 500gm for this EC
+wheat,leaf rust|brown rust|stem rust|black rust|stripe rust|yellow rust|rust|karnal bunt,Propiconazole 25% EC,propiconazole,,500,ml,750,30,cibrc-mup-fungicides-2026-09-30,24,no,Source prints 500gm for this EC
+paddy,white backed plant hopper|green leaf hopper,Buprofezin 25% SC,buprofezin,,800,ml,400-500,20,cibrc-mup-insecticides-2026-09-30,10,no,
+paddy,stem borer|yellow stem borer|leaf folder,Cartap Hydrochloride 50% SP,cartap hydrochloride,,1000,g,500-1000,21,cibrc-mup-insecticides-2026-09-30,12,no,
+paddy,stem borer|yellow stem borer|leaf folder,Chlorantraniliprole 18.5% SC,chlorantraniliprole,,150,ml,500,47,cibrc-mup-insecticides-2026-09-30,12,no,
+paddy,brown plant hopper|white backed plant hopper|green leaf hopper|plant hopper,Imidacloprid 17.8% SL,imidacloprid,,100-125,ml,500-700,40,cibrc-mup-insecticides-2026-09-30,36,no,
+paddy,stem borer|gall midge|leaf folder|white backed plant hopper|brown plant hopper|green leaf hopper|plant hopper|thrips,Thiamethoxam 25% WG,thiamethoxam,,100,g,500-750,14,cibrc-mup-insecticides-2026-09-30,52,no,
+wheat,aphid,Thiamethoxam 25% WG,thiamethoxam,,50,g,500,21,cibrc-mup-insecticides-2026-09-30,52,no,

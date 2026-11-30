@@ -1,0 +1,59 @@
+# Every source the bot may cite. `text_file` + `pages` feed the keyword search
+# (python -m app.rag.build_passages). Raw PDFs live in data/pdfs/raw (not committed).
+sources:
+  - id: niphm-rice-ipm
+    short_name: "DPPQS/NIPHM, धान IPM पैकेज"
+    title: "Integrated Pest Management Package for Rice"
+    publisher: Directorate of Plant Protection, Quarantine & Storage; NCIPM; NIPHM
+    state: ""
+    crop: paddy
+    language: en
+    url: "https://www.niphm.gov.in/IPMPackages/Rice.pdf"
+    date: "2014"
+    licence: "Government of India publication"
+    text_file: pdfs/text/niphm-rice-ipm.txt
+    pages: "10-12,18-28,30"
+    note: "Annexures I, VI, VII (2013 pesticide lists) deliberately excluded: they list products banned since."
+
+  - id: niphm-wheat-ipm
+    short_name: "DPPQS/NIPHM, गेहूँ IPM पैकेज"
+    title: "AESA based IPM Package for Wheat"
+    publisher: Directorate of Plant Protection, Quarantine & Storage; NIPHM
+    state: ""
+    crop: wheat
+    language: en
+    url: "https://niphm.gov.in/IPMPackages/Wheat.pdf"
+    date: "2014"
+    licence: "Government of India publication"
+    text_file: pdfs/text/niphm-wheat-ipm.txt
+    pages: "9-10,23-33,37-50,54-64,69"
+
+  - id: cibrc-mup-fungicides-2026-09-30
+    short_name: "CIB&RC पंजीकृत उपयोग (फफूंदनाशी)"
+    title: "Major Uses of Pesticides (Fungicides), up to 30.09.2026"
+    publisher: Central Insecticides Board & Registration Committee, DPPQS
+    url: "https://ppqs.gov.in/sites/default/files/Fungicide%20MUP%20%20as%20on%2030.09.2026.pdf"
+    date: "2026-09-30"
+    licence: "Government of India publication"
+    note: "Not in keyword search. Rows transcribed into data/approved_uses.csv."
+
+  - id: cibrc-mup-insecticides-2026-09-30
+    short_name: "CIB&RC पंजीकृत उपयोग (कीटनाशी)"
+    title: "Major Uses of Pesticides (Insecticides), up to 30.09.2026"
+    publisher: Central Insecticides Board & Registration Committee, DPPQS
+    url: "https://ppqs.gov.in/sites/default/files/MUP%20%28insecticide%29%20%2030.09.2026.pdf"
+    date: "2026-09-30"
+    licence: "Government of India publication"
+    note: "Not in keyword search. Rows transcribed into data/approved_uses.csv."
+
+  - id: ppqs-banned-2026-10-31
+    short_name: "PPQS banned list"
+    title: "List of pesticides which are banned, refused registration and restricted in use (31.10.2026)"
+    publisher: Directorate of Plant Protection, Quarantine & Storage
+    url: "https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use%20%2831.10.26%29.pdf"
+    date: "2026-10-31"
+    licence: "Government of India publication"
+    note: "Transcribed into data/banned_pesticides.csv."
+
+# Still wanted (state university packages of practices; not found online as PDFs):
+# BAU Sabour / RPCAU Pusa (Bihar, Hindi) and BCKV / UBKV (West Bengal, Bengali) for paddy and wheat.

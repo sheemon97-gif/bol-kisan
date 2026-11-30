@@ -1,0 +1,5 @@
+crop,pest,product,active_ingredient,brand_names,formulation_per_ha,unit,water_l_per_ha,waiting_period_days,source_id,source_page,verified,note
+paddy,blast|neck blast,TESTFUNGICIDE 75 WP,testazole,TestBrandA|TB-A,300,g,500,21,cibrc-major-uses,1,yes,
+wheat,aphid,TESTINSECTICIDE 17.8 SL,testacloprid,,125,ml,500,30,cibrc-major-uses,2,yes,
+paddy,blast,UNCHECKEDPRODUCT 50 WP,uncheckedazole,,500,g,500,14,cibrc-major-uses,3,no,
+paddy,stem borer,TESTRANGE 50 SP,testrange,,300-400,g,500-1000,21,cibrc-major-uses,4,yes,

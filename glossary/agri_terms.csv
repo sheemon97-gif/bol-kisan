@@ -1,0 +1,10 @@
+concept,bhojpuri,maithili,bengali,odia,hindi,english,type,roman_variants
+paddy,धान,धान,ধান,ଧାନ,धान,paddy,crop,dhaan|dhan|dhana
+wheat,गेहूँ,गहूम,গম,ଗହମ,गेहूँ,wheat,crop,gehun|gehu|gom
+insect,कीड़ा,कीड़ा,পোকা,ପୋକ,कीड़ा,insect,pest,kida|keeda|poka
+aphid,माहू,माहू,জাব পোকা,,माहू,aphid,pest,maahu|mahu
+blight,झुलसा,,ধসা,,झुलसा,blight,symptom,jhulsa
+yellowing,पियर,पीयर,হলুদ,ହଳଦିଆ,पीला,yellowing,symptom,piyar|peela|holud
+leaf,पत्ता,पात,পাতা,ପତ୍ର,पत्ता,leaf,plant_part,patta|pata
+tank,टंकी,टंकी,ট্যাংক,ଟାଙ୍କି,टंकी,15-litre spray tank,unit,tanki|tank
+urea,यूरिया,यूरिया,ইউরিয়া,ୟୁରିଆ,यूरिया,urea,product,urea

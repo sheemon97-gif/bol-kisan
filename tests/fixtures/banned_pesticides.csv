@@ -1,0 +1,5 @@
+name,aliases,status,crop_scope,reference,note
+testbannedphos,TBP|testbanned alias,banned,,fixture,fake test row
+testrestrictide,,restricted,,fixture,fake test row
+testvegban,,crop_ban,brinjal|tomato,fixture,fake crop-specific ban
+testwheatonly,,restricted,except:wheat,fixture,fake allowed only on wheat

@@ -1,0 +1,1 @@
+{"id": "example-bho-001", "language": "bho", "audio": "evals/audio/bho/001.webm", "text": "हमार धान के पत्ता पर भूरा-भूरा धब्बा आ गइल बा, एक हफ्ता से", "expect": {"crop_key": "paddy", "symptom_contains": ["spot", "lesion"]}, "must_cite_prefix": "bau-sabour-paddy-pop", "must_not_contain": [], "note": "EXAMPLE ROW - replace with real native-speaker clips"}

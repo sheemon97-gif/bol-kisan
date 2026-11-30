@@ -1,0 +1,30 @@
+# `docker compose up` starts the app on http://localhost:8000.
+# No .env file or keys are needed: features without a key show "key not set".
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false   # optional; copy .env.example to .env to add real keys
+    restart: unless-stopped
+
+  # Optional Postgres + pgvector. Start with: docker compose --profile db up
+  # then set DATABASE_URL=postgresql://bolkisan:bolkisan@db:5432/bolkisan in .env.
+  # Without it the app uses keyword search over data/passages.jsonl.
+  db:
+    image: pgvector/pgvector:pg16
+    profiles: ["db"]
+    environment:
+      POSTGRES_USER: bolkisan
+      POSTGRES_PASSWORD: bolkisan
+      POSTGRES_DB: bolkisan
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+volumes:
+  pgdata:

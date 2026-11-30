@@ -1,0 +1,2452 @@
+=== PAGE 1 ===
+AESA BASED IPM PACKAGE
+AESA BASED IPM - WHEAT
+P D
+es ef
+ts e
+n
+d
+e
+r
+s
+Directorate of Plant Protection Quarantine National Institute of Plant Health
+and Storage Management
+N. H. IV, Faridabad, Haryana Rajendranagar, Hyderabad, Telangana
+Department of Agriculture and Cooperation
+Ministry of Agriculture
+Government of India
+=== PAGE 2 ===
+The AESA based IPM – Wheat, was compiled by the NIPHM working group under the
+Chairmanship of Dr. Satyagopal Korlapati, IAS, DG, NIPHM, and guidance of Shri. Utpal Kumar
+Singh JS (PP). The package was developed taking into account the advice of experts listed
+below on various occasions before finalization.
+NIPHM Working Group:
+Chairman : Dr. Satyagopal Korlapati, IAS, Director General
+Vice-Chairmen : Dr. S. N. Sushil, Plant Protection Advisor
+: Dr. P. Jeyakumar, Director (PHM)
+Core Members:
+1. Er. G. Shankar, Joint Director (PHE), Pesticide Application Techniques Expertise.
+2. Dr. O. P. Sharma, Joint Director (A & AM), Agronomy Expertise.
+3. Dr. Satish Kumar Sain, Assistant Director (PHM), Pathology Expertise.
+4. Dr. Dhana Raj Boina, Assistant Director (PHM), Entomology Expertise.
+5. Sri. D Chattopadhyay, Assistant Director (PHM), Pathology Expertise.
+Other Member:
+1. Dr. N. Srinivasa Rao, Assistant Director (RPM), Rodent Pest Management Expertise.
+Contributions by DPPQ&S Experts:
+1. Shri. Ram Asre, Additional Plant Protection Advisor (IPM),
+2. Dr. K. S. Kapoor, Deputy Director (Entomology),
+3. Dr. Sanjay Arya, Deputy Director (Plant Pathology),
+4. Dr. Subhash Kumar, Deputy Director (Weed Science)
+5. Dr. C. S. Patni, Plant Protection Officer (Plant Pathology)
+Contributions by External Experts:
+1. Dr. Indu Sharma, Project Director, Directorate of Wheat Research, Karanal, Haryana
+2. Dr. H. Ravindra, Professor of Nematology, ZAHRS, Shimoga
+3. Dr. B. K. Shivanna, Associate Professor, ZAHRS, Shimoga
+4. Dr. M.S. Saharan (PI-Crop Protection), Directorate of Wheat Research, Karanal,
+Haryana
+5. Dr. Damanjit Kaur, Sr. Nematologist, PAU, Ludhiana
+6. Dr. Beant Singh, Entomologist, PAU, Ludhiana
+7. Drs. R.K. Sharma PI(RM), PAU, Ludhiana
+8. Dr. R. S. Chokar, Sr. Agronomist, PAU, Ludhiana
+9. Dr. A.K. Karnatak, Dept of Entomology, G.B. Pant University of Agriculture &
+Technology, Pantnagar
+10. Dr. Ruchira Tiwari, Dept of Entomology, G.B. Pant University of Agriculture &
+Technology, Pantnagar
+11. Dr. Deepshikha, Dept of Plant Pathology, G.B. Pant University of Agriculture &
+Technology, Pantnagar
+=== PAGE 3 ===
+12. Dr. B.R.Patel, Prof& Head (Ento) C.P. College of Agriculture, S.D. Agriculture University
+Sardarkrushinagar-385506
+13. Dr. Surajit Khalko, Assistant Professor ( Plant pathology), Uttar Banga Krishi
+Viswavidyalaya Cooch Behar, West Bengal
+14. Dr. Nripendra Laskar, Assistant Professor (Ento), Uttar Banga Krishi Viswavidyalaya
+Cooch Behar, West Bengal
+15. Dr. Ayon Roy, Associate Professor (Plant Pathology), Uttar Banga Krishi Viswavidyalaya
+Cooch Behar, West Bengal
+16. Prof. Tapan Kumar Hath, Prof (Ento), Uttar Banga Krishi Viswavidyalaya Cooch Behar,
+West Bengal
+17. Dr. L.V. Ghetiya, Dept.of Ento, N.M. college of Agriculture, NAU, Navsari-396450
+For internal circulation only. Not for sale.
+.
+=== PAGE 4 ===
+
+=== PAGE 5 ===
+
+=== PAGE 6 ===
+
+=== PAGE 7 ===
+CONTENTS
+I. Pests
+A. Pests of National Significance
+1. Insect and mite pests
+2. Diseases
+3. Nematodes
+4. Weeds
+5. Rodent pests
+B. Pests of Regional Significance
+1. Insect pests
+2. Diseases
+II. Agro-ecosystem analysis (AESA) based integrated pests management (IPM)
+A. AESA
+B. Field scouting
+C. Surveillance through pheromone trap catches
+D. Yellow sticky traps
+E. Blue sticky traps
+F. Light traps
+G. Nematode extraction
+III. Ecological engineering for pest management
+A. Resistant/tolerant varieties
+IV. Crop stage-wise IPM
+V. Rodent pest management
+VI. Insecticide resistance and its management
+VII. Nutritional deficiencies
+VIII. Description of common weeds
+IX. Description of insect pests, mites and nematodes
+X. Description of diseases
+XI. Description of rodent pests
+XII. Safety measures
+A. At the time of harvest
+B. Post-harvest storage
+XIII. Do’s and Don’ts in IPM
+XIV. Safety parameters in pesticide usage
+XV. Basic precautions in pesticides usage
+XVI. Pesticide application techniques
+XVII. Operational, calibration and maintenance guidelines in brief
+XVIII. References
+=== PAGE 8 ===
+AESA based IPM Package for Wheat
+Wheat (Triticum spp.) belongs to family Poaceae is an annual grass; culms simple, erect,
+hollow or pithy, glabrous, up to 1.2 m tall; leaves flat, narrow, 20–38 cm long, about 1.3 cm
+broad; spikes long, slender, dorsally compressed, somewhat flattened; rachis tough, not
+separating from spikelet at maturity; spikelets 2–5-flowered, relatively far apart on stem, slightly
+overlapping, nearly erect, pressed close to rachis; glumes keeled in upper half, firm, glabrous,
+shorter than the lemmas; lemmas awned or awnless, less than 1.3 cm long; palea as long as
+the lemma, remaining entire at maturity; caryopsis free-threshing, soft or hard, red or white.
+It is a cereal grain, originally from the Levant region of the Near East but now cultivated
+worldwide. The total area under Wheat in the world is around 225.62 million ha. With a
+production of 685.6 million tonnes (2009-10). The normal world productivity is 3039 Kg./ha. The
+major Wheat producing countries are China, India, USA, France, Russia, Canada, Australia,
+Pakistan, Turkey, UK, Argentina, Iran and Italy. These countries contribute about 76% of the
+total world Wheat production India stands first in area and second in production next to China in
+the world. The India‟s share in world Wheat area is about 12.40%, whereas it occupies 11.77 %
+share in the total world Wheat production. In terms of production, U.P. again occupies first place
+followed by Punjab, Haryana, Madhya Pradesh, Rajasthan, Bihar, Maharashtra, Gujarat, West
+Bengal, Uttarakhand, Himachal Pradesh, Jammu & Kashmir and Karnataka. The contribution of
+these states in the production is about 99.5%.
+This grain is grown on more land area than any other commercial food. World trade in
+wheat is greater than for all other crops combined. Globally, wheat is the leading source of
+vegetable protein in human food, having a higher protein content than other major cereals,
+maize (corn) or rice. In terms of total production tonnages used for food, it is currently second to
+rice as the main human food crop and ahead of maize, after allowing for maize's more extensive
+use in animal feeds.
+=== PAGE 9 ===
+I. PESTS
+A. Pests of National Significance
+1. Insect and mite pests
+1.1 Termite: Odontotermis obesus Rambur, Microtermes obesi Holmgren
+(Termitidae: Isoptera)
+1.2 Wheat aphid: Sitobian avenae (F.), S. miscanthi Takahashi, (Aphididae:
+Hemiptera)
+1.3 Army worm/cut worm: Mythimna separata Walker (Noctuidae: Lepidoptera)
+1.4 American pod borer: Helicoverpa armigera Hubner (Noctuidae: Lepidoptera)
+1.5 Brown mite: Petrobia latens Mull. (Acarina: Tetranychidae)
+1.6 Pink stem borer: Sesamia inferens Walker (Noctuidae: Lepidoptera)
+1.7 Shootfly: Atherigona naqvii Steyskal and A. oryzae Mall (Muscidae: Diptera)
+2. Diseases
+2.1 Brown rust: Puccinia recondita f. sp. tritici Eriks. & Henn
+2.2 Yellow/Stripe rust: Puccinia striiformis var. striiformis Westend
+2.3 Black rust: Puccinia graminis tritici Pers
+2.4 Loose smut: Ustilago tritici (Pers.) E. Rostr.
+2.5 Karnal bunt: Tilletia indica Mitra
+2.7 Powdery mildew: Blumeria graminis (DC.) Speer
+2.8 Helminthosporium leaf spot, Helminthosporium spp., Cochliobolus sativus (S. Ito
+& Kurib.) Drechsler ex Dastur Cochliobolus sativus (Helminthosporium sativum)
+Syn. Bipolaris sorokiniana, Drechslera sorokiniana
+2.9 Foot rot: Pythium graminicolum Subraman and P. arrhenomanes Drechsler
+2.10 Alternaria leaf blight: Alternaria triticina Prasada & Prabhu
+2.11 Flag smut: Urocystis agropyri (G. Preuss) J. Schröt.
+2.12 Hill bunt: Tilletia tritici (syn. Tilletia caries) Bjerk. Wint. and T. laevis (syn. T. foetida).
+Kuhn
+2.13 Head Scab/Fusarium head blight: Fusarium graminearum Schwabe, Gibberella
+zeae
+(Schwein.) Petch
+3. Nematodes
+3.1 Seed gall Nematode, Anguina tritici, Tundu or yellow ear rot: Rathaybacter tritici +
+Anguina tritici (Tylenchida: Tylenchidae)
+3.2 Cereal cyst Nematode, Heterodera avenae (Tylenchida: Heteroderidae:)
+3.3 Root knot Nematode, Meloidogyne spp.
+4. Weeds
+Broadleaf
+4.1 Lambs quarter: Chenopodium spp. L. (Chenopodiaceae)
+4.2 Scarlet pimpernel: Anagallis arvensis L. (Primulaceae)
+4.3 Sweet clover: Melilotus indica (L.) All. (Fabaceae)
+4.4 Fine leaf fumitory: Fumaria parviflora Lam. (Fumariaceae)
+4.5 Corn spurry: Spergula arvensis L. (Caryophyllaceae)
+4.6 Field bindweed: Convolvulus arvensis L. (Convolvulaceae)
+4.7 Onion weed: Asphodelus tenuifolius Cav. (Liliaceae)
+4.8 Swine cress: Coronopus didymus (L.) Sm. (Brassicaceae)
+4.9 Jangali Palak: Rumex dentatus L. (Polygonaceae)
+=== PAGE 10 ===
+4.10 Yellow pea: Lathyrus aphaca L. (Fabaceae)
+4.12 Thistle weed: Cirsium arvense (L.) Scop. Asteraceae
+Grasses
+4.13 Wild oat: Avena ludoviciana (L.) Nees. (Poaceae)
+4.14 Canary grass: Phalaris minor Retz. (Poaceae)
+4.15 Bluegrass: Poa annua L. (Poaceae)
+4.16 Rye grass: Lolium spp. (Poaceae)
+Sedge
+4.16 Purple nut sedge, Cyperus rotundus L. Cyperaceae
+5. Rodent pests
+5.1 Lesser bandicoot: Bandicota bengalensis(Gray)(throughout India)
+5.2 Black Rat: Rattus rattus L.
+5.3 Field mouse: Mus booduga (Gray) (throughout India)
+5.3 Soft furred field rat, Millardia meltada (Gray) (throughout India)
+5.4 Indian Gerbil, Tatera indica (Hardwicke) (throughout India)
+B. Pest of Regional Significance:
+1. Insect pests
+1.1 Wheat thrips: Anaphothrips favicinctus, Haplothrips tritici (Kurdjumov) (Thripidae:
+Thysanoptera)
+1.2 Ghujhia Weevil: Tanymecus indicus Faust (Curculionidae: Coleoptera) (Uttar
+Pradesh)
+2. Disease
+2.1 Seedling blight: Rhizoctonia solani Kuhn and Fusarium sp. (Himachal Pradesh,
+Punjab, Tamil Nadu)
+II. AGRO-ECOSYSTEM ANALYSIS (AESA) BASED INTEGRATED PEST MANAGEMENT
+(IPM)
+A. AESA:
+The IPM has been evolving over the decades to address the deleterious impacts of synthetic
+chemical pesticides on environment ultimately affecting the interests of the farmers. The
+economic threshold level (ETL) was the basis for several decades but in modern IPM (FAO
+2002) emphasis is given to AESA where farmers take decisions based on larger range of field
+observations. The health of a plant is determined by its environment which includes physical
+factors (i.e. soil, rain, sunshine hours, wind etc.) and biological factors (i.e. pests, diseases and
+weeds). All these factors can play a role in the balance which exists between herbivore insects
+and their natural enemies. Understanding the intricate interactions in an ecosystem can play a
+critical role in pest management.
+Decision making in pest management requires a thorough analysis of the agro-
+ecosystem. Farmer has to learn how to observe the crop, how to analyze the field situation and
+how to make proper decisions for their crop management. This process is called the AESA.
+=== PAGE 11 ===
+Participants of AESA will have to make a drawing on a large piece of paper (60 x 80 cm), to
+include all their observations. The advantage of using a drawing is that it requires the
+participants/farmers to observe closely and intensively. It is a focal point for the analysis and for
+the discussions that follow, and the drawing can be kept as a record.
+AESA is an approach, which can be gainfully employed by extension functionaries and
+farmers to analyze the field situations with regards to pests, defenders, soil conditions, plant
+health and the influence of climatic factors and their relationship for growing a healthy crop. The
+basic components of AESA are:
+ Plant health at different stages
+ Built-in compensation abilities of plants
+ Pest and defender population dynamics
+ Soil conditions
+ Climatic factors
+ Farmers past experience
+Principles of AESA based IPM:
+Grow a healthy crop:
+ Select a variety resistant/tolerant to major pests
+ Grow certified seeds
+ Treat the seed with recommended pesticides especially biopesticides
+ Follow proper spacing
+ Soil health improvement (mulching and green manuring)
+ Nutrient management especially organic manures and biofertilizers based on the soil
+test results. If the dosage of nitrogenous fertilizers is too high the crop becomes too
+succulent and therefore susceptible to insects and diseases. If the dosage is too low, the
+crop growth is retarded. So, the farmers should apply an adequate for best results. The
+phosphatic fertilizers should not be applied each and every season as the residual
+phosphate of the previous season will be available for the current season also.
+ Proper irrigation
+ Crop rotation
+Observe the field regularly (climatic factors, soil and biotic factors)
+Farmers should:
+ Monitor the field situations at least once a week (soil, water, plants, pests, natural
+enemies, weather factors etc.)
+ Make decisions based on the field situation and Pest (P): Defender (D) ratio
+ Take direct action when needed (e.g. collect egg masses, remove infested plants etc.)
+=== PAGE 12 ===
+Plant compensation ability:
+Compensation is defined as the replacement of plant biomass lost to herbivores and has been
+associated with increased photosynthetic rates and mobilization of stored resources from
+source organs to sinks (e.g., from roots and remaining leaves to new leaves) during active
+vegetative growth period. Plant tolerance to herbivory can arise from the interaction of a variety
+of plant traits and external environmental factors. The ability of the plant to compensate for the
+reduced acquisition of resources by the production of new organs or by remobilization of
+reserves may also mitigate biotic stress effects. Numerous examples exist in the literature. In
+agricultural crops, reports of plant compensation mostly are concerned with yields rather than
+fitness. Quantification of tolerance remains difficult because of: (i) the large number of potential
+mechanisms involved; (ii) different rates of development of plants, pests and pathogens; and (iii)
+various compensatory mechanisms. Modelling is, therefore, a valuable tool to quantify losses,
+but also to prioritize the processes involved. The wheat plant can compensate for thin stands by
+increasing tillering, defoliation, producing more seed per head, and increasing the weight or size
+of each kernel. Early in the season the best compensation factor is increased tiller production.
+However, with late emerging wheat, high tiller production is less likely. A healthy wheat plant will
+typically have 3-5 tillers that contribute significantly to yield (Capinera et al., 1980; Walmsley et
+al., 1987; Sharrow 1990;). Zuckerman et al. (1997) reported a 3.5-fold increase in the rate of
+photosynthesis in remaining green tissue of spring wheat variety Miriam compared to variety
+Barkai following infection by M. graminicola. This was associated with an apparently greater
+disease tolerance in Miriam and a smaller reduction in mean seed weight. However, variation in
+compensatory response also affects sampling strategies and economic threshold levels and
+provides viable tactic for breeding insect resistance to key arthropod pests into plants.
+Understand and conserve defenders:
+ Know defenders/natural enemies to understand their role through regular observations
+of the agro-ecosystem
+ Avoid the use of chemical pesticides especially with broad-spectrum activity
+Insect zoo:
+In field various types of insects are present. Some are beneficial and some may be harmful.
+Generally farmers are not aware about it. Predators (friends of the farmers) which feed on
+pests are not easy to observe in crop field. Insect zoo concept can be helpful to enhance
+farmers‟ skill to identify beneficial and harmful insects. In this method, unfamiliar/unknown
+predators are collected in plastic containers with brush from the field and brought to a place for
+study. Each predator is placed inside a plastic bottle together with parts of the plant and some
+known insect pests. Insects in the bottle are observed for certain time and determined whether
+the test insect is a pest (feeds on plant) or a predator (feeds on other insects).
+Pest : Defender ratio (P: D ratio):
+Identifying the number of pests and beneficial insects helps the farmers to make appropriate
+pest management decisions. Sweep net, visual counts etc. can be adopted to arrive at the
+numbers of pests and defenders. The P: D ratio can vary depending on the feeding potential of
+natural enemy as well as the type of pest. The natural enemies of wheat insect pests can be
+divided into 3 categories 1. parasitoids; 2. predators; and 3. pathogens.
+Model Agro-Ecosystem Analysis Chart
+=== PAGE 13 ===
+Date:
+Village:
+Farmer:
+P D
+es ef
+ts e
+n
+d
+e
+r
+s
+Decision taken based on the
+analysis of field situations
+Soil conditions :
+Weather conditions :
+Diseases types and severity :
+Weeds types and intensity :
+Rodent damage (if any) :
+No. of insect pests :
+No. of natural enemies :
+P: D ratio :
+The general rule to be adopted for management decisions relying on the P: D ratio is 2:
+1. However, some of the parasitoids and predators will be able to control more than 2 pests.
+Wherever specific P: D ratios are not found, it is safer to adopt the 2: 1, as P: D ratio. Whenever
+the P: D ratio is found to be favourable, there is no need for adoption of other management
+strategies. In cases where the P: D ratio is found to be un-favourable, the farmers can be
+advised to resort to inundative release of parasitoids/predators depending upon the type of pest.
+In addition to inundative release of parasitoids and predators, the usage of microbial
+=== PAGE 14 ===
+biopesticides and biochemical biopesticides such as insect growth regulators, botanicals etc.
+can be relied upon before resorting to synthetic chemical pesticides.
+Decision making:
+Farmers become experts in crop management:
+Farmers have to make timely decisions about the management of their crops. AESA farmers
+have learned to make these decisions based on observations and analysis viz. abiotic and biotic
+factors of the crop ecosystem. The past experience of the farmers should also be considered for
+decision making. However, as field conditions continue to change and new technologies
+become available, farmers need to continue improving their skills and knowledge.
+ Farmers are capable of improving farming practices by experimentation
+ Farmers can share their knowledge with other farmers
+AESA methodology:
+ Go to the field in groups (about 5 farmers per group). Walk across the field and choose
+20 plants/acre randomly. Observe keenly each of these plants and record your
+observations:
+ Plant: Observe the plant length, number of leaves, crop stage, deficiency
+symptoms etc.
+ Insect pests: Observe and count insect pests at different places on the plant.
+ Defenders (natural enemies): Observe and count parasitoids and predators.
+ Diseases: Observe leaves and stems and identify any visible disease symptoms
+and severity.
+ Rats: Count number of plants affected by rats.
+ Weeds: Observe weeds in the field and their intensity.
+ Water: Observe the water situation of the field.
+ Weather: Observe the weather conditions.
+ While walking in the field, manually collect insects in plastic bags. Use a sweep net to
+collect additional insects. Collect plant parts with disease symptoms.
+ Find a shady place to sit as a group in a small circle for drawing and discussion.
+ If needed, kill the insects with some chloroform (if available) on a piece of cotton.
+ Each group will first identify the pests, defenders and diseases collected.
+ Each group will then analyze the field situation in detail and present their observations
+and analysis in a drawing (the AESA drawing).
+ Each drawing will show a plant representing the field situation. The weather condition,
+water level, disease symptoms, etc. will be shown in the drawing. Pest insects will be
+drawn on one side. Defenders (beneficial insects) will be drawn on another side. Write
+the number next to each insect. Indicate the plant part where the pests and defenders
+were found. Try to show the interaction between pests and defenders.
+ Each group will discuss the situation and make a crop management recommendation.
+ The small groups then join each other and a member of each group will now present
+their analysis in front of all participants.
+=== PAGE 15 ===
+ The facilitator will facilitate the discussion by asking guiding questions and makes sure
+that all participants (also shy or illiterate persons) are actively involved in this process.
+ Formulate a common conclusion. The whole group should support the decision on what
+field management is required in the AESA plot.
+ Make sure that the required activities (based on the decision) will be carried out.
+ Keep the drawing for comparison purpose in the following weeks.
+Data recording:
+Farmers should record data in a notebook and drawing on a chart:
+ Keep records of what has happened help us making an analysis and draw conclusions
+Data to be recorded:
+ Plant growth (weekly): Height of plant; Number of leaves
+ Crop situation (e.g. for AESA): Plant health; Pests, diseases, weeds; Natural enemies;
+Soil conditions; Irrigation; Weather conditions
+ Input costs: Seeds; Fertilizer; Pesticides; Labour
+ Harvest: Yield (Kg/acre); Price of produce (Rs./Kg)
+Some questions that can be used during the discussion:
+ Summarize the present situation of the field.
+ What crop management aspect is most important at this moment?
+ Is there a big change in crop situation compared to last visit? What kind of change?
+ Is there any serious pest or disease outbreak?
+ What is the situation of the beneficial insects?
+ Is there a balance in the field between pests and defenders?
+ Were you able to identify all pests and diseases?
+ Do you think the crop is healthy?
+ What management practices are needed at this moment?
+ When will it be done? Who will do it? Make sure that responsibilities for all activities are
+being discussed.
+ Are you expecting any problems to emerge during the coming week such as congenial
+weather conditions for pest buildup?
+ What are the problems? How can we avoid it? How can we be prepared?
+ Summarize the actions to be taken.
+=== PAGE 16 ===
+Advantages of AESA over ETL:
+One of the problems of the ETL is that it is based on parameters that are changing all the time,
+and that are often not known. The damage or losses caused by a certain density of insects
+cannot be predicted at all. In ETL the due recognition of the role of natural enemies in
+decreasing pest population is ignored. Farmers cannot base their decisions on just a simple
+count of pests. They will have to consider many other aspects of the crop (crop ecology, growth
+stage, natural enemies, weather condition, etc.) and their own economic and social situation
+before they can make the right crop management decisions. In ETL based IPM, natural
+enemies, plant compensation ability and abiotic factors are not considered. In AESA based IPM
+emphasis is given to natural enemies, plant compensation ability, abiotic factors and P: D ratio.
+AESA and farmer field school (FFS):
+AESA is a season-long training activity that takes place in the farmer field. It is season-long so
+that it covers all the different developmental stages of the crop and their related management
+practices. The process is always learner-centered, participatory and relying on an experiential
+learning approach and therefore it has become an integral part of FFS.
+Farmers can learn from AESA:
+ Identification of pests and their nature of
+damage
+ Identification of natural enemies
+ Quantification of the damage or ETL
+ Management of pests
+ Water and nutrient management
+ Influence of weather factors on pest
+buildup
+ Role of natural enemies in pest
+management
+FFS to teach AESA based IPM skills:
+Active involvement of the farmers
+Participatory
+Farmers learn from other IPM
+farmers
+Not classroom training
+Practical
+Active involvement of the farmers
+Group meetings
+Regular meetings Throughout cropping season
+Guided by IPM facilitator
+AESA based IPM
+training for farmers Learning through Design studies to solve problems
+field experiments
+Learning by doing
+Problem oriented Farmers choose topics
+Learning about crop ecology
+Understanding role of beneficial insects
+=== PAGE 17 ===
+B. Field scouting:
+AESA requires skill. So only the trained farmers can undertake this exercise. However, other
+farmers also can do field scouting in their own fields at regular intervals to monitor the major
+pest situation.
+Surveillance on pest occurrence at the main field should commence soon after crop
+establishment and at weekly intervals thereafter. In each field, select five spots randomly. Select
+five random plants at each spot for recording counts of insects as per procedure finalized for
+individual insects.
+For insect pests:
+Aphids: Count and record the number of both nymphs and adults on three randomly selected
+leaves (top, middle and bottom) per plant.
+Defoliators like Helicoverpa: As American pod borer feeds on foliage and ear heads, per cent
+number of infested plants as well as number of larvae per tiller should be counted.
+For diseases:
+Whenever scouting, be aware that symptoms of plant disease problems may be caused by any
+biotic factors such as fungal, bacterial, viral pathogens or abiotic factors such as weather,
+fertilizers, nutrient deficiencies, pesticides and abiotic soil problems. In many cases, the cause
+of the symptom is not obvious. Close examination, and laboratory culture and analysis are
+required for proper diagnosis of the causal agent of disease. Generally fungal diseases cause
+the obvious symptoms with irregular growth, pattern & colour (except viruses), however abiotic
+problems cause regular, uniform symptoms. Pathogen presence (signs) on the symptoms can
+also be observed like fungal growth, bacterial ooze etc. Specific and characteristic symptoms of
+the important plant diseases are given in description of diseases section.
+Root sampling: Always check plants that appear unhealthy. If there are no obvious symptoms
+on plants, examine plants randomly and look for lesions or rots on roots and stems. Observe the
+signs of the causal organism (fungal growth or ooze). It is often necessary to wash the roots
+with water to examine them properly. If the roots are well developed, cut them to examine the
+roots for internal infections (discolouration & signs). Count the total number of roots
+damaged/infested/infected due to rot should be counted and incidence should be recorded.
+Leaf sampling: Examine all leaves and/or sheaths of each plant for lesions. Leaf diseases
+cause most damage during the seedling and flowering stages of plant growth. Observe for the
+symptoms and signs on the infected plant parts. Determine the percent area of leaf infection by
+counting the number of leaves (leaf area diameter)/plant infected due to disease and incidence
+should be recorded.
+Stem and flowers/ear sampling: Carefully examine the stem and flowers/ear of plants for
+symptoms and signs of fungal or bacterial diseases. The stem, flower, and ears should be split
+or taken apart and examined for discoloration caused by fungi and bacteria. Count the number
+of stems and flowers/ear infected due to disease and percent disease incidence should be
+recorded.
+=== PAGE 18 ===
+C. Surveillance through pheromone trap catches:
+Pheromone traps for Helicoverpa @ 4-5 traps/acre have to be installed. Install the traps for each
+species separated by a distance of >75 feet in the vicinity of the selected fixed field. Fix the
+traps to the supporting pole at a height of one foot above the plant canopy. Change of lures
+should be made at 2-3 week interval (regular interval). During each week of surveillance, the
+number of moths/trap should be counted and recorded. The trapped moths should be removed
+and destroyed after each recording.
+D. Yellow sticky traps:
+Set up yellow sticky traps 15 cm above the canopy for monitoring aphids @ 4-10 traps (15 X 7.5
+cm)/acre. Locally available empty tins can be painted yellow/ coated with grease/
+Vaseline/castor oil on outer surface may also be used as yellow sticky trap. Count the number
+of aphids on the traps daily and take the appropriate decision regarding management practices.
+.
+E. Blue sticky traps:
+Set up blue pan traps 15 cm above the canopy for monitoring thrips @ 4-10 traps (15 X 7.5
+cm)/acre. Locally available empty tins can be painted blue/ coated with grease/ Vaseline/castor
+oil on outer surface may also be used as blue pan trap. Count the number of thrips on the traps
+daily and take the appropriate decision regarding management practices
+F. Light traps
+Set up light traps @ 1 trap/acre 15 cm above the crop canopy for monitoring and mass trapping
+insects. Light traps with exit option for natural enemies of smaller size should be installed and
+operate around the dusk time (6 pm to 10 pm).
+G. Nematode extraction:
+Collect 100 to 300 cm3 (200-300 g) representative soil sample. Mix soil sample and pass
+through a coarse sieve to remove rocks, roots, etc. Take a 600 cc subsample of soil, pack
+lightly into a beaker uniformly. Place soil in one of the buckets or pans half filled with water. Mix
+soil and water by stirring with paddle; allow to stand until water almost stops swirling. Pour all
+but heavy sediment through 20-mesh sieve into second bucket; discard residue in first bucket;
+discard material caught on sieve. Stir material in second bucket; allow to stand until water
+almost stops swirling. Pour all but heavy sediment through 60 mesh sieve to collect cysts into
+first bucket; discard residue in second bucket. Stir material in first bucket; allow to stand until
+water almost stops swirling. Pour all but heavy sediment through 325-mesh sieve into second
+bucket; discard residue in first bucket. Backwash material caught on 325-mesh sieve (which
+includes small to mid-sized nematodes and silty material) into 250-ml beaker. More than 90% of
+the live nematodes are recovered in the first 5-8 mm of water drawn from the rubber tubing and
+the sample is placed in a shallow dish for examination.
+III. ECOLOGICAL ENGINEERING FOR PEST MANAGEMENT
+Ecological engineering for pest management has recently emerged as a paradigm for
+considering pest management approaches that rely on the use of cultural techniques to effect
+habitat manipulation and to enhance biological control. The cultural practices are informed by
+ecological knowledge rather than on high technology approaches such as synthetic pesticides
+and genetically engineered crops (Gurr et al. 2004 a,b).
+=== PAGE 19 ===
+Natural enemies may require:
+1. Food in the form of pollen and nectar for adult natural enemies.
+2. Shelter such as overwintering sites, moderate microclimate etc.
+3. Alternative hosts when primary hosts are not available.
+Ecological engineering for pest management – Above ground:
+ Raising the flowering plants / compatible cash crops along the field border by arranging
+shorter plants towards main crop and taller plants towards the border to attract natural
+enemies as well as to avoid immigrating pest population
+ Growing flowering plants on the internal bunds inside the field
+ Not to uproot weed plants those are growing naturally like Tridax procumbens, Ageratum
+sp, Alternanthera sp, which act as nectar source for natural enemies,
+ Not to apply broad spectrum chemical pesticides, when the P: D ratio is favourable. The
+plant compensation ability should also be considered before applying chemical
+pesticides.
+Ecological engineering for pest management – Below ground:
+ Crop rotations with leguminous plants which enhance nitrogen content.
+ Keep soils covered year-round with living vegetation and/or crop residue.
+ Add organic matter in the form of farmyard manure (FYM), Vermicompost/Biocompost,
+crop residue which enhance below ground biodiversity.
+ Reduce tillage intensity so that hibernating natural enemies can be saved.
+ Apply balanced dose of nutrients using biofertilizers.
+ Apply mycorrhiza and Plant Growth Promoting Rhizobacteria (PGPR)
+ Apply Trichoderma viride/harzianum and Pseudomonas fluorescens as seed and soil
+application (if commercial products are used, check for label claim. However,
+biopesticides produced by farmers for own consumption in their fields, registration is not
+required).
+Due to enhancement of biodiversity by the flowering plants, parasitoids and predators
+(natural enemies) number also will increase due to availability of nectar, pollen, fruits, insects,
+etc. The major predators are a wide variety of spiders, ladybird beetles, long horned
+grasshoppers, Chrysoperla, earwigs, etc.
+Ecological Engineering Plants
+Attractant plants
+=== PAGE 20 ===
+Ageratum Carrot Sunflower
+Buckwheat French bean Alfaalfa
+Mustard Cosmos Anise
+Caraway Dill Chrysanthemum sp.
+Repellent plants
+=== PAGE 21 ===
+Ocimum sp Peppermint/Spearmint
+Border plants
+Maize Sorghum Rye-grass
+Intercrops
+Cowpea Onion Urdbean
+Trap plants
+Marigold
+The flowering plants suggested under Ecological Engineering for pest management strategy are
+known as attractant plants to the natural enemies of the selected pests. The information is
+=== PAGE 22 ===
+based on published research literature. However, the actual selection of flowering plants could
+be based on availability, agro-climatic conditions and soil types.
+=== PAGE 23 ===
+
+=== PAGE 24 ===
+A. Resistant/tolerant varieties*
+For Rust:
+Zone Varieties
+Northern Hill Zone (Hills of J & K, H. P. and HS 420; HS 277; HS 295; HPW251; VL 892
+U. P.), North Hill Zone (High Altitude)
+North Western plain Zone (Punjab, Haryana, CPAN 3004;; WH 542, HD 2687; PBW 550; WH
+Western UP, Northern Rajasthan and foot 896; WH 1105; HD 2964;; 8804
+hills of HP & J & K)
+North Eastern Plain zone (Eastern UP, HP 1102; UP 262; HUW 206; HP 1102;K 8804
+Bihar, West Bengal)
+Central Zone (MP, Gujarat and southern WH 147; GW 190; H 1977GW273; GW322;; DL
+Rajasthan) 803-3; Lok 1
+Peninsular Zone (Maharashtra and HD 2501, MACS 2496; DWR 162; HW 971; HW
+Karnataka) 2022
+South Hill Zone
+ For nematode: 1. Cyst nematodes Raj MR1 (Raj Molya Rodhak)
+*For detailed and updated information nearest KVK, SAU / ICAR Institute may be contacted
+IV. CROP STAGE-WISE IPM
+Management Activity
+Pre-sowing*
+Common cultural practices:
+ Deep ploughing of fields during summer to control nematodes
+population, to expose pupae and popagules of soil borne pathogens.
+ Soil solarization
+ Timely sowing should be done.
+ Field sanitation, rogueing.
+ Destroy the alternate host plants
+ Growing pea or marigold as a trap crop for the management of Leaf
+miner.
+ Plant tall border crops like mustard for the management of aphids.
+ Crop rotation with non-cereals.
+ Adopt ecological engineering by growing the attractant, repellent,
+and trap crops around the field bunds.
+Nutrients  At the time of field preparation, apply FYM @ 4.0 t/ acre 2-3 week
+before sowing or vermicompost @ 2.0 t/acre at one week before
+sowing.
+ Grow suitable green manure crop to improve soil health.
+Weeds Cultural control:
+ At the time of field preparation, adopt stale seed bed technique to
+minimize the weeds menace in field.
+ Zero till practice is also minimize the weed seed germination.
+=== PAGE 25 ===
+Soil and seed Cultural control:
+borne pathogens,
+Nematodes,  Apply well rotten farm yard manure only to discourage termite
+Termites, Resting infestation.
+stage of insects  Avoid late sowing of crops.
+ For nematode: Non host crops of gram mustard cumin carrots,
+onion are suggested for 3 years.
+ For others follow common cultural practices.
+Chemical control:
+For nematode:
+ Carbofuran 3% CG @ 26640 g/acre ,
+For Termite:
+ Thiamethoxam 30% FS @ 1.32 Kg per 40 Kg seeds or Chlorpyrifos
+20% EC @ 3 – 4 ml/Kg seed and 0.8-1.2 l/acre as soil application
+Sowing/Seedling*
+Wheat is a Rabi crop that is grown in the winter season. Sowing of wheat takes place in October
+to December and harvesting is done during the months of February and May. The wheat crop
+needs cool winters and hot summers, which is why the fertile plains of the Indo-Gangetic region
+are the most conducive for growing it. Though well-drained loams and clayey loams are
+considered the ideal soil for wheat, good crops of wheat have also been raised on sandy loams
+and black soils of the peninsula region. India is broadly divided into 5 wheat zones based on
+agro-climatic conditions
+1. The North-Western Plains Zone: This is the most important zone and comprises the plains
+of the States of Punjab, Haryana, Jammu, Rajasthan and western Uttar Pradesh. The wheat
+here is planted in late October - November and the harvesting usually begins by middle of
+April.
+2. The North Eastern Plains Zone: This zone consists of eastern Uttar Pradesh, Bihar, West
+Bengal, Assam, Odisha, Manipur, Tripura, Meghalaya, Nagaland, Mizoram, Arunachal
+Pradesh and Sikkim. Since rice is harvested later in this area, wheat can be sown only in late
+November or early December. Harvesting is done by March - April.
+3. The Central Zone: This zone consists of Madhya Pradesh, Gujarat, southeastern
+Rajasthan and the Bundelkhand area of Uttar Pradesh. Almost 75 per cent of the wheat
+cultivated here depends on rain for irrigation. The best quality Durum wheat is produced in
+this zone.
+4. The Peninsular Zone: The peninsular zone consists of the southern States of Maharashtra,
+Andhra Pradesh, Karnataka, and Tamil Nadu. Sowing is usually completed by early
+November and harvesting begins in the second half of February. Wheat is produced the
+earliest in this zone.
+5. The Northern Hill Zone: This zone includes the hilly areas of Kashmir, Himachal Pradesh,
+Uttar Pradesh, West Bengal, Assam and Sikkim. Wheat is sown in October and harvested in
+May-June. The crop remains dormant in the cold months of November to March and starts
+growing as the temperature rises in April.
+For good and uniform germination, the wheat crop requires a well pulverised but compact
+seedbed. The wheat seeds should be healthy and have a good germination capacity. Make sure
+the seeds for sowing don't contain any seeds of weeds. Experts suggest the use of certified
+=== PAGE 26 ===
+seeds obtained from a reliable seed agency. Seeds need to be planted on time to conserve
+moisture for a good crop.
+Nutrients  Seed treatment should be done with Azotobactor culture @ 200
+g/acre.
+ Fertilizers should be applied on soil test basis. Generally, 60 Kg N,
+25 Kg P O and 20 Kg K O per acre is recommended for wheat.
+2 5 2
+ Apply 1/3 of N and full dose of P & K at the time of sowing.
+Weeds  Hand weeding
+Soil and seed Cultural control:
+borne pathogens,
+Nematodes,  For Loose smut: The seed is soaked in cold water during hot
+Resting stage of summer months in the morning hours and kept in hot sun from 8 am
+insects -12 noons and then dried in the afternoon. This kills the fungus
+inside the seed and provides a good disease measure without use of
+fungicides. However, precautions to be taken so that there is no
+damage to the viability of seeds.
+ Use resistant/tolarent varieties.
+ For seed gal nematode use certified seed resistance varieties only
+clean seed by sieving or by using 2% salt water floatation to remove
+galls and prevent ear cockle diseases.
+ Use the tolerant varieties such as C-306 for brown mite.
+ Dry cleaning: Galls can be separated by coarse sieve from the
+healthy seeds.
+ Winnowing or fanning
+ Brine floatation: 2% salt solution in place of plain water removes
+almost 100 % galls.
+Biological Control:
+ Pseudomonas fluorescens 1.75% WP (In house isolated Strain
+Accession No. MTCC 5176) @ 5 g/Kg seed (seed treatment)
+ Pseudomonas fluorescens 1.75% WP (In house isolated Strain
+Accession No. MTCC 5176)@ 5 g/l (Foliar spray)
+ Apply neem cake@ 80 Kg/acre.
+Chemical Control:
+For nematode:
+ Carbofuran 3% CG @ 26640 g/acre ,
+For loose smut:
+ Benomyl 50 % WP @ 2g/Kg seeds or Carbendazim 50% WP @ 2 g/
+Kg seeds or Carboxin 75% WP @ 2 -2.5 g/Kg seeds or
+Tebuconazole 2% DS @ 0.2 Kg/10 Kg seed or Carboxin 37.5% +
+Thiram 37.5% DS @ 3.0 g/Kg
+For flag smut:
+ Carboxin 75% WP@2 -2.5 g/ Kg seed or Tebuconazole 2% DS@0.2
+Kg/10 Kg seed
+For Bunt:
+ Carboxin 75% WP@ 2 -2.5 g/ Kg seed
+For Termite:
+ Thiamethoxam 30% FS @ 1.32 Kg per 40 Kg seeds or Chlorpyrifos
+=== PAGE 27 ===
+20% EC @ 3 – 4 ml/Kg seed and 0.8-1.2 l/acre as soil application
+Termites Cultural control:
+ Deep ploughing of fields during summer. Three summer ploughings
+at 10 days interval reduces juvenile population.
+ Apply well rotten farm yard manure only to discourage termite
+infestation.
+ Avoid late sowing of crops.
+ Take 4 nos earthen pots/acre around the hole and put 500 maize
+gully without seed or 10 places in fields of wheat crops put one Kg of
+raw dunk of cow.
+ For termite and shoot fly destruct the crop residues which form the
+sources of infestation.
+ Use of crude oil emulsion to destroy the termite colony in the
+termatorium.
+Mechanical control:
+ Dismantle termitaria (termite mounds) around field and kill the
+termite queen.
+Biological control:
+ Apply neem cake@ 80 Kg/acre.
+Chemical control:
+ Same as pre sowing stage
+*Apply Trichoderma viride/harzianum and Pseudomonas fluorescens as seed treatment and soil
+application (If Commercial products are used, check for label claim. However, biopesticides
+produced by farmers for own consumption in their fields, registration is not required).
+Vegetative
+Common cultural practices:
+ Provide irrigation at critical stages of the crop
+ Avoid water stress and water stagnation conditions.
+ Enhance parasitic activity by avoiding chemical spray, when larval
+parasitoids are observed
+Common mechanical practices:
+ Collection and destruction of eggs, and larvae
+ Collect and destroy diseased and insect infected plant parts
+ Use yellow sticky traps for aphids and blue sticky traps for thrips @
+4-5 traps/acre.
+ Use light trap @ 1/acre and operate between 6 pm and 10 pm
+ Install pheromone traps @ 4-5/acre for monitoring adult moths
+activity (replace the lures with fresh lures after every 2-3 weeks)
+ Erecting of bird perches @ 20/acre for encouraging predatory birds
+such as King crow, common mynah etc.
+ Set up bonfire during evening hours at 7-8 pm
+Common biological practices:
+ Conserve natural enemies through ecological engineering
+ Augmentative release of natural enemies.
+Nutrients  Apply 1/3 of N as top dressing with 1st irrigation and remaining 1/3rd
+N with second irrigation.
+Weeds Chemical control:
+=== PAGE 28 ===
+ To control wide range of broad leaf Weed, post emergence
+application of Metsulfuron Methyl 20% WP @ 20 g in 500-600 +
+Surfactant (Iso-Octyl Phenoxyl-Poloxethanol 12.5%) @ 200 ml/acre
+or 2,4-D Dimethyl Amine salt 58% SL @ 0.344-0.416 l in 200-240 l
+of water per acre or 2,4-D Sodium salt Technical @ 0.25-0.40 Kg in
+200 l of water acre
+ To control wild oat, Poa anua, Phalaris and many broad leaf weeds
+apply Isoproturon 50% WP @ 0.8 Kg in 300 l of water per acre as
+pre and post emergence spray.
+Aphids Cultural control:
+ Regular field monitoring for pest & defender population, barrier crops
+like mustard crop around the field.
+ Plant tall border crops like maize, sorghum or millet to reduce pest
+population.
+ For others follow common cultural practices.
+Biological control:
+ Conserve the natural enemies.
+Chemical control:
+ Quinalphos 25% EC @ 400 ml in 200-400 l of water per acre or
+Thiamethoxam 25% WG @ 20 g in 200 l of water per acre.
+Pink borer, (leaf Cultural control:
+eating caterpillar)  Bird perches @ 10/ acre should be erected for facilitating field visits
+of predatory birds.
+ Others control measures same as aphid
+Biological control:
+ Conserve natural enemies.
+Chemical control:
+ Dichlorvos 76% EC@ 112.8-150.4 ml in 200-400 l of water acre
+Shoot fly Cultural control:
+ Regular field monitoring & pest & defender population, barrier crops
+like mustard crop around the field.
+ Plant tall border crops like maize, sorghum or millet to reduce pest
+population.
+ For monitoring fish meal traps can be used.
+Chemical control:
+ Cypermethrin 10% EC@ 220 ml in 200-320 l of water/acre or Phorate
+10% CG @ 7500 g per acre
+Brown mite Cultural control:
+ Follow common cultural practices.
+ Biological control:
+ Conserve these natural enemies by growing following plants:
+ Use Neem oil (2%) or NSKE (5%)
+=== PAGE 29 ===
+ Chemical control:
+ Quinalphos 25% EC @ 640 ml in 200-400 l of water per acre
+Army Cultural control:
+worm/Cutworm  Regular field monitoring of pest & defender population, barrier crops
+like mustard crop around the field.
+ For others follow common cultural practices.
+Biological control:
+ Pheromone traps @ 4-5/acre can be installed for monitoring fruit
+borer activity. Replace the lures with fresh lures after every 20-25
+day interval. ETL for fruit borer is 8 to10 moths /day/trap.
+ Bird perches @ 10/ acre should be erected for facilitating field visits
+of predatory birds.
+ Follow common biological practices.
+Chemical control:
+ Carbaryl 50% WP @ 800 g in 200 l of water/acre or Trichlorfon 5%
+GR @ 300 g per acre or Trichlorfon 5% DUST @ 300 g per acre or
+Trichlorfon 50% EC@ 300 ml per acre or Dichlorvos 76% EC@
+112.8-150.4 ml in 200-400 l of water acre
+Ghujhia Weevil**,  Follow common practices for cultural and biological control.
+Wheat bug,
+Wheat thrips**
+Leaf rust, Stem Cultural control:
+rust and Yellow  Mixed cropping and crop rotation
+rust.  Avoid excess “N”.
+Chemical control:
+ Propiconazole 25% EC @ 200 ml in 200 l of water/acre or
+Tebuconazole 25% EC @ 200 ml in 200 l of water/acre or
+Thiophanate Methyl 70% WP@ 286 g in 300-400 l of water/acre or
+Zineb 75% WP @ 6-8 Kg in 300-400 l of water/acre or Mancozeb
+75% WP@ 6-8 Kg in 300 l of water/acre
+Powdery mildew Cultural control:
+ The disease severity is more in some pockets and most of the
+present varieties do not have adequate resistance.
+Chemical control:
+ Triadimefon 25% WP @ 200 g in 300 l of water/acre
+Foliar blight, Cultural control:
+Seedling blight**,  Only use certified seed /resistance varieties timely sowing seed, &
+Leaf spot, Leaf crop rotation.
+blight  Plantation of tall plant crop as a barrier for air borne disease
+Chemical control:
+ Zineb 75% WP @ 6-8 Kg in 300-400 l of water/acre or Thiophanate
+Methyl 70% WP @ 286 g in 200 l of water/acre or Mancozeb 75%
+=== PAGE 30 ===
+WP@ 6-8 Kg in 300 l of water/acre
+Ear head stage
+Nutrients  Foliar application of deficient micronutrient should be done as when
+the symptoms are observed.
+Weeds  Remove left over weeds to check the weed seed spread.
+Helicoverpa Cultural control:
+American pod  Growing intercrops such as cowpea, onion, maize, coriander,
+borer), urdbean in 1:2 ratio
+armyworm,  Guard crop sorghum or maize in 4 rows all around wheat crop as
+guard crop.
+ Rotate the wheat crop with a non host cereal crop, cucurbit, or
+cruciferous vegetable.
+ Bird perches @ 4-8/ acre should be erected for facilitating field visits
+of predatory birds.
+ For others follow common cultural practices.
+Biological control:
+ Pheromone traps @ 4-5/acre can be installed for monitoring fruit
+borer activity. Replace the lures with fresh lures after every 20-25
+day interval. ETL for fruit borer is 8 to10 moths /day/trap.
+ Either conserve the natural enemies spider dragonfly, predatory
+beetles Coccinellids, lacewing, syrphid flies , cotesia spp. etc. or
+inundatively release of T. pretiosum @ 0.4 lakh/acre 4-5 times from
+flower initiation stage at weekly intervals, larval parasitoids
+Chrysoperla zatrowii sillemi and Campoletis chloridae in field.
+Chemical control:
+ Quinalphos 25% EC @ 640 ml in 200-400 l of water per acre.
+ For army worm same as vegetative stage.
+Kernal bunt Cultural control:
+ Low-lying areas of the field accumulate water and are more prone to
+KB. Effective land leveling and drainage can reduce disease
+incidence.
+ Decrease seed rate during sowing.
+ Increase row spacing during sowing.
+ Delayed sowing.
+ Avoiding irrigation during the period of awn emergence and end of
+flowering may hinder disease development.
+ Avoid lodging by using balance dose of Nitrogen and Potash.
+ Plastic mulching or solarization reduces the chance of teliospore
+germination.
+ Burn the stubble after harvesting.
+ Crop rotation with non-host crop.
+Chemical control:
+ Propiconazole 25% EC@ 200 ml in 300 l of water/acre or Bitertanol
+25% WP@ 896 g in 300 l of water/acre or Thiram 75% WS @ 10-12
+=== PAGE 31 ===
+g in 400 ml of water/acre
+Loose smut, Hill Cultural control:
+bunt and Head  For Loose smut: In the standing crop, the plants showing yellowing
+scab, Flag smut owing of the boot leaf tip normally are the ones which will give
+smutted ear heads on emergence. Uproot such plants before ear
+emergence to reduce the infestation of healthy seeds at later stage.
+ Use disease free seeds in the healthy field. For seed production,
+disease free field/areas to be identified for having crop without
+considerable inoculum load.
+Chemical control:
+For Flag smut:
+ Carboxin 75% WP@2 -2.5 gm/ Kg seed or Tebuconazole 2%
+DS@0.2 Kg/10 Kg seed or Thiram 75% WS @ 10-12 g in 400 ml of
+water/acre
+For Bunt:
+ Carboxin 75% WP@ 2 -2.5 gm/ Kg seed.
+ Triadimefon 25% WP @ 200 g in 300 l of water/acre
+For Loose smut:
+ Same as pre-sowing stage
+Note: The chemical dosages and spray fluid volumes are based on high volume sprayer.
+**Pests of regional significance
+V. RODENT PEST MANAGEMENT
+ Disturb and destroy the habitat (burrows) of the
+rodents by practicing clean cultivation
+ Minimize the alternate food sources and
+secured habitation by removing the weeds and
+crop residues in/ around the fields
+ Practice burrow smoking using paddy straw or
+other natural smoking materials in „ANGRAU/
+NIPHM burrow fumigator‟ for 2-3 minutes for
+each burrow.
+ Encourage the establishment of natural
+predator like barn owls by establishing barn
+owl perches/ wooden boxes in and around the
+crop fields.
+ Practice burrow smoking as individual and community, preferably on a campaign
+approach.
+ Organize community rodent control campaigns using rodenticide poison baits through
+packeting and pocketing, before crop entering into reproductive phase (i.e. before P.I.).
+The optimum time for organizing mass rodent control campaigns will be 6 weeks after
+transplanting.
+Action Plan for rodent management using rodenticide poison baits:
+=== PAGE 32 ===
+ Practice poison baiting with anticoagulant, bromadiolone @0.005% (96 parts of broken
+rice + 2 parts of edible oil + 2 parts of 0.25% CB bromadiolone) on community approach.
+DAY – 1: Close all the burrows in the fields, field bunds, canal bunds and
+surrounding barren lands etc.
+DAY – 2: Count the re-opened burrows and treat the burrows with
+Bromadiolone chemical bait packets @ 10 g/burrow.
+DAY – 10: Observe the re-opened burrows and repeat baiting
+ In cases of high level of infestation (>20 live burrows/acre) practice poison baiting with
+zinc phosphide @ 2.0% on community approach. PRACTICE PRE-BAITING TO AVOID
+BAIT SHYNESS
+DAY – 1: Close all the burrows in the fields, field bunds, canal bunds and
+surrounding barren lands etc.
+DAY – 2: Count the re-opened burrows and practice pre-baiting @ 20
+g/burrow (98 parts of broken rice + 2 parts of edible oil)
+DAY – 4: Observe the re-opened burrows and treat the burrow with zinc
+phosphide poison bait (96 parts of broken rice + 2 parts of edible oil + 2 parts
+of Zinc phosphide) @ 10g/ live burrow. Collect the dead rats, if found any
+outside and bury them.
+If any residual population is found, practice anti-coagulant poison baiting.
+ Non Chemical poison bait: boil handful of wheat with pieces of bark of Gliricidia sepium
+and allow them to ferment overnight. Use the wheat grains as rat poison. Wheat grains
+may be wrapped in cloth dipped in the container for boiling. For a few minutes & may be
+taken out the next day.
+VI. INSECTICIDE RESISTANCE AND ITS MANAGEMENT
+Insecticide resistance: Resistance to insecticides may be defined as „a heritable change in the
+sensitivity of a pest population that is reflected in the repeated failure of a product to achieve the
+expected level of control when used according to the label recommendation for that pest
+species‟ (IRAC). Cross-resistance occurs when resistance to one insecticide confers resistance
+to another insecticide, even where the insect has not been exposed to the latter product.
+Causes of resistance development: The causes and rate at which insecticide resistance
+develops depend on several factors, including the initial frequency of resistance alleles present
+in the population, how rapidly the insects reproduce, the insects‟ level of resistance, the
+migration and host range of the insects, the insecticide's persistence and specificity, and the
+rate, timing and number of applications of insecticide made. For instance, insect pests that
+survive in large populations and breed quickly are at greater advantage of evolving insecticide,
+especially when insecticides are misused or over-used.
+General strategy for insecticide resistance management: The best strategy to avoid
+insecticide resistance is prevention and including insecticide resistance management tactics as
+part of a larger integrated pest management (IPM) approach.
+1) Monitor pests: Monitor insect population development in fields to determine if and when
+control measures are warranted. Monitor and consider natural enemies when making control
+decisions. After treatment, continue monitoring to assess pest populations and their control.
+=== PAGE 33 ===
+2) Focus on AESA. Insecticides should be used only as a last resort when all other non-
+chemical management options are exhausted and P: D ratio is above 2: 1. Apply
+biopesticides/chemical insecticides judiciously after observing unfavourable P: D ratio and when
+the pests are in most vulnerable life stage. Use application rates and intervals as per label
+claim.
+3) Ecological engineering for pest management: Flowering plants that attract natural
+enemies as well as plants that repel pests can be grown as border/intercrop.
+4) Take an integrated approach to managing pests. Use as many different control measures
+as possible viz., cultural, mechanical, physical, biological etc. Select insecticides with care and
+consider the impact on future pest populations and the environment. Avoid broad-spectrum
+insecticides when a narrow-spectrum or more specific insecticide will work. More preference
+should be given to green labeled insecticides.
+5) Mix and apply carefully. While applying insecticides care should be taken for proper
+application of insecticides in terms of dose, volume, timing, coverage, application techniques as
+per label claim.
+6) Alternate different insecticide classes. Avoid the repeated use of the same insecticide,
+insecticides in the same chemical class, or insecticides in different classes with same mode of
+action and rotate/alternate insecticide classes and modes of action.
+7) Preserve susceptible genes. Preserve susceptible individuals within the target population
+by providing unsprayed areas within treated fields, adjacent "refuge" fields, or habitat attractions
+within a treated field that facilitate immigration. These susceptible individuals may outcompete
+and interbreed with resistant individuals, diluting the resistant genes and therefore the impact of
+resistance.
+VII. NUTRIENT DEFICIENCY
+1. Nitrogen (N):
+Plants are pale green to yellow with chlorosis beginning on
+lower leaves and progressing upwards as the deficiency
+intensifies; plants have spindly stems and growth is slow.
+2. Phosphorus (P):
+P deficient plants may remain darker green than normal plants
+and develop purple discoloration first on the underside and
+later throughout. Leaf tips may die back when P deficiency is
+severe. Plants grow slowly, stems are thin and shortened and
+maturity is delayed. P deficient plants also exhibit poor
+tillering.
+=== PAGE 34 ===
+3. Potassium (K):
+K deficiency is initially manifested as chlorosis on the older
+leaves and progresses upwards as the deficiency intensifies.
+The leaves eventually become streaked and take on a
+scorched appearance along the leaf margins. Chlorotic areas
+may develop throughout the leaf. Deficiency symptoms can
+occur in young leaves of some fast-maturing high-yielding
+varieties. Stems of deficient plants are weak and tend to
+lodge.
+4. Zinc (Zn):
+Zinc deficiency in wheat appears as intervenial chlorosis on
+the most recently developed leaves; plants are stunted and
+produce few tillers; if the deficiency is severe the leaves may
+turn white and die. The most characteristic reactions of wheat
+plants to zinc deficiency are reductions in plant height and leaf
+size. These symptoms are followed by the development of
+whitish-brown necrotic spots on middle-aged leaves. As the
+severity of zinc deficiency intensifies, the necrotic spots
+www.zinc-crops.org
+spread on t leaves, and the middle parts of the leaves are
+often collapsed, showing a “scorched” appearance.
+http://aesl.ces.uga.edu/DiagnosticsII/Symptoms_/Wheat/wheat.html#N Wheat
+VIII. COMMON WEEDS
+1. Lambs quarter: 2. Scarlet pimpernel: 3. Sweet clover:
+Chenopodium album L. Anagallis arvensis L. Melilotus indica (L.) All.
+(Chenopodiaceae) (Primulaceae) (Fabaceae)
+=== PAGE 35 ===
+5. Corn spurry: Spergula
+6. Field bindweed:
+4. Fine leaf fumitory: arvensis L. (Caryophyllaceae)
+Convolvulus arvensis L.
+Fumaria parviflora Lam. (Convolvulaceae)
+(Fumariaceae)
+7. Onion weed: Asphodelus
+8. Swine cress: Coronopus
+9. Jangali Palak: Rumex
+tenuifolius Cav.( Liliaceae)
+didymus (L.) Sm. dentatus L.
+(Brassicaceae) (Polygonaceae)
+11. Thistle weed: Cirsium
+10. Yellow pea: Lathyrus 12. Wild oat: Avena
+arvense (L.) Scop.
+aphaca L. (Fabaceae) ludoviciana (L.) Nees.
+(Asteraceae)
+(Poaceae)
+=== PAGE 36 ===
+13. Canary grass: Phalaris
+14. Bluegrass: Poa annua L.
+15. Rye grass: Lolium
+minor Retz. (Poaceae)
+(Poaceae)
+spp. (Poaceae)
+16. Purple nut sedge:
+Cyperus rotundus L.
+(Cypraceae)
+Source: http://www.feedipedia.org/node/625
+1. http://keys.lucidcentral.org/keys/v3/eafrinet/weeds/key/weeds/Media/Html/images/Lolium_temulentum_(Darnel_Ryegrass)
+2. Naidu, (2012)
+3. https://encrypted- tbn1.gstatic.com/images?q=tbn: ANd9GcS G4MuoFs 9OR2DVI1k Yn4zGBww3 0cu
+TCuflmyN7cq49wTYFIFJTjg
+4. http://www.feedipedia.org/node/625
+IX. DESCRIPTION OF INSECT, MITE AND NEMATODE PESTS
+1. Termites:
+Biology:
+ Egg: Dull, kidney shaped and hatches in 30-90 days.
+ Nymph: Moult 8-9 times and are full grown in 6-12 months.
+ Adult: Creamy coloured tiny insects resembling ants with dark coloured head.
+Life cycle:
+=== PAGE 37 ===
+http://www.termitenewyorkcity.com/more-about-termites/life-cycle/
+Damage symptoms:
+ Termites damage the crop soon after sowing and sometimes near maturity. They feed
+on roots, stem of growing plants, even dead tissues of plant feeding on cellulose. The
+damaged plants dry up completely and are easily pulled out. The plants damaged at
+later stages give rise to white ears. Infestation is heavy under unirrigated conditions and
+in the fields where un-decomposed farm yard manure is applied before sowing.
+Damage symptoms
+https://www.google.co.in/search?q=wheat+damage+by+termites&espv=210&es_sm=93&source
+=lnms&tbm=is
+*For management refer to page number------------------------
+2. American pod borer:
+Biology:
+ It is a polyphagous, infesting gram, lablab, safflower, chillies, groundnut, tobacco, cotton
+etc.
+Egg:
+ The spherical, yellowish eggs are laid singly on tender parts and buds of plants. The egg
+period lasts for 2-4 days.
+Larva:
+=== PAGE 38 ===
+ Caterpillars are of varying colour, initially brown and later turn greenish with darker
+broken lines along the side of the body.
+ The larval period lasts for 18-25 days. Body covered with radiating hairs. When full
+grown, they measure 3.7 to 5 cm in length. The full grown caterpillar pupates in the soil
+in an earthen cell and emerges in 16-21 days.
+Pupa:
+ Pupation takes place inside the soil, pupal stage lasts 7-15 days.
+Adult:
+ Moth is stout, medium sized with brownish/greyish forewings with a dark cross band
+near outer margin and dark spots near costal margins, with a wing expanse of 3.7cm.
+Life cycle:
+4. Adult
+7-10 days
+7-15
+days
+American pod borer,
+Gram pod borer,
+3. Pupa 1. Eggs
+Helicoverpaarmigera
+18-25
+days 2-4
+days
+2. Larva
+1. http://www7.inra.fr/hyppz/RAVAGEUR/6helarm.htm
+2. http://www.infonet-biovision.org/default/ct/120/crops
+3. http://www.invasive.org/browse/subinfo.cfm?sub=9408
+4. http://en.wikipedia.org/wiki/Helicoverpa_armigera
+Damage symptoms:
+ Young larva feeds on the leaves for some time and then attacks earheads. Internal
+tissues are eaten severely and completely hollowed out. While feeding the caterpillar
+thrust its head inside leaving the rest of the body outside.
+ Fed leaves awns and earheads.
+=== PAGE 39 ===
+Damage symptoms
+Natural enemies of american pod borer:
+Parasitoids: Tricogramma chilonis, Tetrastichus spp., Chelonus spp., Telenomus spp. (egg)
+Bracon spp., Ichneumon promissorius, Netelia product, Chrysoperla zatrowii sillemi, Carcelia
+spp., Ovomermis albicans, a nematode, Chaetopthalmus, Campoletis chloridae (larval),
+Lissopimpla excels, Ichneumon promissorius (pupal)
+Predators: Coccinellids, King crow, Braconid wasp, green lacewing, dragon fly, spider, robber
+fly, reduviid, praying mantis, red ants.
+*For management refer to page number------------------------
+3. Aphids:
+Biology:
+ Eggs: Eggs are dirty white in colour and laid along the veins of leaves.
+ Nymphs: There are four nymphal stages (instars). The general appearance of each
+stage is similar except for increase in size during subsequent instars. The first, second,
+third and fourth nymphal stages last 1-2, 2, 2, and 3 days respectfully. The nymphs and
+the females look alike, except that the latter are larger. It breeds at a fast rate during cold
+weather and reaches the height of its population in February-March when the ears are
+ripening.
+ Adults: Aphids are small, soft-bodied, pearl-shaped insects that have a pair of cornicles
+(wax-secreting tubes) projecting out from the fifth or sixth abdominal segment. Aphids
+are green colour. Both apterous (wingless) and alatae (winged) forms pass through 4-5
+nymphal instars in their development and the nymphal period ranges from 5-7 days.
+Both the forms mate within a day or two after the final moult and start reproducing young
+ones. The apterous forms produce significantly more number of young ones than alatae
+but their life-period is shorter than that of alatae.
+ In the field generally viviparous apterous forms are observed in large number.
+Life cycle:
+=== PAGE 40 ===
+Damage symptoms:
+ Like other aphids, the nymphs and adults suck the sap from plants, particularly from their
+ears. They appear on young leaves or ears in large numbers during the cold and cloudy
+weather.
+ The damage is particularly severe in years of cloudy weather. A heavily manured, well-
+irrigated and succulent crop will harbour the pest for a longer period and suffer greater
+damage.
+1. 2.
+Damage symptoms
+1,2:https://www.google.co.in/search?q=damage+of+wheat+by+aphids&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=m
+YENU53CA8OP
+Natural enemies of aphid:
+Parasiotids: Aphidius spp., Aphelinus spp. etc.
+Predators: Syrphid fly, lacewing, minute pirate bug damsel bug and ladybird beetle, praying
+mantis, predatory thrips, rove beetle etc.
+*For management refer to page number------------------------
+4. Brown mite:
+Biology:
+ Eggs: Hyaline, globular laid in mass. Eggs are generally laid beneath clods and are
+either active i.e. red in colour and not visible to the naked eye or dormant i.e. white eggs.
+ clearly visible on the underside of clods
+ Nymphs: Yellowish in colour
+ Adults: The mites are very small measuring about 0.5 mm in length, metallic brown to
+black with pale yellow legs and their forelegs are distinctively longer than the other three
+pair of legs.
+Life cycle:
+=== PAGE 41 ===
+1,2,3:https://www.google.co.in/search?q=Petrobia+lateen&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=dYINU6btCMK
+-rgetp
+Damage symptoms:
+ They feed on leaves by sucking sap by inserting two needle like stylets into the leaf
+there by withdrawing nutrients from the plants.
+ Affected leaves become whitish and under severe conditions become reddish brown and
+bronzy
+
+ Leaves wither and dry
+Damage symptom
+https://www.google.co.in/search?q=Petrobia+lateen+damage+symptoms&espv=210&es_sm=93
+&source=lnms&tbm=
+Natural enemies of mite:
+Predators: Oligota spp., Anthrocnodax occidentalis, Feltiella minuta etc., Green lacewings
+(Mallada basalis and Chrysoperla zatrowii sillemi), lady bugs.
+Predatory mite: Amblyseius alstoniae, Phytoseiulus persimilis. Predatory coccinellid beetle –
+Stethorus punctillum
+*For management refer to page number-----------------------
+5. Army worm/cut worm:
+=== PAGE 42 ===
+Biology:
+ Eggs: Eggs are laid in cluster, consisting of approximately 500 eggs
+ Larvae: The younge caterpillars hatch from the eggs in 4-5 days. After hatching the
+caterpillars starts feeding on the leaves of the seedlings. The caterpillars are fully grown
+in about 15 days and measures 3-5 cm in length. Larvae usually have 6 instars (very
+seldom 7 instars), reaching 40 mm in length at older age. Larva with 2 wide black-brown
+and one intermediate light dorsal stripe, with black-brown lateral stripe along spiracle
+line; spiracles brown with black rim.
+ Pupae: Larvae pupate in soil at depths to 2 cm, under lumps of ground or under
+tussocks. Pupal phase lasts 13-21 days. Pupae are yellowish-brown, shiny. Body length
+is about 15-20 mm. It has a cremaster on last segment bearing 2 bent and crossed
+spines and 4 thin hooked setae.
+ Adults: Adult is brownish white in colour. Forewings are grayish-yellow, with dark-gray
+or reddish-yellow tint. Round and reniform spots are light or yellowish with indistinct
+edges; reniform spot with white point at lower margin. External wing margin blackened
+obliquely from top backward, with dark stroke and with a row of dark points. Hind wings
+are gray, with dark external margin. Antennae are thread-like.
+Life cycle:
+http://en.wikipedia.org/wiki/Agrotis_ipsilon
+Damage symptoms:
+ The primary symptom is defoliation of the plant. Larvae feed on leaves, chewing from
+the edges to the midrib, or on the heads of cereal plants.
+ Heavy infestations can be very destructive; larvae may climb the plant and sever the
+neck just below the head. Some species may be found feeding at the soil surface,
+others underground feeding on roots, and still others feeding inside the stem.
+ The armyworm feeds during dawn and dusk period as it is shy of sun light.
+=== PAGE 43 ===
+1. 2. 3.
+Damage symptoms
+1,2,3:https://www.google.co.in/search?q=Mythimna+separata&espv=210&es_sm=93&tbm=isch&tbo=u&source=univ&sa=X&ei=rIM
+NU_qRN4aCrgfujQE&ved=0CCkQsAQ&biw=1280&bih=699#facrc
+Parasitoids and Predators: Same as Helicoverpa armigera
+*For management refer to page number-----------------------
+6. Shoot fly:
+Biology:
+ Eggs: The eggs hatch in 1 - 3 days and the maggots which are yellow in colour migrate
+to the dorsal surface of the leaf, enter the space between the leaf sheath and the axis
+and make a clean cut at the base of the leaf. The growing point of the plant dies and
+decays on which the maggots feed.
+ Larvae: The larval period lasts for 6 - 10 days.
+ Pupae: Pupation takes place inside the stem itself and the adults emerge in about a
+week.
+ Adults: The adult is a small dark fly. It deposits whitish eggs singly on the central
+surface of the leaves. Each female fly is capable of laying 30 eggs during its life time.
+Life cycle occupies 17 - 20 days.
+Damage symptoms:
+ The maggots bore into the shoot of young plants, a week after germination to about one
+month and as a result the central shoot dries up resulting in „dead hearts‟. If it is a little
+later the mother plant may produce side tillers. But the tillers also may be attacked. The
+infestation often goes as high as 60%.
+Larva Adult
+https://www.google.co.in/search?q=Atherigona+ata&espv=210&es_sm=93&tbm=isch&tb
+*For management refer to page number-----------------------
+7. Wheat thrips:
+Biology:
+=== PAGE 44 ===
+ Eggs: Embryonic development lasts 9-10 days.
+ Nymphs: There are 2 instars; nymphal development lasts 23-27 days. The young
+nymph feeds on the lemmae and then penetrates the flower which may become sterile
+due to the nymph's feeding damage. When the grain has reached the milky-ripe stage,
+the nymph moves into the furrow of the grain and attacks the pericarp. Once it has
+completed its development, the nymph vacates the lemmae and falls to the ground.
+'Pupation': there are 3 stages, 1 'pre-pupal' and 2 'pupal', lasting only a few days.
+ Adults: Adults are very small, brown or black insects with a tapering, segmented
+abdomen, elongated and fast moving measuring 2 mm in length with four narrow fringed
+wings and live for about 10-12days.
+Life cycle:
+Damage symptoms:
+ They are usually infecting the sheath of the flag leaf, feeding on the stem. However,
+leaves, stems, and heads may be attacked. Adults and nymphs both can cause damage
+and, if present in large numbers, may cause the tissue on which they are feeding to take
+on a silver coloration.
+1. 2.
+Damage symptoms
+1. http://www7.inra.fr/hyppz/IMAGES/7032313.jpg
+2. https://www.google.co.in/search?q=wheat+thrips&espv=210&es_sm=93&tbm=isch&tbo=u&source=univ&sa=X&ei=LqkeU
+=== PAGE 45 ===
+_nDL4HVrQeso4DIDg&ved=0CC
+Natural enemies of wheat thrips:
+Parasitoids: Thripobius semiluteus
+Predators: Franklino thrips, predatory mite, hoverfly
+*For management refer to page number-----------------------
+9. Pink stem borer:
+Biology:
+ Eggs: Round pearl like yellowish eggs ranging 80-300 are layed in 2-3 longitudinal rows
+usually within the sheaths of bottom leaves of young plant of two to three weeks old. As
+the time for hatching approaches, eggs become brown or shy grey.
+ Larvae: Newly hatched larvae remain in group behind the leaf sheath and begin
+chewing on the stem and epidermal layer of the sheath. Full grown larvae are stout
+smooth about 25 to 30 mm in length purplish pink on the dorsal side and white on ventral
+side.
+ Pupae: Pupa is dark brown in colour.
+ Adults: The adult moth is straw-coloured with white wings. Life cycle is completed in 6-7
+weeks with 4-5 generations in a year.
+Life cycle:
+1,2,3: http://www.nbaii.res.in/insectpests/Sesamia-inferens.php;3. http://www.chemtica.com/site/?p=3065
+Damage symptoms:
+ Severe damage causes the stem to break. Severely infected plants due to stunting may
+appear to have some times the cob and tassel at one place. Whorl feeding of larvae
+results in rows of oblong holes in unfolding leaves unlike round shot holes produced
+by Chilo partellus.
+ Later they bore in to central shoot resulting in the drying up of the growing point and
+formation of “dead heart” in young plant as a result of larval feeding sometimes the
+bottom internodes show circular ring like cuts. At ear head stage “white ears” are
+=== PAGE 46 ===
+produced.
+Courtesy: Dr. Beant Singh
+Damage symptoms
+Natural enemies of pink borer:
+Parasitoids: Apanteles,Tetrastichus, Telenomus, Trichogramma japonicum ,T chilonis, Bracon
+etc.
+Predators: Spiders, drynids, water bugs, mirid bugs, damsel flies, dragonflies, meadow
+grasshoppers, staphylinid beetles, carabids, coccinellids etc.
+*For management refer to page number----------------------
+10. Ghujhia weevil:
+Biology:
+ Eggs: Insect mate frequently and lay 6-76 eggs in 5-11 installments in the soil under
+clods or in crevices in the ground. The egg period is 6-7 weeks.
+ Larvae: Young grubs enter the soil. Grub period is 10-18 days.
+ Pupae: Larvae pupate in earthen chambers at a depth of 15-60 cm. The pupal stage
+lasts 7-9 weeks.
+ Adults: Weevils are earthen grey and measure about 6.8 mm in length and 2.4 mm in
+width. Their fore wings are oblong and hind wings are more or less triangular, but they
+cannot fly. The pest is active from June to December and undergoes larval or pupal
+diapause during rest of the year in the soil.
+Adults
+https://www.google.co.in/search?q= Tanymecus + indicus & espv =210&es_sm=93 & source=lnms & tbm=isch&sa=X&ei=
+Damage symptoms:
+=== PAGE 47 ===
+ Only adults feed on leaves and tender shoots of the host plants. They cut the
+germinating seedlings at the ground level. Often the crop is resown. The damage is
+particularly serious during October-November when the rabi crops are germinating.
+Damage symptoms
+*For management refer to page number-----------------------
+11. Root-knot nematode:
+Biology:
+ Most species of plant parasitic nematodes have a relatively simple life cycle consisting of
+the egg, four larval stages and the adult male and female.
+ Development of the first stage larvae occurs within the egg where the first molt occurs.
+Second stage larvae hatch from eggs to find and infect plant roots or in some cases
+foliar tissues.
+ Under suitable environmental conditions, the eggs hatch and new larvae emerge to
+complete the life cycle within 4 to 8 weeks depending on temperature.
+ Nematode development is generally most rapid within an optimal soil temperature range
+of 70 to 80°F.
+Life cycle:
+3. Adults
+Male (longer): 16-22 days
+Female (bulged): 25-30 days
+ys
+da
+12-16
+Root-knot nematode,
+Meloidogynespp.
+2. Larvae
+[Infective (J2) 1. Eggs
+juveniles]
+4-6 days
+1.http://keys.lucidcentral.org/keys/sweetpotato/key/
+Sweetpotato%20Diagnotes/Media/Html/TheProblems/Nematodes/RootKnotNematode/Root-knot.htm
+2. http://nematology.umd.edu/rootknot.html
+3. http://www.cals.ncsu.edu/pgg/dan_webpage/Introduction/Images/pyroform.htm
+Damage symptoms:
+ Infected plants in patches in the field
+=== PAGE 48 ===
+ Formation of galls on host root system is the primary symptom
+ Roots branch profusely starting from the gall tissue causing a „beard root‟ symptom
+ Infected roots become knobby and knotty
+ In severely infected plants the root system is reduced and the rootlets are almost
+completely absent. The roots are seriously hampered in their function of uptake and
+transport of water and nutrients
+ Plants wilt during the hot part of day, especially under dry conditions and are often
+stunted
+ Nematode infection predisposes plants to fungal and bacterial root pathogens
+Damage symptom
+https://www.google.co.in/search?q=damage+symptoms+of+wheat+by+nematode&espv=210&e
+s_sm=122&source=lnms&tbm=isch&sa=X&ei=xs8BU9DHGoOJ
+Survival and spread:
+Primary: Egg masses in infected plant debris and soil or collateral and other hosts like
+Solonaceous, Malvaceous and Leguminaceous plants act as sources of inoculums.
+Secondary: Autonomous second stage juveniles that may also be water dispersed.
+Favourable conditions:
+Loamy light soils.
+*For management refer to page number-----------------------
+12. Molya nematode / cyst nematode:
+Biology:
+ This nematode passes unfavourable season in the form of cysts, mostly in the soil. A
+cyst consists of the dead body of a female containing a large number of eggs.
+ When the conditions are favourable, eggs hatch within the cysts and the larvae are set
+free into the soil in the second stage of growth.
+ The larvae may invade any underground part of a susceptible plant but most of them
+enter it at or near the root tips.
+ After moving a short distance through the cortex, they assume a position, more or less
+parallel to the main axis of the root, with the head away from the tip.
+ Male has capability to metamorphosis, increase in girth 1/5th of its length. The female
+does not undergo such metamorphosis, but after the second and third moultings it
+continues to increase in girth until it becomes ovate. It then undergoes the fourth or final
+moulting and emerges as a full grown adult.
+ After mating, the eggs mature inside the body of the female and it dies, the body being
+converted into a cyst.
+=== PAGE 49 ===
+1. 2.
+Adults of Heterodora avenae
+1,2: https://www.google.co.in/search?q=heterodera+avenae&espv=210&es_sm=122&source=lnms&tbm=isch&sa=X&ei=bmg
+Damage symptoms:
+ Attacked plants remain stunted and give a shriveled unhealthy appearance.
+ Presence of nematodes stimulates the formation of branched rootlets.
+ The main root remains short or bunchy, bearing small galls. In case of severe
+infestation, the seedlings may fail to come out of the soil.
+ The plants that escape the early damage produce short stalks and ears, yielding a poor
+harvest.
+2. 2. 3.
+Symptoms
+1,2,3: https://www.google.co.in/search?q=heterodera+avenae&espv=210&es_sm=122&source=lnms&tbm=isch&sa=X&ei=bmg
+13. Wheat-gall nematode:
+Biology:
+ Seed galls are dispersed along with seed during planting and harvest. In moist soil, seed
+galls release thousands of larvae.
+ Wet weather favors larval movement and the infestation process.
+ The nematode invades the crown and basal stem area, finally penetrating floral
+primordia. There they mature and produce large numbers of eggs.
+ Seed galls develop in undifferentiated floral tissues.
+=== PAGE 50 ===
+ In the developing galls, the larvae mature into males and females, as the case may be.
+A single gall at this stage may contain 40 females and an equal number of males.
+ They mate within the gall and the gravid females lay a large number of eggs. The young
+larvae on emerging from the eggs develop up to the second stage and then become
+dormant. They remain in that state in the dry galls till the next sowing season. There is
+only one generation in a year.
+Adults
+https://www.google.co.in/search?q=anguina+tritici&espv=210&es_sm=122&source=lnms&tbm=isch&sa=X&ei=bmg
+Damage symptoms:
+ Basal swelling of stem.
+ Crinkling, twisting and diverge leaves.
+ Stunted growth and increased tillering
+ Diverge nature of spikes.
+ Reduce ear head.
+ Presence of damaged grain (cockels)
+Tundu : (A. tritici + Rathaybacter tritici)
+ Yellow slimy ooze on ear head.
+ At later stage production of blight yellow bacterial mass on the abortive ear.
+ Complete destruction of ear head.
+1. 2. 3.
+1,2,3:https://www.google.co.in/search?q=disease+anguina+tritici&espv=210&es_sm=122&source=lnms&tbm=isch&sa=X&ei=bmg
+=== PAGE 51 ===
+Natural Enemies of Wheat Insect and Mite Pests
+Parasitoids
+Egg parasitoid
+1. Trichogramma spp.
+Larval parasitoids
+2. Bracon spp. 3. Carcelia spp. 4. Campoletis spp.
+Pupal parasitoid
+5. Ichneumon spp
+Nymphal and adult parasitoids
+6. Aphidius spp. 7. Thripobius semiluteus 8. Aphelinus spp.
+3 http://72.44.83.99/forum/viewthread.php?thread_id=40633&pid=178398
+=== PAGE 52 ===
+4. http://www.nbaii.res.in/Featured%20insects/Campoletis.htm
+5. http://www.organicgardeninfo.com/ichneumon-wasp.html
+6 http://biobee.in/products-and-services/solutions/bio-aphidius/
+7 https://www.google.co.in/search?q=Thripobius+semiluteus&espv=210&es_sm=93&sour
+8 http://australianmuseum.net.au/image/Aphelinus-wasp-stings-aphid-Denis-Crawford/
+Predators
+1. Lacewing 2. Ladybird beetle 3. Reduviid bug 4. Spider
+5. Robber fly 6. Fire ant 7. Black drongo 8. Common mynah
+9. Big-eyed bug 10. Earwig 11. Ground beetle 12. Pentatomid bug
+13. Preying mantis 14. Dicyphus 15. Predatory mite 16. Predatory thrips
+17. Oligota spp. 18. Orius spp. 19. Hover fly 20. Mirid bug
+=== PAGE 53 ===
+5. http://www.warpedphotosblog.com/robber-fly-and-prey
+6.http://www.couriermail.com.au/news/queensland/queensland-launched-a-war-against-the-fire-ant-
+invasion-but-12-years-later-they8217re-still-on-the-march/story-fnihsrf2-1226686256021
+7. http://nagpurbirds.org/blackdrongo/picture/1639
+8. http://nickdobbs65.wordpress.com/tag/herbie-the-love-bug/
+9. http://bugguide.net/node/view/598529
+10. http://www.flickr.com/photos/johnhallmen/2901162091/
+11.http://www.mattcolephotography.co.uk/Galleries/insects/Bugs%20&%20Beetles/slides/
+Ground%20Beetle%20-%20Pterostichus%20madidus.html
+12. http://www.ndsu.nodak.edu/ndsu/rider/Pentatomoidea/Genus_Asopinae/ Eocanthecona.htm
+13. http://spirit-animals.com/praying-mantis/
+14. http://nathistoc.bio.uci.edu/hemipt/Dicyphus.htm
+15. http://www.dragonfli.co.uk/natural-pest-control/natural-enemies
+16. http://biocontrol.ucr.edu/hoddle/persea_mite.html
+17. http://www.fugleognatur.dk/forum/show_message.asp?MessageID=560188&ForumID=33
+18. http://en.wikipedia.org/wiki/File:Orius_insidiosus_from_USDA_2_(cropped).jpg
+20. http://www.britishbugs.org.uk/heteroptera/Miridae/blepharidopterus_angulatus.html
+X. DESCRIPTION OF DISEASES
+1. Powdery mildew:
+Disease symptoms:
+ Powdery mildew can easily be diagnosed by the white, powdery patches that form on
+the upper surface of leaves and stem.
+ Greyish white powdery growth appears on the leaf, sheath, stem and floral parts.
+ Powdery growth later become black lesion and cause drying of leaves and other parts.
+Survival and spread:
+ Fungus remains in high hills during summers in infected plant debris as dormant
+mycelium and asci. Primary spread is by the asciospores and secondary spread through
+airborne conidia.
+Favourable conditions:
+ The disease infects plants during periods of high humidity (not necessarily rain) and cool
+to moderate temperatures (20-21°C).
+1. 2. 3.
+Disease symptoms
+1,2,3:
+=== PAGE 54 ===
+https://www.google.co.in/search?q=powdery+mildew+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=kVoMU8
+H7G9HyrQfrwoCADw&ved=0CAkQ_AUoAQ&biw=1280&bih=656#facrc=_&imgdii=_&imgrc=xTEFAJmuRAg
+*For management refer to page number-----------------------
+2. Loose smut:
+Disease symptoms:
+ It is a seed borne disease; infection occurs during Loose Smut flowering through wind-
+borne spores.
+ The infection remains dormant inside the otherwise healthy looking seed but the plants
+grown from such seeds bear infected inflorescence.
+ At this time, infected heads emerge earlier than normal heads. The entire inflorescence
+is commonly affected and appears as a mass of olive-black spores, initially covered by a
+thin gray membrane.
+ Once the membrane ruptures, the head appears powdery.
+Survival and spread:
+ The disease is internally seed borne, where pathogen infects the embryo in the seed.
+ Primary infection occurs by sowing infected seeds.
+Favourable conditions:
+ Infection is favored by cool, humid conditions during flowering period of the host plant.
+1. 2. 3.
+Disease symptoms
+1,2,3:
+https://www.google.co.in/search?q=loose+smut+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=kVoMU8H7G9
+HyrQfrwoCADw&ved=0CAkQ_AUoAQ&biw=1280&bih=656#facrc=_&imgdii=_&imgrc=xTEFAJmuRAg
+*For management refer to page number-----------------------
+3. Brown rust:
+Disease symptoms:
+ The most common site for symptoms is on upper leaf blades, however, sheaths, glumes
+and awns may occasionally become infected and exhibit symptoms.
+ The pustules are circular or slightly elliptical, smaller than those of stem rust, usually do
+not coalesce, and contain masses of orange to orange-brown Urediospores.
+Survival and spread:
+=== PAGE 55 ===
+ Pathogen over-summers in low and mid altitudes of Himalayas and Nilgiris. Primary
+infections develop from wind deposited urediospores in eastern Indo-gangetic plains in
+middle of January where it multiplies and moves westwards by March
+ Alternate host is Thalictrum sp.
+Favourable conditions:
+ Temperatures of 20-25° C with free moisture (rain or dew) cause epidemics. Severe
+infection causes upto 30 percent yield losses.
+1. 2.
+Disease symptoms
+1,2:https://www.google.co.in/search?q=brown+rust+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=JFwM
+UWiA4bqrAfN4oCwCA&ved=0CAcQ_AUoAQ&biw=1280&b
+*For management refer to page number-----------------------
+4. Stripe rust /Yellow rust:
+Disease symptoms:
+ Mainly occur on leaves than the leaf sheaths and stem. Bright yellow pustules (Uredia)
+appear on leaves at early stage of crop and pustules are arranged in linear rows as
+stripes.
+ The stripes are yellow to orange yellow. The teliospores are also arranged in long stripes
+and are dull black in colour.
+ The pustules of stripe rust, which, contain yellow to orange-yellow urediospores, usually
+form narrow stripes on the leaves.
+ Pustules also can be found on leaf sheaths, necks, and glumes.
+Survival and spread:
+ The inoculum survives in the form of uredospores /teliospores in the northern hills during
+off season on self sown crop or volunteer hosts, which provide an excellent source of
+inoculums and primary spread occur through uredospores from hills
+Favourable conditions:
+ Disease is prominent when temperature is 10-20°C and high humidity.
+=== PAGE 56 ===
+1. 2. 3.
+Disease symptoms
+1,2,3:https://www.google.co.in/search?q=black+rust+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=uF0MU5f
+JB8X_rQf6moAw&ved=0CAcQ_AUoAQ&biw=1280&bih=656#facr
+*For management refer to page number-----------------------
+5. Black rust:
+Disease symptoms:
+ Symptoms are produced on almost all aerial parts of the wheat plant but are most
+common on stem, leaf sheaths and upper and lower leaf surfaces.
+ Pustules (containing masses of urediospores) are dark reddish brown - occur on both
+sides of the leaves, on the stems, and on the spikes.
+ Pustules are usually separate and scattered, heavy infections -coalesce.
+ Prior to pustule formation, "flecks" may appear. Before the spore masses break through
+the epidermis, the infection sites feel rough to the touch.
+ As the spore masses break through, the surface tissues take on a ragged and torn
+appearance.
+Survival and spread:
+ Both survive on stubbles and volunteer crops, alternate host: Berberis spp. and primary
+spread occur through uredospores from southern hills
+Favourable conditions:
+ Moisture and temperature above 20° C favours the development of disease.
+1. 2. 3.
+Disease symptoms
+=== PAGE 57 ===
+https://www.google.co.in/search?q=black+rust+of+wheat&espv=210&es_sm=93&source=lnms&
+tbm=isch&sa=X&ei=uF0MU5fJB8X_rQf6moAw&ved=0CAcQ_AUoAQ&biw=1280&bih=656#facr
+*For management refer to page number-----------------------
+6. Flag smut:
+Disease symptoms:
+ Symptoms can be seen on stem, clum and leaves from late seedling stage to maturity.
+ The seedling infection leads to twisting and drooping of leaves followed by withering.
+ Grey to grayish black sori occurs on leaf blade and sheath. The sorus contains black
+powdery mass of spores.
+Survival and spread:
+ The disease is seed and soil borne. Smut spores are viable for more than 10 years.
+ Primary infection occurs by sowing infected seeds or by resting spores present in the
+soil.
+Favourable conditions:
+ Temperature of 18-24°C.
+ Relative humidity 65% and above.
+1. 2.
+Disease symptoms
+1,2:https://www.google.co.in/search?q=flag+smut+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=5WYMU5S_
+M8PrrQfBpYGoCw&ved=0CAkQ_AUoAQ&biw=1280&bih=656#
+*For management refer to page number-----------------------
+7. Hill bunt or Stinking smut
+Disease symptoms:
+ The fungus attacks seedling of 8-10 days old and become systemic and grows along the
+tip of shoot.
+ At the time of flowering hyphae concentrate in the inflorescence and spikelets and
+transforming the ovary into smut sorus of dark green color with masses of
+chlamydospores.
+ The diseased plants mature earlier and all the spikelets are affected.
+Survival and spread:
+ The pathogen survives in seeds and sowing such seeds are source of primary infection.
+Favourable conditions:
+ Temperature of 18-20°C.
+ High soil moisture.
+=== PAGE 58 ===
+1. 2.
+Disease symptoms
+1,2:https://www.google.co.in/search?q=hill+bunt&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=W2YMU82XIYeMrQe3iI
+DoBw&ved=0CAkQ_AUoAQ&biw=1280&bih=656#facrc=_&i
+*For management refer to page number-----------------------
+8. Karnal bunt:
+Disease symptoms:
+ Symptoms of Karnal bunt are often difficult to distinguish in the field due to the fact that
+incidence of infected kernels on a given head is low.
+ There may be some spreading of the glumes due to sorus production but it is not as
+extensive as that observed with common bunt.
+ Symptoms are most readily detected on seed after harvest.
+Survival and spread:
+ The disease is seeds borne and sowing of infected seeds is the source of primary
+infection.
+Fabourable conditions:
+ Temperature of 18-20°C.
+ High soil moisture.
+1. 2. 3.
+Disease symptoms
+1,2,3:
+https://www.google.co.in/search?q=karnal+bunt+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=k2IMU_StOM
+6ErAey9oD4Cw&ved=0CAcQ_AUoAQ&biw=1280&bih=699#facrc=_&imgdii=_
+=== PAGE 59 ===
+*For management refer to page number-----------------------
+9. Leaf blight:
+Disease symptoms:
+ Reddish brown oval spots appear on young seedlings with bright yellow margin. In
+severe cases, several spots coalesce to cause drying of leaves.
+ It is a complex disease, having association of A. triticina, B. sorokiniana and A.
+alternate.
+Survival and spread:
+ Primary spread is by externally seed-borne and soil borne conidia. Secondary spread by
+air-borne conidia.
+Favourable conditions:
+ Temperature of 25°C and high relative humidity.
+1. 2. 3.
+Disease symptoms
+1,2,3:https://www.google.co.in/search?q=leaf+blight+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=aGM
+MU_IJMGNrgeOoIDQCw&ved=0CAkQ_AUoAQ&biw=1280&bih=699#f
+*For management refer to page number-----------------------
+10. Foot rot:
+Disease symptoms:
+ The disease mainly occurs in seedlings and roots and rootlets become brown in colour.
+ Seedlings become pale green and have stunted growth.
+ Fungus produces sporangia and zoospores and oospores.
+Survival and spread:
+ The disease is soil borne, pathogens survives in soil.
+ Primary spread occurs through soil and irrigation water.
+Favourable conditions:
+ Wet weather and high rainfall.
+=== PAGE 60 ===
+1. 2.
+Disease symptoms
+1,2:https://www.google.co.in/search?q=foot+rot+disease+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=
+YGQMU9yXL4q0rAf1q4
+*For management refer to page number-----------------------
+11. Head scab/ Fusarium leaf blotch (Snow Mold):
+Disease symptoms:
+1. Leaf blotch:
+ The blotching caused by this organism becomes evident on leaves at about late-joint to
+early-boot growth stage.
+ Young lesions occur as oval to elliptical, greyish green mottled areas, usually located
+where the leaf bends. The lesions enlarge rapidly, developing into large, "eyespot"
+blotches with bleached or light grey centers; the leaves tend to split or shred, beginning
+at the centers of the lesions.
+2. Head Scab:
+ The fungus also can cause head scab.
+ Symptoms of Fusarium head blight include tan or light brown lesions encompassing one
+or more spikelets. Some diseased spikelets may have a dark brown discoloration at the
+base and an orange fungal mass along the lower portion of the glume.
+ Grain from plants infected by Fusarium head blight is often shriveled and has a white
+chalky appearance.
+ Some kernels may have a pink discoloration.
+ Infected florets (especially the outer glumes) become slightly darkened and oily in
+appearance.
+Survival and spread:
+ The disease is soil borne and inoculums of fungi survive in soil. Spores are produced on
+crop debris left on or near the soil surface. These spores are transmitted to leaves by the
+wind or by splashing rain.
+Favourable conditions:
+ Disease development is favored by cool, moist weather.
+1. 2. 3.
+Disease symptoms of head scab
+1,2,3:https://www.google.co.in/search?q=head+scab+disease+ofwheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=I
+WUMU66TJsanrgfaxYGYBw&v
+=== PAGE 61 ===
+*For management refer to page number-----------------------
+12. Helminthosporium leaf blotch (Spot Blotch):
+Disease symptoms:
+ Lesions caused by this disease are elongated to oval in shape and are generally a dark
+brown color.
+ As lesions mature, the centers often turn a light brown to tan color, surrounded by an
+irregular dark brown ring (21 on leaf; 22 on spike).
+ Primary infections tend to be on the lower leaves, beginning as chlorotic flecks or spots.
+These infection sites enlarge, turn dark brown, and often coalesce. When the disease is
+severe, affected leaves or leaf sheaths may die prematurely.
+Survival and spread:
+ The Disease is seed as well as soil borne and inoculums present in the seeds and soil
+are the source of primary infection.
+Favourable conditions:
+ Disease is prevalent in more humid and higher rainfall areas.
+1. 2.
+Disease symptoms:
+1,2:https://www.google.co.in/search?q=helminthosporium+leaf+spot+disease+ofwheat&espv=210&es_sm=93&source=lnms&tbm=i
+sch&sa=X&ei=IWUMU66TJsanrgfaxYGYBw&v
+*For management refer to page number-----------------------
+13. Seedling blight:
+Disease symptoms:
+ This symptom is seen when ears become infected during the early flowering stages.
+Later infections may result in infection of the grain but without obvious bleaching of the
+ears.
+ Fusarium lesions often begin in the leaf sheath at the stem base where crown roots split
+the leaf sheath when emerging. This infection can then spread up the leaf sheath
+causing long dark brown streaks at the stem base
+ The ear blight phase of the disease can cause yield loss but is most important as it can
+result in mycotoxin production in the grain.
+Survival and spread:
+ The most important source of Fusarium for wheat crops is the seed but the fungus can
+also survive on debris in the soil.
+=== PAGE 62 ===
+Favourable conditions:
+ Relatively high soil moisture and soil temperature are favourable for the infection.
+Disease symptoms
+*For management refer to page number-----------------------
+Disease cycles:
+1. Powdery mildew: 2. Loose smut:
+3. Brown rust: 4. Stripe rust /Yellow rust:
+=== PAGE 63 ===
+5. Black rust:
+6. Flag smut: 7. Hill bunt or stinking smut:
+=== PAGE 64 ===
+8. Karnal bunt: 9. Leaf blight
+10. Head scab: 11. Helminthosporium leaf blotch (Spot blotch):
+XI. DESCRIPTION OF RODENT PESTS
+1) Lesser bandicoot: Bandicota bengalensis
+ Distributed throughout India and infests almost all crops.
+ Robust rodent (200 to 300 g body weight) with a rounded head
+and a broad muzzle. Dorsum covered with grey-brownish rough
+hairs. Tail is naked, shorter than head and body.
+ Breeds throughout the season and litter size 6-8 in normal
+conditions.
+ Nocturnal and fossorial. Burrows are characterized by the
+presence of scooped soil at the entrance and mostly burrow
+openings are closed with soil.
+ It is a major pest in irrigated rice crop
+=== PAGE 65 ===
+ Rattus rattus
+2) Field mouse: Mus booduga
+ Distributed in peninsular India to cutch in Punjab, Uttar
+Pradesh, Bihar, Odisha and in North east.
+ Habitats especially irrigated crop fields.
+ Tiny mouse (10g) with slender, short, naked and bicolor tail
+ Nocturnal and fossorial.
+ Breeds throughout the year
+ Individually it is a minor pest but, accumulated losses will be
+more.
+3). Soft furred field rat: Millardia meltada
+ Distributed in Punjab, Uttar Pradesh southwards to western
+and southern India, also finds in foothills of eastern
+Himalayas. Found mostly in semi arid areas.
+ Small rodent (40-60gm) with soft fur, dorsum light grey and
+bicolored tail equal to the head and body.
+ It is associated with T. indica and Musboodga in northern part
+and with Bandicotabengalensis in southern part.
+ Nocturnal and tonsorial with simple burrows.
+ Found majorly in rain-fed paddy and rice-sugarcane
+ecosystem.
+5) Indian gerbil: Tatera indica
+ Distributed throughout the India. Inhabits rain-fed crop fields/
+fallow/wastelands
+ Medium sized (100-250 g.) with light brownish dorsum and
+longer tail than head and body
+ Earmarked enlarged eyes, rounded ears and bicolour tail with
+terminal black tuft.
+ Nocturnal and fossorial, with semi circular openings in
+burrows with zigzag shape and 2 to 4 openings and
+emergency exits.
+ Inhabits dry land crop fields, fallow and wastelands in ruderal,
+sandy, gravel plains habitats.
+ Minor pest in rice fields.
+Rodent damage at various growth stages
+=== PAGE 66 ===
+ Wheat is an important cereal crops grown throughout the
+India. The crop is highly vulnerable to rodent attack from
+sowing to harvesting stage.
+ The average loss due to rodents is 3-5%. They cut the tillers
+by making a slant cut in vegetative and at earhead stage and
+feeds on the developing earhead
+ The tiller damage by rodents can be diagnosed with 45O
+angle cut at the base of the tillers at 5-10 cm above the
+ground level. They make the burrows in both fields bunds and
+inside the field. The B. bengalensis hoard the mature grains
+(ear-heads) inside their burrows.
+XII. SAFETY MEASURES
+A. Pre-harvest:
+1. Grain must be harvested in a timely manner, before shattering, pre-harvest sprouting,
+bird damage or weathering, to minimize pre-harvest losses, yet must be dry enough for
+storage.
+2. During threshing, cracking and breaking the grain should be avoided since damaged
+grain invites greater damage from storage moulds and insects, and reduces
+marketability.
+3. Harvesting at the proper time can minimize shattering or pre-harvest sprout damage,
+but untimely harvests are often beyond the control of the farmer. Grain that shatters
+before and during harvest not only yields no return, but may cause additional expense
+as a volunteer crop.
+4. Pre-harvest sprouting reduces seed viability and may result in milled flour with inferior
+baking properties due to an excess amount of alpha-amylase that causes excessive
+liquefaction of dough and results in a wet and sticky crumb (Bloksma and Bushuk,
+1988).
+5. Alternately, grain may be harvested at moisture content higher than is safe for storage,
+by reaping or swathing the grain and allowing it to dry in windrows, sheaves, stooks,
+shocks or stacked.
+6. Wheat may be reaped or swathed with no loss of yield at any time after the completion
+of the maximum-weight phase of grainfill, which occurs when the moisture content of
+the kernel has declined to about 35 percent. These procedures allow wheat to dry
+more quickly, prevent harvest damage due to the presence of late weed growth and
+protect the otherwise standing grain from weathering.
+B. During post-harvest:
+1. Grain deterioration in storage can be minimized or prevented by keeping the grain dry
+(less than 12.5 percent grain moisture), cool (less than 10°C) and free from insects.
+=== PAGE 67 ===
+Concerted efforts should be made to eliminate grain storage insects from remnant grain
+left in the storage bin. A small number of resident insects in a bin, or introduced with the
+grain, can lead to a serious infestation if the grain is warm, or if the grain remains in
+storage a long time. Alternately, brief, high-temperature treatment of grain has been
+found to disinfest all stages of Rhizopertha dominica, Sitophilus oryzae, S. granaries,
+Tribolium castaneum in wheat (20 minutes at 70°C; Zewar, 1993) and other storage
+insects (two minutes at 55°C; Lapp et al., 1986).
+2. Coordination between the three principle approaches to protection of stored grain -
+physical, biological and chemical - is collectively known as integrated pest management
+(IPM). Cook and Veseth (1991) refine this concept further recognizing: (i) start by
+thinking of ways to take maximum advantage of nature's own controls; (ii) then decide on
+inputs that are occasionally needed to enhance or supplement nature's controls; and
+finally (iii) decide on inputs to be made before and during harvest and during grain
+cleaning, transport and storage to control economically storage losses.
+3. Customary pest control techniques are:
+ Controlled climate, including cooling and aeration to reduce insect reproductive
+rate and humidity
+ Controlled and airtight storage atmospheres
+ Heat treatment (more than 60°C) to disinfest grain
+ Physical barriers to protect uninfested grain
+ Fumigation with penetrating gases
+ Contact insecticides to control flying insects
+ Admixing an insecticide or grain protectant
+ Trapping to control rodents;
+ Resistant crop cultivars;
+ Statutory regulations affecting the quarantine or control of storage insects.
+These techniques are based on the elementary concepts and objectives of pest management.
+The basic concept involves the storage of clean grain in clean, cool, well-protected conditions
+for the shortest time possible. The concepts are:
+ The material to be stored is selected for cleanliness, soundness and dryness
+ storage periods should be limited to the shortest time possible
+ cooling will reduce infestation
+ store hygiene and site sanitation are essential factors to reduce infestation
+ economic control thresholds are situation-specific rather than pest-specific
+The objectives are:
+ To reduce the status of a pest to an economically acceptable level
+ To ensure that the control measures are cost-effective
+ To ensure that negative environmental effects are minimized
+Monitoring insect infestations
+1. Frequent monitoring of grain storage conditions to identify possible problems associated
+with storage moisture and temperature and pest infestation is important. Due to their
+small size, visual assessment of insect infestation in grain stores is often difficult or
+ineffective, unless large numbers of insects are present.
+2. Traps baited with synthetic aggregation pheromones have been developed for detection
+and monitoring of stored grain insect pests.
+3. Low cost, combined with species specificity, makes pheromone-baited traps ideal
+monitoring tools in developing countries (Campion et al., 1987).
+=== PAGE 68 ===
+4. Grains should be also kept along with, insecticides (chemical, botanical) to control the
+infestation of grains from storage pests.
+XIII. DO’S AND DON’TS IN IPM
+S. Do’s Don’ts
+No.
+1. Deep ploughing is to be Do not plant or irrigate the field
+done on bright sunny after ploughing, at least for 2-3
+days during the months of weeks, to allow desiccation of
+May and June. The field weed‟s bulbs and/or rhizomes of
+should be kept exposed perennial weeds.
+to sun light at least for
+2-3 weeks.
+2. Adopt crop rotation. Avoid monocropping.
+3. Grow only recommended varieties. Do not grow varieties not suitable
+for the season or region.
+4 Sow early in the season Avoid late sowing as this may lead
+to reduced yields and incidence of
+white grubs and diseases.
+5 Always treat the seeds Do not use seeds without seed
+with approved treatment with biocides/chemicals.
+chemicals/bio products
+for the control of seed
+borne diseases/pests.
+6. Adopt proper spacing in the field. Do not damage the seedling while
+uprooting and transplanting.
+7. Maintain optimum and healthy crop stand which Crops should not be exposed to
+would be capable of competing with weeds at a moisture deficit stress at their
+critical stage of crop weed competition critical growth stages.
+8. Use NPK fertilizers as per the soil test Avoid imbalanced use of fertilizers.
+recommendation.
+9. Use micronutrient mixture after sowing based test Do not apply any micronutrient
+recommendations. mixture after sowing without test
+recommendations.
+10 Conduct AESA weekly in the morning preferably Do not take any management
+before 9 a.m. Take decision on management practice decision without considering AESA
+based on AESA and P: D ratio only. and P: D ratio
+11 Install pheromone traps Do not store the pheromone lures
+at appropriate period. at high temperature and preferably
+store in refrigerator.
+=== PAGE 69 ===
+13 Release parasitoids only after noticing adult moth Do not apply chemical pesticides
+catches in the pheromone trap or as pheromone trap within seven days of release of
+or as per field observation parasitoids.
+14 Apply HaNPV at recommended dose when a large Do not apply NPV on late instar
+number of egg masses and larva and during day time.
+early
+instar larvae are noticed.
+Apply NPV only in the
+evening hours after 5 pm.
+15. In case of pests which are active during night spray Do not spray pesticides at midday
+recommended biopesticides/ chemicals at the time of since, most of the insects are not
+their appearance during evening time. active during this period.
+16 Spray pesticides Do not spray pesticides only on the
+thoroughly to treat the upper surface of leaves.
+undersurface of the
+leaves, particularly for
+mites and
+17 Apply short persistent pesticides to avoid pesticide Do not apply pesticides during
+residue in the soil and produce. preceding 7 days before harvest.
+18 Follow the recommended Do not apply long persistent
+procedure of trap crop pesticide on trap crop, otherwise it
+technology. may not attract the pests and
+natural enemies.
+=== PAGE 70 ===
+XIV. SAFETY PARAMETERS IN PESTICIDE USAGE
+S. Pesticide; WHO Symptoms First aid measures; Waiting
+No. Classification as classification poisoning Treatment of poisoning period
+per insecticide of hazard from last
+rules; application
+Colour of to harvest
+toxicity triangle (days)
+Insecticides
+1. Chlorpyrifos Class II - Severe – diarrhoea, First aid measures: Atrophine sulphate -
+Highly toxic Moderately pinpoint and non - Treatment of poisoning: For ingestion lavage
+hazardous reactive pupils, stomach with 5 % sodium bicarbonate, if not
+respiratory difficulty, vomiting. For skin contact, wash with soap and
+pulmonary edema, water (eyes – wash with isotonic saline). Wear
+cyanosis, loss of rubber gloves while washing contact areas.
+sphincter control, In addition to atropine give 2 – PAM (2 – pyridine
+convulsions, coma aldoximemethiodide). 1 g and 0.25g for infants
+intravenously at slow rate over a period of 5 minutes
+and heart block.
+and administer again periodically as indicated. More
+than one injection may be required. Avoid morphine,
+theophylline, aminophylln, barbiturates
+Phenothiaznines
+2. Carbofuran Class I b Constriction of Treatment of poisoning: Atropine injection-1-4 mg. --
+Extremely toxic Highly pupils, salivation, repeat 2 mg when symptoms begin to recur (15-16
+hazardous profuse sweating, min interval) excessive salivation- good sign, more
+muscle atropine needed
+incordination,
+nausea,
+vomiting,diarrhea,
+epigastric pain,
+tightness in chest
+3. Carbaryl Class II do do
+Highly toxic Moderately
+hazardous
+=== PAGE 71 ===
+4. Phorate Class Ia- Nausea, vomiting, First aid measures: Remove the person from the -
+Extremely toxic Extremely restlessness, contaminated environment
+hazardous tremor, In case of (a) Skin contact Remove all contaminated
+apprehension, clothings and immediately wash with lot of water
+convulsions, coma, and soap. (b) Eye contamination Wash the eyes
+respiratory failure with plenty of cool and clean water; (c) Inhalation –
+and death Carry the person to the open fresh air, loosen the
+clothings around neck and chest, and (d)
+Mild – anorexia, Indigestion – If the victim is fully conscious, induce
+headache, vomiting by tickling back of the throat. Do not
+dizziness, administer milk, alcohol and fatty substances. In
+weakness, anxiety, case the person is unconscious make sure the
+tremors of tongue breathing passage is kept clear without any
+and eyelids, miosis, obstruction. Victim‟s head should be little lowered
+impairment of visual and face should be turned to one side in the lying
+acuity. down position. In case of breathing difficulty, give
+mouth to mouth or mouth to nose breathing.
+Moderate- nausea, Medical aid: Take the patient to the doctor/Primary
+salivation, Health Centre immediately along with the original
+lacrimation, container, leaflet and label
+abdominal cramp,
+vomiting, sweating, Treatment of poisoning: Gastric lavage with 2-4 L.
+slow pulse, tap water. Catharsis with 30 gm (10 oz) sodium
+muscular tremors, sulphate in the cup of water
+miosis. - Barbiturates in appropriate dosages repeated as
+necessary for restlessness or convulsions.
+Severe – diarrhea, - Watch breathing closely, aspirate oxygen and/or
+pinpoint and non- artificial respiration, if needed.
+reactive pupils, - Avoid oils, oil laxatives and epinephrine
+respiratory difficulty, (Adrenalin) – do not give stimulants.
+pulmonary edema, - Give calcium gluconate (19% in 10 ml Ampules)
+=== PAGE 72 ===
+cyanosis, loss of intravenously every four hours.
+sphincter control,
+convulsions, coma For extreme symptoms of O.P poisoning, injection
+and heart block. of atropine (2-4 mg, for adults, 0/5-1.0 mg for
+children) is recommended, repeated at 5-10 minute
+intervals until signs of atropinization occur.
+Speed is imperative
+- Atropine injection – 1 to 4 mg. Repeat 2 mg, when
+toxic symptoms begin to recur (15-16 minute
+intervals), Excessive salivation good sign, more
+atropine needed.
+- Keep airways open, Aspirate, use oxygen, insert
+endotracheal tube. Do tracheotomy and give
+artificial respiration as needed.
+- For ingestion lavage stomach with 5% sodium
+bicarbonate if not vomiting. For skin contact, wash
+with soap and water (eye wash with isotonic saline).
+Wear rubber gloves while washing contact areas.
+In addition to atropine give 2-PAM (2- pyridine
+aldoximemethiodide) 1g and 0.25 g for infants
+intravenously at a slow rate over a period of 5
+minutes and administer again periodically as
+indicated. More than one injection may be required.
+Avoid morphine, theophylline, aminophyllin,
+barbituaratesofrphenothiazines.
+Do not give atropine to a cyanotic patients. Give
+artificial respiration first then administer atropine.
+5. Quinalphos Class II Do Do -
+Highly toxic Moderately
+hazardous
+=== PAGE 73 ===
+6. Cypermethrin Class II Headache, Treatment of poisoning : No specific antidote.
+Highly toxic Moderately palpitation, nausea, Treatment is essentially symptomatic.
+hazardous vomiting, flushed
+face, irritation of
+nose,throat, eyes
+and skin, allergic
+manifestation etc.
+7. Dichlorvos Class I b Moderate nausea, Treatment of poisoning: Speed is imperative. -
+Highly salivation,
+Extremely toxic Atropine injection-1-4 mg. repeat 2 mg when
+hazardous lacrimation,
+symptoms begin to recur (15-16 min interval)
+abdominal cramp,
+excessive salivation- good sign, more atropine
+vomiting, sweating,
+needed
+slow pulse,
+muscular tremors,
+miosis
+8. Thiamethoxam - Have person sip a Treatment of poisoning: No specific antidote. 21
+glass of water if able Treatment is essentially symptomatic.
+to swallow. Do not
+induce vomiting
+unless told to do so
+by a poison control
+center or doctor. Do
+not give anything by
+mouth to an
+unconscious
+Fungicides
+1. Mancozeb Unlikely Headache, Treatment of poisoning: No specific antidote.
+Slightly toxic produce acute palpitation, nausea, Treatment is essentially symptomatic
+hazard vomiting, flushed
+face, irritation of
+nose,throat, eyes
+=== PAGE 74 ===
+and skin etc.
+2. Carbendazim Unlikely to Headache, Treatment of poisoning: No specific antidote.
+Slightly toxic present acute palpitation, nausea, Treatment is essentially symptomatic.
+hazard in vomiting, flushed
+normal use face, irritation of
+nose, throat, eyes
+and skin etc.
+2. Propiconazole Class III do Do 30
+Moderately toxic Slightly
+Hazardous
+5 Zined - Early symptoms -
+slightly to from exposure of
+moderately toxic humans to inhalation
+of zineb include
+tiredness, dizziness
+and weakness. More
+severe symptoms
+include headache,
+nausea, fatigue,
+slurred speech,
+convulsions and
+unconsciousness
+Rodenticide:
+=== PAGE 75 ===
+1. Bromodaion Class I b- Headache, palpitation, Treatment of poisoning: No specific antitode. -
+Extremely toxic Highly nausea, vomiting, Treatment is essentially symptomatic.
+hazardous flushed face, irritation
+of nose, throat eyes
+and skin etc.,
+Herbicides
+1 2,4-D Sodium salt Symptoms of acute
+Technical oral exposure to 2,4-
+lesser extent, D include vomiting,
+toxicity diarrhea, headache,
+White powder confusion,
+aggressive or
+bizarre behavior.
+A peculiar odor is
+sometimes noted on
+the breath. Skeletal
+muscle injury and
+renal failure may
+also occur.18
+Systemic toxicity
+is mainly associated
+with suicide
+attempts. Dermal
+exposure may
+include irritation, and
+inhalation exposure
+may lead to
+coughing and
+burning
+sensations in the
+upper respiratory
+tract and chest.18
+=== PAGE 76 ===
+Prolonged exposure
+may result in
+dizziness.18
+Chlorophenoxy
+compounds such as
+2,4-D are quickly
+absorbed when
+swallowed, but
+absorption from
+dermal or inhalation
+exposure is
+low.
+=== PAGE 77 ===
+XV. BASIC PRECAUTIONS IN PESTICIDES USAGE
+A. Purchase
+1. Purchase only just required quantity e.g. 100, 250, 500, 1000 g/ml for single
+application in specified area.
+2. Do not purchase leaking containers, loose, unsealed or torn bags.
+3. Do not purchase pesticides without proper/approved labels.
+4. While purchasing insist for invoice/bill/cash memo
+B. Storage
+1. Avoid storage of pesticides in house premises.
+2. Keep only in original container with intact seal.
+3. Do not transfer pesticides to other containers.
+4. Never keep them together with food or feed/fodder.
+5. Keep away from reach of children and livestock.
+6. Do not expose to sunlight or rain water.
+7. Do not store weedicides along with other pesticides.
+C. Handling
+1. Never carry/ transport pesticides along with food materials.
+2. Avoid carrying bulk pesticides (dust/granules) on head shoulders or on the back.
+D. Precautions for preparing spray solution
+1. Use clean water.
+2. Always protect your nose, eyes, mouth, ears and hands.
+3. Use hand gloves, face mask and cover your head with cap.
+4. Use polythene bags as hand gloves, handkerchiefs or piece of clean cloth as mask
+and a cap or towel to cover the head (Do not use polythene bag contaminated with
+pesticides).
+5. Read the label on the container before preparing spray solution.
+6. Prepare the spray solution as per requirement
+7. Do not mix granules with water
+8. Concentrated pesticides must not fall on hands etc. while opening sealed container.
+Do not smell pesticides.
+9. Avoid spilling of pesticides while filling the sprayer tank.
+10. Do not eat, drink, smoke or chew while preparing solution
+11. The operator should protect his bare feet and hands with polythene bags
+E. Equipment
+1. Select right kind of equipment.
+2. Do not use leaky and defective equipment
+3. Select right kind of nozzles
+4. Don‟t blow/clean clogged nozzle with mouth. Use old tooth brush tied with the
+sprayer and clean with water.
+5. Do not use same sprayer for weedicide and insecticide.
+F. Precautions for applying pesticides
+1. Apply only at recommended dose and dilution
+2. Do not apply on hot sunny day or strong windy condition
+=== PAGE 78 ===
+3. Do not apply just before the rains and after the rains.
+4. Do not apply against the windy direction
+5. Emulsifiable concentrate formulations should not be used for spraying with battery
+operated ULV sprayer
+6. Wash the sprayer and buckets etc. with soap water after spraying
+7. Containers buckets etc. used for mixing pesticides should not be used for domestic
+purpose
+8. Avoid entry of animals and workers in the field immediately after spraying
+9. Avoid tank mixing of different pesticides
+G. Disposal
+1. Left over spray solution should not be drained in ponds or water lines etc. throw it in
+barren isolated area if possible
+2. The used/empty containers should be crushed with a stone/stick and buried deep
+into soil away from water source.
+3. Never reuse empty pesticides container for any other purpose.
+XVI. PESTICIDE APPLICATION TECHNIQUES
+Equipment
+Category A: Stationary, crawling pest/disease
+Vegetative Insecticides  Lever operated knapsack
+stage and sprayer (Droplets of big
+i) For crawling fungicides size)
+and soil borne  Hollow cone nozzle @ 35
+pests to 40 psi
+ Lever operating speed = 15
+to 20 strokes/min
+or
+ii) For small  Motorized knapsack
+sucking leaf sprayer or mist blower
+borne pests (Droplets of small size)
+ Airblast nozzle
+ Operating speed: 2/3rd
+throttle
+Reproductive Insecticides  Lever operated knapsack
+stage and sprayer (Droplets of big
+fungicides size)
+ Hollow cone nozzle @ 35
+to 40 psi
+ Lever operating speed = 15
+to 20 strokes/min
+Category B: Field flying pest/airborne pest
+Vegetative Insecticides  Motorized knapsack
+=== PAGE 79 ===
+stage and sprayer or mist blower
+Reproductive fungicides (Droplets of small size)
+stage  Airblast nozzle
+(Field Pests)  Operating speed: 2/3rd
+throttle
+Or
+ Battery operated low
+volume sprayer (Droplets of
+small size)
+Spinning disc nozzle
+Mosquito/ Insecticides  Fogging machine and ENV
+locust and and (Exhaust nozzle vehicle)
+spatial fungicides (Droplets of very small
+application size)
+(migratory  Hot tube nozzle
+Pests)
+Category C: Weeds
+Post- Weedicide  Lever operated knapsack
+emergence sprayer (Droplets of big
+application size)
+ Flat fan or floodjet nozzle
+@ 15 to 20 psi
+ Lever operating speed = 7
+to 10 strokes/min
+Pre- Weedicide  Trolley mounted low
+emergence volume sprayer (Droplets of
+application small size)
+ Battery operated low
+volume sprayer (Droplets of
+small size)
+XVII. OPERATIONAL, CALIBRATION AND MAINTENANCE GUIDELINES IN BRIEF
+1. For application rate and
+dosage see the label and
+leaflet of the particular
+pesticide.
+=== PAGE 80 ===
+2. It is advisable to check the
+output of the sprayer
+(calibration) before
+commencement of spraying
+under guidance of trained
+person.
+3. Clean and wash the machines
+and nozzles and store in dry
+place after use.
+4. It is advisable to use
+protective clothing, face mask
+and gloves while preparing
+and applying pesticides.
+Do not apply pesticides
+without protective clothing and
+wash clothes immediately
+after spray application.
+5. Do not apply in hot or windy
+conditions.
+6. Operator should maintain
+normal walking speed while
+undertaking application.
+=== PAGE 81 ===
+7. Do not smoke, chew or eat
+while undertaking the spraying
+operation
+8. Operator should take
+properbath with soap after
+completing spraying
+9. Do not blow the nozzle with
+mouth for any blockages.
+Clean with water and a soft
+brush.
+=== PAGE 82 ===
+XVIII. REFERENCES
+ Sharrow, S. H. 1990. Defoliation effects on biomass yield components of winter wheat. Can. J. Plant Sci. 70: 1191-94
+ Walmsley, M. R., Capinera, J. L., Detling, J. K., Dyer., M. I. 1987. Growth of blue grama and western wheatgrass following
+grasshopper defoliation and mechanical clipping. J. Kansas Entomol. Soc. 60:51-57
+ Capinera, J. L., Roltsch., W. J. 1980. Responseo f wheat seedling to actual and simulated migratory grasshopper
+defoliation. J. Econ.E ntomol7. 3:258-61.
+ Zuckerman, E., Eshal, A., & Eyal, Z. (1997). Physiological aspects related to tolerance of spring wheat cultivars to
+Septoria tritici blotch. Phytopathology, 87, 60–65.
+ http://www.termitenewyorkcity.com/more-about-termites/life-cycle/
+ https://www.google.co.in/search?q=wheat+damage+by+termites&espv=210&es_sm=93&source=lnms&tbm=is
+ http://www7.inra.fr/hyppz/RAVAGEUR/6helarm.htm
+ http://www.infonet-biovision.org/default/ct/120/crops
+ http://www.invasive.org/browse/subinfo.cfm?sub=9408
+ http://en.wikipedia.org/wiki/Helicoverpa_armigera
+ http://www.nbaii.res.in/Featured%20insects/Campoletis.htm
+ http://72.44.83.99/forum/viewthread.php?thread_id=40633&pid=178398
+ http://www.organicgardeninfo.com/ichneumon-wasp.html
+ http://spirit-animals.com/praying-mantis/
+ http://en.wikipedia.org/wiki/Dragonfly
+ http://www.warpedphotosblog.com/robber-fly-and-prey
+ http://nickdobbs65.wordpress.com/tag/herbie-the-love-bug/
+ http://somethingscrawlinginmyhair.com/2011/09/17/yellowjacket-with-prey/
+ https://www.google.co.in/search?q=damage+of+wheat+by+aphids&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X
+&ei=mYENU53CA8OP
+ https://www.google.co.in/search?q=Petrobia+lateen&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=dYINU6bt
+CMK-rgetp
+ https://www.google.co.in/search?q=Petrobia+lateen+damage+symptoms&espv=210&es_sm=93&source=lnms&tbm=
+ http://www.dragonfli.co.uk/natural-pest-control/natural-enemies
+ http://biocontrol.ucr.edu/hoddle/persea_mite.html
+ http://www.fugleognatur.dk/forum/show_message.asp?MessageID=560188&ForumID=33
+ http://en.wikipedia.org/wiki/File:Orius_insidiosus_from_USDA_2_(cropped).jpg
+ http://freepages.misc.rootsweb.ancestry.com/~larsonmorgan/flies/flies.html
+ http://www.britishbugs.org.uk/heteroptera/Miridae/blepharidopterus_angulatus.html
+ https://www.google.co.in/search?q=Mythimna+separata&espv=210&es_sm=93&tbm=isch&tbo=u&source=univ&sa=X&ei=
+rIMNU_qRN4aCrgfujQE&ved=0CCkQsAQ&biw=1280&bih=699#facrc
+ https://www.google.co.in/search?q=Atherigona+ata&espv=210&es_sm=93&tbm=isch&tb
+ https://www.google.co.in/search?q=wheat+bug&pv=210&es_sm=93&tbm=isch&tb
+ https://www.google.co.in/search?q=wheat+bug&pv=210&es_sm=93&tbm=isch&tb
+ https://www.google.co.in/search?q=damage+of+wheat+by+Pink+borer+Sesamia+inferens&espv=210&es_sm=93&source
+=lnms&tbm=isch&sa=X&ei=
+ https://www.google.co.in/search?q= Tanymecus + indicus & espv =210&es_sm=93 & source=lnms & tbm=isch&sa=X&ei=
+ https://www.google.co.in/search?q=damage+symptoms+of+wheat+by+nematode&espv=210&es_sm=122&source=lnms&
+tbm=isch&sa=X&ei=xs8BU9DHGoOJ
+ http://keys.lucidcentral.org/keys/sweetpotato/key/
+Sweetpotato%20Diagnotes/Media/Html/TheProblems/Nematodes/RootKnotNematode/Root-knot.htm
+ http://nematology.umd.edu/rootknot.html
+ http://www.cals.ncsu.edu/pgg/dan_webpage/Introduction/Images/pyroform.htm
+ https://www.google.co.in/search?q=damage+symptoms+of+wheat+by+nematode&espv=210&es_sm=122&source=lnms&
+tbm=isch&sa=X&ei=xs8BU9DHGoOJ
+ https://www.google.co.in/search?q=powdery+mildew+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei
+=kVoMU8H7G9HyrQfrwoCADw&ved=0CAkQ_AUoAQ&biw=1280&bih=656#facrc=_&imgdii=_&imgrc=xTEFAJmuRAg
+ https://www.google.co.in/search?q=loose+smut+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=kVo
+MU8H7G9HyrQfrwoCADw&ved=0CAkQ_AUoAQ&biw=1280&bih=656#facrc=_&imgdii=_&imgrc=xTEFAJmuRAg
+ https://www.google.co.in/search?q=brown+rust+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=JFw
+MUWiA4bqrAfN4oCwCA&ved=0CAcQ_AUoAQ&biw=1280&bi
+ https://www.google.co.in/search?q=black+rust+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=uF0
+MU5fJB8X_rQf6moAw&ved=0CAcQ_AUoAQ&biw=1280&bih=656#facr
+ https://www.google.co.in/search?q=black+rust+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=uF0
+MU5fJB8X_rQf6moAw&ved=0CAcQ_AUoAQ&biw=1280&bih=656#facr
+ https://www.google.co.in/search?q=flag+smut+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=5WY
+MU5S_M8PrrQfBpYGoCw&ved=0CAkQ_AUoAQ&biw=1280&bih=656#
+ https://www.google.co.in/search?q=hill+bunt&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=W2YMU82XIYeM
+rQe3iIDoBw&ved=0CAkQ_AUoAQ&biw=1280&bih=656#facrc=_&i
+ https://www.google.co.in/search?q=karnal+bunt+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=k2I
+MU_StOM6ErAey9oD4Cw&ved=0CAcQ_AUoAQ&biw=1280&bih=699#facrc=_&imgdii=_
+82
+=== PAGE 83 ===
+ https://www.google.co.in/search?q=leaf+blight+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=aGM
+MU_IJMGNrgeOoIDQCw&ved=0CAkQ_AUoAQ&biw=1280&bih=699#f
+ https://www.google.co.in/search?q=foot+rot+disease+of+wheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei
+=YGQMU9yXL4q0rAf1q4
+ https://www.google.co.in/search?q=head+scab+disease+ofwheat&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&
+ei=IWUMU66TJsanrgfaxYGYBw&v
+ https://www.google.co.in/search?q=helminthosporium+leaf+spot+disease+ofwheat&espv=210&es_sm=93&source=lnms&
+tbm=isch&sa=X&ei=IWUMU66TJsanrgfaxYGYBw&v
+ Naidu, V.S.G.R. 2012, Hand Book on Weed Identification Directorate of Weed Science Research, Jabalpur, India Pp 354.
+ https://encrypted- tbn1.gstatic.com/images?q=tbn: ANd9Gc SG4MuoF s9OR2DV I1kYn4zGB ww 30cu TCufl
+myN7cq49wTYFIFJTjg
+ http://www.feedipedia.org/node/625
+ http://www.feedipedia.org/node/625
+ http://keys.lucidcentral.org/keys/v3/eafrinet/weeds/key/weeds/Media/Html/images/Lolium_temulentum_(Darnel_Ryegrass)
+ http://aesl.ces.uga.edu/DiagnosticsII/Symptoms_/Wheat/wheat.html#N Wheat
+ http://www.cuhkacs.org/~mathew/Bo-Blog/up/florafauna/2010/DSC_8935s.JPG
+ Gurr Men SD, Altieri MA (2004) Ecological Engineering for Pest Management Advances in Habitat Manipulation for
+Arthropods. CSIRO PUBLISHING, Collingwood, Australia.
+ Bloksma, A.H. & Bushuk, W. 1988. Rheology and chemistry of dough. In Y. Pomeranz, ed. Wheat: chemistry and
+technology, vol. 2, p. 180. St Paul, MN, USA, American Ass. Cereal Chemists.
+ Lapp, H.M., Madrid, F.J. & Smith, L.B. 1986. A continuous thermal treatment to eradicate insects from stored wheat. St
+Joseph, MI, USA, American Society of Agricultural Engineers. No. 86-3008.
+ Zewar, M.M. 1993. The use of high temperatures for disinfesting wheat from Sitophilus granarius L., and cowpea
+from Callosoruchus maculatus (F.). Egyp. J. Agric. Res., 71(3): 671-678.
+ Cook, R.J. & Veseth, R.J. 1991. Wheat health management. St Paul, MN, USA, American Phytopathology Society Press.
+ Campion, D.G., Hall, D.R. & Prevett, P.F. 1987. Use of pheromones in crop and stored products pest management:
+control and monitoring. Insect Sci. Appl., 8(4-6): 737-741.
+ http://www7.inra.fr/hyppz/IMAGES/7032313.jpg
+ https://www.google.co.in/search?q=wheat+thrips&espv=210&es_sm=93&tbm=isch&tbo=u&source=univ&sa=X&ei=LqkeU
+_nDL4HVrQeso4DIDg&ved=0CC
+ https://www.google.co.in/search?q=Thripobius+semiluteus&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=9q4
+eU-63I4mDiQeUvIHICA&ved=0CAoQ_AUoAg&biw=1280&b
+ https://www.google.co.in/search?q=Franklinothrips&espv=210&es_sm=93&tbm=isch
+ http://www.eduwebs.org/bugs/predatory_mites.htm
+ https://www.google.co.in/search?q=Telenomus&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=ELMeU_bnEo
+mKrQfjzoCYBw&ved.
+ https://www.google.co.in/search?q=tachinid+fly&espv=210&es_sm=93&source=lnms&tbm=isch&sa=X&ei=rbIeU_K_MYG
+IrQfcpYDIBA&ved=0CAkQ_AU.
+83

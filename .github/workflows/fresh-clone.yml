@@ -1,0 +1,51 @@
+# Does what the organisers do: start the app from a fresh clone with no .env and no keys,
+# then check that port 8000 shows the simulator's main screen.
+name: fresh-clone check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  docker-compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No .env in the repo
+        run: test ! -e .env
+
+      - name: Start with docker compose (no keys)
+        run: docker compose up --build -d
+
+      - name: Wait for the app on port 8000
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8000/health && exit 0
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+
+      - name: Main screen loads
+        run: curl -sf http://localhost:8000/ | grep -q "Bol Kisan simulator"
+
+      - name: Missing keys say "key not set"
+        run: |
+          curl -sf http://localhost:8000/sim/status | grep -q '"ANTHROPIC_API_KEY":"key not set"'
+          curl -sf -X POST http://localhost:8000/sim/message -F session_id=ci-check-01 -F kind=choice -F text=lang:hi > /dev/null
+          curl -sf -X POST http://localhost:8000/sim/message -F session_id=ci-check-01 -F kind=text -F "text=paddy leaves have brown spots" | grep -q "Key not set"
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: uv sync --frozen
+      - run: uv run pytest -q
