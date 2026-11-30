@@ -99,6 +99,7 @@ def test_happy_path_hindi(monkeypatch):
     assert "धान IPM" in card["source"]
     speak = next(m for m in final if m["kind"] == "speak")  # browser reads the reply aloud
     assert speak["bcp47"] == "hi-IN" and "9 ग्राम" in speak["text"]
+    assert speak["text"] in [m["text"] for m in final if m["kind"] == "text"]  # printed in full
 
 
 def test_low_confidence_escalates_with_kcc(monkeypatch):

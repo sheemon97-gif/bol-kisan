@@ -89,9 +89,14 @@ def play(choice: str) -> tuple[str | None, list[dict]]:
     lang = sample["language"]
     items = [{"kind": "text", "text": START, "role": "system"}] if n == 0 else []
     nxt = sample["turns"][n + 1] if n + 1 < len(sample["turns"]) else None
-    for m in _label_doses(bot, lang):
+    bot = _label_doses(bot, lang)
+    shown = {m["text"] for m in bot if m["kind"] == "text"}
+    for m in bot:
         if m["kind"] != "choices":
             items.append(m)
+            if m["kind"] == "speak" and m["text"] not in shown:
+                # The spoken answer, printed as in the live app.
+                items.append({"kind": "text", "text": m["text"], "role": "bot"})
         elif nxt:
             # Only the button the recording took, so the replay cannot go off the recorded path.
             items.append(

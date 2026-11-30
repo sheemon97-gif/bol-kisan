@@ -37,6 +37,36 @@ jobs:
           curl -sf -X POST http://localhost:8000/sim/message -F session_id=ci-check-01 -F kind=choice -F text=lang:hi > /dev/null
           curl -sf -X POST http://localhost:8000/sim/message -F session_id=ci-check-01 -F kind=text -F "text=paddy leaves have brown spots" | grep -q "Key not set"
 
+      - name: Samples play in every language, with dose, warning and full printed answer
+        run: |
+          for id in hi-paddy-blast bn-wheat-aphid or-paddy-sheath; do
+            lang=${id%%-*}
+            curl -sf -X POST http://localhost:8000/sim/message -F session_id=ci-sample-$lang -F kind=choice -F text=lang:$lang | grep -q "sample:$lang-"
+            curl -sf -X POST http://localhost:8000/sim/message -F session_id=ci-sample-$lang -F kind=choice -F text=sample:$id:2 > reply.json
+            python3 - <<'PY'
+          import json
+          m = json.load(open("reply.json"))["messages"]
+          card = next(x["card"] for x in m if x["kind"] == "card")
+          assert len(card["dose"]) > 5 and "⚠️" in card["dose"], card["dose"]
+          spoken = [x["text"] for x in m if x["kind"] == "speak"]
+          printed = [x["text"] for x in m if x["kind"] == "text"]
+          assert spoken and all(t in printed for t in spoken)
+          print("ok", card["problem"])
+          PY
+          done
+
+      - name: Page has the one-voice queue
+        run: curl -sf http://localhost:8000/ | grep -q "function stopVoices"
+
+      - name: ffmpeg is in the image and the container is healthy
+        run: |
+          docker compose exec -T app ffmpeg -version | head -1
+          for i in $(seq 1 30); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q app)")" = healthy ] && exit 0
+            sleep 2
+          done
+          exit 1
+
       - name: Logs on failure
         if: failure()
         run: docker compose logs

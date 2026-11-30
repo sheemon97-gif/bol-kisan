@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from pydantic import ValidationError
 
 from app import config, llm, safety_data
+from app.agents.safety import DIGIT
 from app.models import Diagnosis, Slots, VisionResult
 from app.rag import search
 
@@ -149,6 +150,19 @@ def _run_tool(name: str, args: dict, state: str, allowed: set[str]) -> dict:
     return {"error": f"unknown tool {name}"}
 
 
+NO_NUMBERS = (
+    "Not accepted: these chemical actions contain a number. Remove every number from their text, "
+    "including the percentage in a product name, days and doses. Name the product by its active "
+    "ingredient in the text and keep the full name in `product`. The app adds the dose and the "
+    "waiting period. Change nothing else and call submit_diagnosis again."
+)
+
+
+def numbered_chemicals(d: Diagnosis) -> list[str]:
+    """Chemical action texts that safety.check() would drop for holding a digit."""
+    return [a.text for a in d.actions if a.kind == "chemical" and DIGIT.search(a.text)]
+
+
 def run(
     slots: Slots, crop_key: str, transcript: str, lang: str, vision: VisionResult | None = None
 ) -> OrchestratorResult:
@@ -165,7 +179,8 @@ def run(
             + f"\nOriginal words: {transcript}\n</farmer_report>",
         }
     ]
-    for _ in range(MAX_TURNS):
+    first: Diagnosis | None = None  # submitted once with numbers; kept if the retry fails
+    for turn in range(MAX_TURNS):
         try:
             resp = llm.create_with_fallback(
                 model=llm.SONNET,
@@ -175,16 +190,20 @@ def run(
                 messages=messages,
             )
         except llm.LLMError as e:
-            return OrchestratorResult(None, allowed, str(e))
+            return OrchestratorResult(first, allowed, str(e))
         if resp.stop_reason == "refusal":
-            return OrchestratorResult(None, allowed, "refusal")
+            return OrchestratorResult(first, allowed, "refusal")
         tool_uses = [b for b in resp.content if b.type == "tool_use"]
         for b in tool_uses:
             if b.name == "submit_diagnosis":
                 try:
-                    return OrchestratorResult(Diagnosis.model_validate(b.input), allowed)
+                    diag = Diagnosis.model_validate(b.input)
                 except ValidationError as e:
-                    return OrchestratorResult(None, allowed, f"invalid diagnosis: {e}")
+                    return OrchestratorResult(first, allowed, f"invalid diagnosis: {e}")
+                if first or turn == MAX_TURNS - 1 or not numbered_chemicals(diag):
+                    return OrchestratorResult(diag, allowed)
+                first = diag  # send it back once; safety.check() still drops any number
+                log.info("numbers in a chemical action: asking the model to resubmit")
         if not tool_uses:
             messages.append({"role": "assistant", "content": resp.content})
             messages.append({"role": "user", "content": "Call submit_diagnosis now."})
@@ -192,6 +211,17 @@ def run(
         messages.append({"role": "assistant", "content": resp.content})
         results = []
         for b in tool_uses:
+            if b.name == "submit_diagnosis":
+                content = f"{NO_NUMBERS}\n{json.dumps(numbered_chemicals(first))}"
+                results.append(
+                    {
+                        "type": "tool_result",
+                        "tool_use_id": b.id,
+                        "content": content,
+                        "is_error": True,
+                    }
+                )
+                continue
             try:
                 out = _run_tool(b.name, b.input, state, allowed)
                 results.append(
@@ -212,4 +242,4 @@ def run(
                     }
                 )
         messages.append({"role": "user", "content": results})
-    return OrchestratorResult(None, allowed, "no diagnosis after max turns")
+    return OrchestratorResult(first, allowed, "no diagnosis after max turns")

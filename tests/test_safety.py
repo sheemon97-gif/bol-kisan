@@ -1,12 +1,13 @@
 """Safety rules. Fixture tables use fake product names: never real doses in tests."""
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from app import config, safety_data, samples
-from app.agents import safety
-from app.models import Action, Diagnosis
+from app.agents import orchestrator, safety
+from app.models import Action, Diagnosis, Slots
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -196,3 +197,71 @@ def test_unverified_sample_dose_is_labelled_on_card_and_in_voice():
 def test_unknown_sample_product_counts_as_unverified():
     assert samples.has_unverified_dose("UNKNOWN 1% WP: 15 L")
     assert not samples.has_unverified_dose("—")
+
+
+# --- chemical actions with numbers are sent back to the model once ---
+
+
+class _Block:
+    type = "tool_use"
+    name = "submit_diagnosis"
+
+    def __init__(self, n, d):
+        self.id, self.input = f"t{n}", d.model_dump()
+
+
+def _orchestrate(monkeypatch, replies):
+    seen = []
+
+    def create(**kw):
+        seen.append(list(kw["messages"]))
+        r = replies[len(seen) - 1]
+        if isinstance(r, Exception):
+            raise r
+        return SimpleNamespace(stop_reason="tool_use", content=[_Block(len(seen), r)])
+
+    monkeypatch.setattr(orchestrator.llm, "create_with_fallback", create)
+    return orchestrator.run(Slots(), "paddy", "x", "bn"), seen
+
+
+NUMBERED = CHEM.model_copy(update={"text": "Spray TESTFUNGICIDE 75 WP and wait 30 days."})
+
+
+def test_numbered_chemical_is_resubmitted_without_numbers(monkeypatch, tables):
+    res, seen = _orchestrate(monkeypatch, [diag([CULTURAL, NUMBERED]), diag([CULTURAL, CHEM])])
+    assert len(seen) == 2
+    back = seen[1][-1]["content"][0]
+    assert back["is_error"] and back["tool_use_id"] == "t1" and "75 WP" in back["content"]
+    v = run(res.diagnosis, tables)
+    assert v.status == "pass" and v.doses  # dose comes from the table
+
+
+def test_number_written_twice_is_still_dropped(monkeypatch, tables):
+    bad = diag([CULTURAL, NUMBERED])
+    res, seen = _orchestrate(monkeypatch, [bad, bad])
+    assert len(seen) == 2  # only one retry
+    v = run(res.diagnosis, tables)
+    assert not v.doses and all(a.kind != "chemical" for a in v.actions)
+
+
+def test_clean_chemical_is_not_sent_back(monkeypatch):
+    _, seen = _orchestrate(monkeypatch, [diag([CULTURAL, CHEM])])
+    assert len(seen) == 1
+
+
+def test_failed_retry_keeps_first_diagnosis_and_still_drops_the_number(monkeypatch, tables):
+    err = orchestrator.llm.LLMError("down")
+    res, _ = _orchestrate(monkeypatch, [diag([CULTURAL, NUMBERED]), err])
+    v = run(res.diagnosis, tables)
+    assert v.status == "pass" and not v.doses and all(a.kind != "chemical" for a in v.actions)
+
+
+def test_sample_answer_is_printed_in_full():
+    for s in samples._all().values():
+        for n, t in enumerate(s["turns"]):
+            if not any(m["kind"] == "card" for m in t["bot"]):
+                continue
+            _, items = samples.play(f"sample:{s['id']}:{n}")
+            texts = [m["text"] for m in items if m["kind"] == "text"]
+            spoken = [m["text"] for m in items if m["kind"] == "speak"]
+            assert spoken and all(texts.count(x) == 1 for x in spoken)

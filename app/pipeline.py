@@ -372,6 +372,7 @@ def _diagnose(s: Session, out: Out) -> None:
     reply = composer.compose(res.diagnosis, verdict, lang)
     out.card(reply.card)
     out.audio(reply.voice_text)
+    out.text(reply.voice_text)  # everything spoken can also be read
     _ask_feedback(s, out)
 
 

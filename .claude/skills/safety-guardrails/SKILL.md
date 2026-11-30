@@ -9,7 +9,7 @@ Wrong pesticide advice can poison a farmer or ruin a crop. Rules live in code; t
 
 Before merging, confirm each item:
 
-1. **Doses only from `data/approved_uses.csv`.** The LLM never writes a dose number. `safety.check()` drops any chemical action whose text contains a digit. Tank dose = `dose_per_litre × 15`, computed in `app/safety_data.py::tank_dose`.
+1. **Doses only from `data/approved_uses.csv`.** The LLM never writes a dose number. `safety.check()` drops any chemical action whose text contains a digit. (The orchestrator first sends such a diagnosis back to the model once to remove the numbers; the drop rule itself never changes.) Tank dose = `dose_per_litre × 15`, computed in `app/safety_data.py::tank_dose`.
 2. **Approved use required.** A chemical action must name a product that matches an `approved_uses` row for the same crop **and** pest. No match → the action is dropped (and the whole answer is blocked if it was the only one).
 3. **Banned wins.** Any match in `data/banned_pesticides.csv` (all crops, or the listed crop) anywhere in the draft → block the answer. Restricted products (e.g. aluminium phosphide) are never suggested.
 4. **Sources.** Every action carries a `source_id` that came from this turn's `rag_search` results or an `approved_uses` row. Unsourced actions are dropped.
