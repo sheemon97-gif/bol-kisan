@@ -28,7 +28,7 @@ The POC runs synchronously inside the request (no queue). WhatsApp in v1 adds `/
 ## Session steps
 `choose_language → [consent, off by default] → awaiting_problem → confirming ⇄ fixing → photo_offer → (diagnose) → feedback → [adding_context → (diagnose)] → done`
 
-Without `ANTHROPIC_API_KEY`, the language pick and any problem offer recorded samples (`app/samples.py`, `data/samples.json`). Each `sample:<id>:<turn>` button replays the next recorded turn; replies are labelled "Recorded sample (key not set)". Samples are recorded from the live pipeline with `python -m scripts.record_samples`.
+Without `ANTHROPIC_API_KEY`, the language pick and any problem offer recorded samples (`app/samples.py`, `data/samples.json`). Each `sample:<id>:<turn>` button replays the next recorded turn; replies are labelled "Recorded sample (key not set)". Doses from unverified rows also carry the `dose_unverified` warning. Samples are recorded from the live pipeline with `python -m scripts.record_samples`.
 
 Sessions are in memory (`app/store.py`) for the POC. Audit and escalations go to Postgres when `DATABASE_URL` is set, otherwise to `var/*.jsonl`.
 
@@ -37,7 +37,7 @@ Sessions are in memory (`app/store.py`) for the POC. Audit and escalations go to
 - Vision: `VisionResult{crop, plant_part, visible_signs[], image_quality}`
 - Orchestrator: `Diagnosis{diagnosis, pest_or_disease, confidence, actions[Action{kind, text, product, source_id}], source_ids[], needs_expert}`
 - Safety: `SafetyVerdict{status: pass|block, reasons[], actions[], doses[DoseInfo]}`
-- Composer: `Composed{voice_script, card_problem, card_action}`. `safety.check_wording` (code) then rejects any number, quantity, banned product or unapproved product in that text, including names spelled in Indic script (`app/phonetics.py`): one retry, then escalation
+- Composer: `Composed{voice_script, card_problem, card_action}`
 
 ## Models
 - `claude-sonnet-5-5`: orchestrator (with server-side refusal fallback) and vision

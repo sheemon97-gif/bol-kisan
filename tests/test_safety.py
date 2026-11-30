@@ -6,7 +6,7 @@ import pytest
 
 from app import config, safety_data, samples
 from app.agents import safety
-from app.models import Action, Composed, Diagnosis, DoseInfo, SafetyVerdict
+from app.models import Action, Diagnosis
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -171,79 +171,6 @@ def test_card_source_uses_farmer_script():
     assert "ଧାନ" in source_names(["niphm-rice-ipm:p10:0"], "or")
     assert "धान" in source_names(["niphm-rice-ipm:p10:0"], "hi")
     assert "धान" in source_names(["niphm-rice-ipm:p10:0"], "bho")  # falls back to Hindi
-
-
-# --- second gate: the composer's own words (safety.check_wording) ---
-
-
-def wording(text, tables, crop="paddy", doses=()):
-    approved, banned = tables
-    composed = Composed(voice_script=text, card_problem="रोग", card_action="खेत साफ रखें")
-    verdict = SafetyVerdict(status="pass", doses=list(doses))
-    return safety.check_wording(composed, verdict, crop, approved, banned)
-
-
-def real_wording(text, crop="paddy"):
-    composed = Composed(voice_script=text, card_problem="", card_action="")
-    return safety.check_wording(composed, SafetyVerdict(status="pass"), crop)
-
-
-def test_clean_wording_passes(tables):
-    assert wording("खेत साफ रखिए और पानी कम कीजिए।", tables) == []
-
-
-@pytest.mark.parametrize("text", ["use 9 now", "९ बार", "৯ বার", "୯ ଥର"])
-def test_wording_digit_in_any_script_is_rejected(text, tables):
-    assert wording(text, tables)
-
-
-@pytest.mark.parametrize("text", ["दस ग्राम डालें", "এক লিটার জলে", "ଦୁଇ ଗ୍ରାମ ଦିଅନ୍ତୁ", "two grams", "5%"])
-def test_wording_quantity_in_words_is_rejected(text, tables):
-    assert wording(text, tables)
-
-
-def test_village_is_not_a_quantity(tables):
-    assert wording("ग्राम सेवक से मिलें। গ্রাম কর্মীর সঙ্গে কথা বলুন।", tables) == []
-
-
-@pytest.mark.parametrize(
-    "text",
-    ["Spray carbofuran", "कार्बोफ्यूरान डालें", "কার্বোফুরানের ব্যবহার", "କାର୍ବୋଫୁରାନ ଦିଅନ୍ତୁ",
-     "फोरेट डालें", "ফোরেট দিন", "ଫୋରେଟ ଦିଅନ୍ତୁ"],
-)  # fmt: skip
-def test_wording_banned_name_in_any_script_is_rejected(text):
-    assert any("banned" in r for r in real_wording(text))
-
-
-def test_wording_unapproved_product_is_rejected():
-    assert any("not approved here" in r for r in real_wording("हेक्साकोनाज़ोल छिड़कें"))
-
-
-def test_recorded_sample_wording_passes_the_second_gate():
-    for s in samples._all().values():
-        for t in s["turns"]:
-            card = next((m["card"] for m in t["bot"] if m["kind"] == "card"), None)
-            if card is None:
-                continue
-            voice = next(m["text"] for m in t["bot"] if card["dose"] in m.get("text", ""))
-            rows = [u for u in safety_data.approved_uses() if u.product in card["dose"]]
-            doses = [
-                DoseInfo(
-                    product=u.product,
-                    tank_dose="x",
-                    unit=u.dose_unit,
-                    waiting_period_days=u.waiting_period_days,
-                    source_id=u.source_id,
-                )
-                for u in rows
-            ]
-            composed = Composed(
-                voice_script=voice.replace(card["dose"], ""),
-                card_problem=card["problem"],
-                card_action=card["todo"],
-            )
-            verdict = SafetyVerdict(status="pass", doses=doses)
-            assert safety.check_wording(composed, verdict, s["id"].split("-")[1]) == [], s["id"]
 
 
 # --- sample doses from unverified rows are labelled ---

@@ -18,6 +18,14 @@ Tasks:
    crop + symptom + since when back to the farmer, e.g. "{example}". Do not add advice. Do not
    end with a question; the app adds the confirm question.
 
+Speech recognition mistakes: the report may come from speech recognition. If a word makes no sense
+where it stands, and a farming, colour or shape word in {language_name} sounds almost the same and
+does fit, use that word in the slots and the readback. Examples in Hindi: "आज जैसे धब्बे" means
+"आँख जैसे धब्बे" (eye-shaped spots), "राज जैसा सफेद" means "राख जैसा सफेद" (ash white), "किनारे भरे"
+means "किनारे भूरे" (brown edges). The readback must say the corrected word so the farmer can
+accept or reject it. Never correct a word that already makes sense, and never add a sign, crop or
+pest that has no similar-sounding word in the report. Keep every detail of shape, colour and edge.
+
 Local farming terms for {language_name}:
 {glossary}
 """

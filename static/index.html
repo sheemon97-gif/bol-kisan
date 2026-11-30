@@ -386,9 +386,31 @@ function setPlaying(vn, on) {
 
 // ---------- replies read aloud with the browser voice (hi-IN / bn-IN) ----------
 const synth = window.speechSynthesis;
-let voices = [], nowPlaying = null;
+let voices = [];
 function loadVoices() { voices = synth ? synth.getVoices() : []; }
 if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+
+// One voice at a time. Server audio and the browser voice share this queue, so a reply and the
+// question after it are never spoken together. A job is {start(done), stop()}.
+let voiceQueue = [], voiceNow = null;
+function playNext() {
+  if (voiceNow || !voiceQueue.length) return;
+  const job = voiceNow = voiceQueue.shift();
+  let ended = false;
+  job.start(() => { if (ended) return; ended = true; if (voiceNow === job) { voiceNow = null; playNext(); } });
+}
+function enqueue(job) { voiceQueue.push(job); playNext(); }
+function stopVoices() {
+  voiceQueue = [];
+  const job = voiceNow; voiceNow = null;
+  if (job) job.stop();
+}
+function audioJob(a) {
+  return {
+    start(done) { a.onended = () => { a.dispatchEvent(new Event("pause")); done(); }; a.onerror = done; a.play().catch(done); },
+    stop() { a.pause(); a.currentTime = 0; },
+  };
+}
 function speak(text, lang, vn = null) {
   if (!synth) { notice("This browser cannot speak replies."); return; }
   const base = lang.split("-")[0];
@@ -401,9 +423,11 @@ function speak(text, lang, vn = null) {
   }
   const u = new SpeechSynthesisUtterance(text);
   u.voice = voice; u.lang = voice.lang; u.rate = 0.95;
-  u.onstart = () => { setPlaying(nowPlaying, false); nowPlaying = vn; setPlaying(vn, true); };
-  u.onend = u.onerror = () => { setPlaying(vn, false); if (nowPlaying === vn) nowPlaying = null; };
-  synth.speak(u);
+  u.onstart = () => setPlaying(vn, true);
+  enqueue({
+    start(done) { u.onend = u.onerror = () => { setPlaying(vn, false); done(); }; synth.speak(u); },
+    stop() { synth.cancel(); setPlaying(vn, false); },
+  });
 }
 
 function render(items) {
@@ -417,23 +441,27 @@ function render(items) {
       } else bubble("bot", m.text);
     } else if (m.kind === "audio") {
       const a = new Audio(`data:${m.mime};base64,${m.audio_b64}`);
-      const { vn } = voiceNote("bot", 10, () => (a.paused ? a.play() : a.pause()));
+      let job = audioJob(a);
+      const { vn } = voiceNote("bot", 10, () => {
+        if (voiceNow === job) { a.paused ? a.play() : a.pause(); }  // pause / resume
+        else { stopVoices(); enqueue(job = audioJob(a)); }
+      });
       a.onloadedmetadata = () => { vn.querySelector(".dur").textContent = `0:${String(Math.round(a.duration)).padStart(2, "0")}`; };
-      a.onplay = () => setPlaying(vn, true); a.onpause = a.onended = () => setPlaying(vn, false);
-      a.play().catch(() => {});
+      a.onplay = () => setPlaying(vn, true); a.onpause = () => setPlaying(vn, false);
+      enqueue(job);
     } else if (m.kind === "speak") {
       // Same text as the bubble just shown: add 🔊 to it. Otherwise (the final answer) show a voice note.
       const last = log.lastElementChild;
       if (last && last.classList.contains("bot") && last.firstChild?.textContent === m.text) {
         const b = document.createElement("button"); b.type = "button"; b.className = "say"; b.textContent = "🔊";
-        b.title = "Hear again"; b.onclick = () => { synth?.cancel(); speak(m.text, m.bcp47); };
+        b.title = "Hear again"; b.onclick = () => { stopVoices(); speak(m.text, m.bcp47); };
         last.querySelector(".meta").prepend(b);
         speak(m.text, m.bcp47);
       } else {
         const secs = Math.max(3, Math.round(m.text.length / 13));
         const { vn } = voiceNote("bot", secs, (v) => {
-          if (v.classList.contains("playing")) { synth?.cancel(); setPlaying(v, false); }
-          else { synth?.cancel(); speak(m.text, m.bcp47, v); }
+          if (v.classList.contains("playing")) stopVoices();
+          else { stopVoices(); speak(m.text, m.bcp47, v); }
         });
         speak(m.text, m.bcp47, vn);
       }
@@ -476,6 +504,7 @@ function typing(on) {
 }
 
 async function send({ kind, text = "", blob = null, filename = "file" }) {
+  stopVoices();  // the farmer has answered: stop talking
   const fd = new FormData();
   fd.append("session_id", sid); fd.append("kind", kind); fd.append("text", text);
   if (blob) fd.append("file", blob, filename);
@@ -516,7 +545,7 @@ const camView = document.getElementById("camview"), camVideo = document.getEleme
 const camPreview = document.getElementById("campreview");
 let camStream = null, camFacing = "environment", camShot = null;
 async function openCamera() {
-  if (synth) synth.cancel();
+  stopVoices();
   try {
     camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: camFacing, width: { ideal: 1280 } }, audio: false });
   } catch (err) {   // no camera or permission refused: fall back to the gallery picker
@@ -550,7 +579,7 @@ document.getElementById("camsnap").onclick = () => {
 document.getElementById("camretake").onclick = () => { camShot = null; showShoot(true); };
 document.getElementById("camsend").onclick = () => { if (camShot) sendPhoto(camShot, "photo.jpg"); };
 document.getElementById("reset").onclick = () => {
-  if (synth) synth.cancel(); cancelListen(); closeCamera(); newSession(); farmerLang = null; saidNoVoice = {};
+  stopVoices(); cancelListen(); closeCamera(); newSession(); farmerLang = null; saidNoVoice = {};
   document.getElementById("title").textContent = "Bol Kisan"; log.innerHTML = ""; start();
 };
 
@@ -572,7 +601,7 @@ function resetMic() { clearInterval(timer); form.classList.remove("recording"); 
 // Server path (Wispr key set): record webm, the server transcribes it.
 let rec, chunks = [];
 async function startRec() {
-  if (synth) synth.cancel();  // stop the bot talking when the farmer starts
+  stopVoices();  // stop the bot talking when the farmer starts
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     rec = new MediaRecorder(stream); chunks = [];
@@ -584,7 +613,7 @@ async function startRec() {
       if (secs < 1) { notice("Too short. Tap 🎤, speak, then tap ⏹."); return; }
       const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
       const a = new Audio(URL.createObjectURL(blob));
-      const { vn } = voiceNote("me", secs, () => (a.paused ? a.play() : a.pause()));
+      const { vn } = voiceNote("me", secs, () => { if (a.paused) { stopVoices(); a.play(); } else a.pause(); });
       a.onplay = () => setPlaying(vn, true); a.onpause = a.onended = () => setPlaying(vn, false);
       send({ kind: "audio", blob, filename: "note.webm" });
     };
@@ -600,7 +629,7 @@ let recog = null, heard = "";
 function startListen() {
   if (!Recognition) { notice("This browser has no speech recognition. Use Chrome, or type."); return; }
   if (!farmerLang) { notice("Pick a language first, then tap 🎤."); return; }
-  if (synth) synth.cancel();
+  stopVoices();
   heard = "";
   recog = new Recognition();
   recog.lang = farmerLang; recog.continuous = true; recog.interimResults = true;

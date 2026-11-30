@@ -45,10 +45,6 @@ class ApprovedUse:
             ""
         }
 
-    def ingredient_names(self) -> set[str]:
-        """Names a person would say aloud: no formulation such as '75% WP'."""
-        return {norm(self.active_ingredient), *map(norm, self.brand_names)} - {""}
-
 
 @dataclass(frozen=True)
 class Banned:
