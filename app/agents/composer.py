@@ -6,10 +6,14 @@ Dose and source lines are built by code (never by the LLM) and appended here.
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import dataclass
 
 from app import config, llm
+from app.agents import safety
 from app.models import Composed, Diagnosis, SafetyVerdict
+
+log = logging.getLogger(__name__)
 
 SYSTEM = """You write the spoken reply of a crop advisory bot in {language_name}, {script} script.
 Style: short sentences, respectful ({address}), like a friendly village extension worker.
@@ -66,7 +70,11 @@ def source_names(source_ids: list[str], lang: str = "hi") -> str:
     return ", ".join(names)
 
 
-def compose(diag: Diagnosis, verdict: SafetyVerdict, lang: str) -> Reply:
+class UnsafeWording(Exception):
+    """The composer's text failed the second safety check twice. The pipeline escalates."""
+
+
+def compose(diag: Diagnosis, verdict: SafetyVerdict, lang: str, crop: str) -> Reply:
     cfg = config.lang_cfg(lang)
     payload = {
         "diagnosis": diag.diagnosis,
@@ -74,17 +82,25 @@ def compose(diag: Diagnosis, verdict: SafetyVerdict, lang: str) -> Reply:
             {"kind": a.kind, "text": a.text, "product": a.product} for a in verdict.actions
         ],
     }
-    composed = llm.parse(
-        llm.HAIKU,
-        SYSTEM.format(
-            language_name=cfg["name"],
-            script=cfg["script"].capitalize(),
-            address=ADDRESS[lang],
-            examples=_examples(lang),
-        ),
-        f"<approved>\n{json.dumps(payload, ensure_ascii=False)}\n</approved>",
-        Composed,
-    )
+    reasons: list[str] = []
+    for _ in range(2):  # one retry, then escalate
+        composed = llm.parse(
+            llm.HAIKU,
+            SYSTEM.format(
+                language_name=cfg["name"],
+                script=cfg["script"].capitalize(),
+                address=ADDRESS[lang],
+                examples=_examples(lang),
+            ),
+            f"<approved>\n{json.dumps(payload, ensure_ascii=False)}\n</approved>",
+            Composed,
+        )
+        reasons = safety.check_wording(composed, verdict, crop)
+        if not reasons:
+            break
+        log.warning("composer wording rejected: %s", "; ".join(reasons))
+    else:
+        raise UnsafeWording("; ".join(reasons))
     doses = dose_lines(verdict, lang)
     sids = [a.source_id for a in verdict.actions] + [d.source_id for d in verdict.doses]
     sources = source_names(sids, lang)

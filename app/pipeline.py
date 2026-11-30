@@ -369,7 +369,12 @@ def _diagnose(s: Session, out: Out) -> None:
             speak=True,
         )
         return
-    reply = composer.compose(res.diagnosis, verdict, lang)
+    try:
+        reply = composer.compose(res.diagnosis, verdict, lang, s.crop_key)
+    except composer.UnsafeWording as e:
+        store.write_audit({**audit, "verdict": {"status": "block", "reasons": [f"wording: {e}"]}})
+        out.text(escalation.escalate(s, f"unsafe wording: {e}"), speak=True)
+        return
     out.card(reply.card)
     out.audio(reply.voice_text)
     _ask_feedback(s, out)

@@ -199,3 +199,38 @@ def test_add_more_details_answers_again_with_them(monkeypatch):
     assert len(calls) == 2 and "40 दिन" in calls[1][2]  # transcript sent to the orchestrator
     assert any(m["kind"] == "card" for m in again)
     assert again[-1]["kind"] == "choices"  # asks again: okay or add more
+
+
+def _compose_with(monkeypatch, texts):
+    it = iter(texts)
+    calls = []
+
+    def parse(*a, **k):
+        calls.append(1)
+        return Composed(voice_script=next(it), card_problem="रोग", card_action="खेत साफ रखें")
+
+    monkeypatch.setattr(composer.llm, "parse", parse)
+    return calls
+
+
+def _answer(monkeypatch, sid):
+    monkeypatch.setattr(orchestrator, "run", _orch(GOOD))
+    handle(sid, Incoming("choice", "lang:hi"))
+    handle(sid, Incoming("text", "धान के पत्तों पर धब्बे"))
+    handle(sid, Incoming("choice", "yes"))
+    return handle(sid, Incoming("choice", "photo:skip"))
+
+
+def test_unsafe_wording_is_retried_once(monkeypatch):
+    calls = _compose_with(monkeypatch, ["दस ग्राम डालें", "खेत साफ रखें"])
+    out = _answer(monkeypatch, "wording-retry-01")
+    assert len(calls) == 2 and any(m["kind"] == "card" for m in out)
+
+
+def test_unsafe_wording_twice_escalates_without_showing_it(monkeypatch):
+    bad = "टेस्टबैनेडफोस डालें"  # the fixture name testbannedphos, in Devanagari
+    _compose_with(monkeypatch, [bad, bad])
+    out = _answer(monkeypatch, "wording-block-01")
+    assert not any(m["kind"] == "card" for m in out)
+    assert any("1800-180-1551" in m.get("text", "") for m in out)
+    assert not any(bad in m.get("text", "") for m in out)

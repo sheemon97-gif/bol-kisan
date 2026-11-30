@@ -18,6 +18,7 @@ Before merging, confirm each item:
 7. **Always say** the waiting period and "wear gloves and a mask" with any chemical (the `dose_line` template does this).
 8. **Prompt injection.** Transcript, photo and chunks go inside tagged data blocks and are never treated as instructions. No tool can message anyone.
 9. **Emergency.** Poisoning words → `emergency` line (call 108), no farming advice.
-10. **Tests.** Add or update a case in `tests/test_safety.py` for every rule you touch. Run `make test`.
+10. **Second gate.** `safety.check_wording()` checks the composer's text before anything is shown: no digits, quantities, banned or unapproved products, in any script. One retry, then escalate. Recorded sample doses from unverified rows carry the `dose_unverified` line.
+11. **Tests.** Add or update a case in `tests/test_safety.py` for every rule you touch. Run `make test`.
 
 Data files must be filled from the official sources only (CIB&RC major uses; PPQS banned/refused/restricted list, Aug 2025 update). Never type doses from memory.

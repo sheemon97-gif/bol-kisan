@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 from functools import lru_cache
 
+from app import config, safety_data
 from app.config import DATA_DIR
 
 PATH = DATA_DIR / "samples.json"
@@ -18,6 +19,7 @@ PREFIX = "sample:"
 
 OFFER = "🔑 Key not set. Live answers are off. Tap a sample problem below to see a conversation recorded from the live app."
 START = "📋 Recorded sample (key not set). This answer was recorded earlier from the live app."
+UNVERIFIED = "⚠️ Demo only: the dose below has not yet been verified against the official source. Do not use it in the field."
 END = "📋 End of the recorded sample. Try another one:"
 
 
@@ -52,6 +54,30 @@ def is_sample_choice(text: str) -> bool:
     return text.startswith(PREFIX)
 
 
+def has_unverified_dose(dose: str) -> bool:
+    """True unless every product in this dose line comes from a row marked verified=yes."""
+    if not dose.strip() or dose.strip() == "—":
+        return False
+    rows = [u for u in safety_data.approved_uses() if u.product in dose]
+    return not rows or any(not u.verified for u in rows)
+
+
+def _label_doses(bot: list[dict], lang: str) -> list[dict]:
+    """Put the 'demo only, not verified' warning on the card and in front of the spoken dose."""
+    dose = next((m["card"]["dose"] for m in bot if m["kind"] == "card"), "")
+    if not has_unverified_dose(dose):
+        return bot
+    warn = config.line(lang, "dose_unverified")
+    out = []
+    for m in bot:
+        if m["kind"] == "card":
+            m = {**m, "card": {**m["card"], "dose": f"{warn} {dose}"}}
+        elif m["kind"] == "speak" and dose in m["text"]:
+            m = {**m, "text": m["text"].replace(dose, f"{warn} {dose}")}
+        out.append(m)
+    return [{"kind": "text", "text": UNVERIFIED, "role": "system"}, *out]
+
+
 def play(choice: str) -> tuple[str | None, list[dict]]:
     """Replies for `sample:<id>:<turn>`. Returns (language, items)."""
     try:
@@ -63,7 +89,7 @@ def play(choice: str) -> tuple[str | None, list[dict]]:
     lang = sample["language"]
     items = [{"kind": "text", "text": START, "role": "system"}] if n == 0 else []
     nxt = sample["turns"][n + 1] if n + 1 < len(sample["turns"]) else None
-    for m in bot:
+    for m in _label_doses(bot, lang):
         if m["kind"] != "choices":
             items.append(m)
         elif nxt:

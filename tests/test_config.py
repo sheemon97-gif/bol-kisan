@@ -22,6 +22,7 @@ REQUIRED_LINES = [
     "switch_language",
     "dose_line",
     "source_line",
+    "dose_unverified",
     "satisfied_q",
     "add_context",
     "thanks",

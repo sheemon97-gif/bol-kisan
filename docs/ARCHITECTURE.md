@@ -37,7 +37,7 @@ Sessions are in memory (`app/store.py`) for the POC. Audit and escalations go to
 - Vision: `VisionResult{crop, plant_part, visible_signs[], image_quality}`
 - Orchestrator: `Diagnosis{diagnosis, pest_or_disease, confidence, actions[Action{kind, text, product, source_id}], source_ids[], needs_expert}`
 - Safety: `SafetyVerdict{status: pass|block, reasons[], actions[], doses[DoseInfo]}`
-- Composer: `Composed{voice_script, card_problem, card_action}`
+- Composer: `Composed{voice_script, card_problem, card_action}`. `safety.check_wording` (code) then rejects any number, quantity, banned product or unapproved product in that text, including names spelled in Indic script (`app/phonetics.py`): one retry, then escalation
 
 ## Models
 - `claude-sonnet-5-5`: orchestrator (with server-side refusal fallback) and vision
