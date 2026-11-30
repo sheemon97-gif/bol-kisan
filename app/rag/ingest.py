@@ -76,7 +76,9 @@ def main() -> None:
 
     url = env("DATABASE_URL")
     if url is None:
-        sys.exit("DATABASE_URL not set: make ingest needs Postgres (see docker compose --profile db)")
+        sys.exit(
+            "DATABASE_URL not set: make ingest needs Postgres (see docker compose --profile db)"
+        )
     conn = psycopg.connect(url)
     register_vector(conn)
     for sid, src in sources().items():

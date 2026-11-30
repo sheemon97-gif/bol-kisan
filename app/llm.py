@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import TypeVar
 
 import anthropic
 from pydantic import BaseModel
@@ -12,8 +11,6 @@ from app.config import KeyNotSet, env
 
 SONNET = env("BOLKISAN_SONNET_MODEL", "claude-sonnet-5-5")
 HAIKU = env("BOLKISAN_HAIKU_MODEL", "claude-haiku-5-5")
-
-T = TypeVar("T", bound=BaseModel)
 
 
 class LLMError(Exception):
@@ -32,7 +29,9 @@ def _client(key: str) -> anthropic.Anthropic:
     return anthropic.Anthropic(api_key=key, max_retries=3, timeout=60.0)
 
 
-def parse(model: str, system: str, content, schema: type[T], max_tokens: int = 8000) -> T:
+def parse[T: BaseModel](
+    model: str, system: str, content, schema: type[T], max_tokens: int = 8000
+) -> T:
     """One structured-output call validated against a Pydantic model."""
     try:
         resp = client().messages.parse(

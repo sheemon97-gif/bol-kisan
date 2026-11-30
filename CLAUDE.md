@@ -6,7 +6,7 @@ Full scope: `POC_REQUIREMENTS.md`. Behaviour: `docs/PRD.md`. Design: `docs/ARCHI
 
 ## Commands
 - `docker compose up --build` – the app on http://localhost:8000; works with no `.env` (features without a key show "key not set")
-- `make install` – `uv sync` (add `--extra rag` for ingestion)
+- `make install` – `uv sync` (`make ingest` adds the `pdf` and `embeddings` extras)
 - `make db` – start Postgres + pgvector (docker compose) and apply `db/schema.sql`
 - `make dev` – run the API + simulator on http://localhost:8000
 - `make test` – pytest
@@ -20,6 +20,7 @@ Full scope: `POC_REQUIREMENTS.md`. Behaviour: `docs/PRD.md`. Design: `docs/ARCHI
 - `app/speech/` ASR/TTS adapters routed by `config/languages.yaml`; ffmpeg in `convert.py`
 - `app/agents/` runtime agents: readback, vision, orchestrator (only one that calls tools), safety (code), composer, escalation
 - `app/rag/` ingest + hybrid search · `app/safety_data.py` CSV-backed approved-use and banned tables
+- `app/samples.py` + `data/samples.json` recorded conversations shown when no Anthropic key is set (re-record: `uv run python -m scripts.record_samples`)
 - `config/lines.yaml` fixed lines per language · `glossary/agri_terms.csv` local terms
 - `.claude/skills/` how-to for speech, safety and regional reply style
 

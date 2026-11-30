@@ -138,8 +138,21 @@ def test_mic_without_wispr_says_type_instead_not_noise(monkeypatch, tmp_path):
 
     monkeypatch.setenv("BOLKISAN_SPEECH_MODE", "mock")
     clip = tmp_path / "note.webm"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=300:d=2",
-                    "-c:a", "libopus", str(clip)], check=True)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-loglevel",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=f=300:d=2",
+            "-c:a",
+            "libopus",
+            str(clip),
+        ],
+        check=True,
+    )
     sid = "test-mic-nokey-01"
     handle(sid, Incoming(kind="choice", text="lang:bn"))
     out = handle(sid, Incoming(kind="audio", data=clip.read_bytes(), mime="audio/webm"))
@@ -201,8 +214,11 @@ def test_odia_speech_goes_to_sarvam(monkeypatch):
 
     def fake_post(url, headers, data, files, timeout):
         sent.update(url=url, headers=headers, data=data, size=len(files["file"][1]))
-        return httpx.Response(200, json={"transcript": "ଧାନ ପତ୍ରରେ ଦାଗ", "language_code": "od-IN"},
-                              request=httpx.Request("POST", url))
+        return httpx.Response(
+            200,
+            json={"transcript": "ଧାନ ପତ୍ରରେ ଦାଗ", "language_code": "od-IN"},
+            request=httpx.Request("POST", url),
+        )
 
     monkeypatch.setattr(asr.httpx, "post", fake_post)
     res = asr.transcribe(_silent_wav(40), "or")

@@ -98,7 +98,9 @@ def handle(session_id: str, msg: Incoming) -> list[dict]:
     except config.KeyNotSet as e:
         # A feature that needs a key is switched off: say so plainly, keep the session usable.
         log.info("feature off: %s", e)
-        offer = samples.offer_items(s.language) if e.name == "ANTHROPIC_API_KEY" and s.language else []
+        offer = (
+            samples.offer_items(s.language) if e.name == "ANTHROPIC_API_KEY" and s.language else []
+        )
         if offer:  # no live answers: offer the recorded samples instead
             out.items += offer
             return out.items

@@ -44,7 +44,7 @@ def to_wav16k(data: bytes, max_seconds: int = 180, denoise: bool = False) -> byt
         if denoise:
             cmd += ["-af", DENOISE]
         cmd.append(str(dst))
-        r = subprocess.run(cmd, capture_output=True, timeout=60)
+        r = subprocess.run(cmd, capture_output=True, timeout=60, check=False)
         if r.returncode != 0:
             raise AudioError(r.stderr.decode(errors="ignore")[:300])
         return dst.read_bytes()
@@ -59,6 +59,7 @@ def duration_seconds(data: bytes) -> float:
             [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f.name],
             capture_output=True,
             timeout=30,
+            check=False,
         )
     try:
         return float(r.stdout.decode().strip())

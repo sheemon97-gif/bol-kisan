@@ -8,8 +8,16 @@ from app import config
 from app.main import app
 from app.pipeline import Incoming, handle
 
-KEY_VARS = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "WISPR_API_KEY", "ODIA_VOICE_API_KEY", "SARVAM_API_KEY", "DATABASE_URL",
-            "BOLKISAN_SPEECH_MODE", "BOLKISAN_ALLOW_UNVERIFIED"]
+KEY_VARS = [
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_AUTH_TOKEN",
+    "WISPR_API_KEY",
+    "ODIA_VOICE_API_KEY",
+    "SARVAM_API_KEY",
+    "DATABASE_URL",
+    "BOLKISAN_SPEECH_MODE",
+    "BOLKISAN_ALLOW_UNVERIFIED",
+]
 
 
 @pytest.fixture(autouse=True)
@@ -23,8 +31,11 @@ def test_main_screen_and_status_without_keys():
     page = c.get("/")
     assert page.status_code == 200 and "Bol Kisan" in page.text
     st = c.get("/sim/status").json()
-    assert st["keys"] == {"ANTHROPIC_API_KEY": "key not set", "WISPR_API_KEY": "key not set",
-                          "ODIA_VOICE_API_KEY": "key not set"}
+    assert st["keys"] == {
+        "ANTHROPIC_API_KEY": "key not set",
+        "WISPR_API_KEY": "key not set",
+        "ODIA_VOICE_API_KEY": "key not set",
+    }
     assert st["answers"] is False and st["voice_input"] is False
     assert st["search"] == "local passages"
 
@@ -33,7 +44,9 @@ def test_language_pick_goes_straight_to_problem_question_without_keys():
     c = TestClient(app)
     r = c.post("/sim/message", data={"session_id": "nokey-0000001", "kind": "text", "text": ""})
     assert r.json()["messages"][1]["kind"] == "choices"
-    r = c.post("/sim/message", data={"session_id": "nokey-0000001", "kind": "choice", "text": "lang:hi"})
+    r = c.post(
+        "/sim/message", data={"session_id": "nokey-0000001", "kind": "choice", "text": "lang:hi"}
+    )
     assert r.json()["messages"][0]["text"] == config.line("hi", "ask_problem")
 
 
@@ -45,7 +58,9 @@ def test_typed_problem_without_anthropic_key_says_key_not_set():
     assert "1800-180-1551" not in out[0]["text"]  # not a fake escalation
 
 
-@pytest.mark.parametrize("value", ["", "replace-me", "REPLACE_ME", "<your key>", "your-anthropic-key", "xxxx"])
+@pytest.mark.parametrize(
+    "value", ["", "replace-me", "REPLACE_ME", "<your key>", "your-anthropic-key", "xxxx"]
+)
 def test_placeholders_count_as_not_set(monkeypatch, value):
     monkeypatch.setenv("ANTHROPIC_API_KEY", value)
     assert not config.key_set("ANTHROPIC_API_KEY")

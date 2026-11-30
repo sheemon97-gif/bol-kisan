@@ -122,7 +122,7 @@
       <div class="stat"><b>6</b><span>agents, plus a pure-code safety checker that has the final say</span></div>
       <div class="stat"><b>87</b><span>passages from government pest-management guides</span></div>
       <div class="stat"><b>93</b><span>banned or restricted pesticides, always blocked in code</span></div>
-      <div class="stat"><b>67</b><span>automated tests, including safety and no-key tests</span></div>
+      <div class="stat"><b>80</b><span>automated tests, including safety and no-key tests</span></div>
     </div>
   </div>
   <div class="bottom">
@@ -592,16 +592,16 @@
     <div class="grid2">
       <div class="card" style="border-top:4px solid var(--indigo)">
         <h3 style="margin-top:0">▶ Run on a fresh clone</h3>
-        <div style="font-family:Menlo,monospace;font-size:8.6pt;background:#1d2340;color:#d8dcff;padding:3mm;border-radius:2mm;line-height:1.6">docker compose up --build<br><span style="color:#8f97d6"># → http://localhost:8000</span><br>make dev &nbsp;<span style="color:#8f97d6"># without Docker</span><br>make test <span style="color:#8f97d6"># 67 tests</span></div>
+        <div style="font-family:Menlo,monospace;font-size:8.6pt;background:#1d2340;color:#d8dcff;padding:3mm;border-radius:2mm;line-height:1.6">docker compose up --build<br><span style="color:#8f97d6"># → http://localhost:8000</span><br>make dev &nbsp;<span style="color:#8f97d6"># without Docker</span><br>make test <span style="color:#8f97d6"># 80 tests</span></div>
         <p style="margin-top:2mm">No <code>.env</code> needed. Optional database: <code>docker compose --profile db up</code>.</p>
       </div>
       <div class="card" style="border-top:4px solid var(--saffron)">
         <h3 style="margin-top:0">🔑 Without a key</h3>
         <ul class="tight">
           <li>The app still opens and the language menu works.</li>
+          <li><b>Recorded samples:</b> after picking a language, 2 sample problems replay a full conversation recorded from the live app, labelled "Recorded sample".</li>
           <li>Features that need a key say <b>"🔑 Key not set"</b>, and the rest keeps working.</li>
-          <li>Settings are read only through <code>config.env()</code>; empty or <code>replace-me</code> counts as not set.</li>
-          <li>Real keys are never committed; <code>.env.example</code> lists placeholders.</li>
+          <li>Real keys are never committed; <code>.env.example</code> lists <code>replace-me</code> placeholders.</li>
         </ul>
       </div>
     </div>
@@ -609,7 +609,7 @@
     <h3>Settings</h3>
     <table>
       <tr><th style="width:34%">Variable</th><th style="width:36%">Turns on</th><th>Without it</th></tr>
-      <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Read-back, vision, diagnosis, reply</td><td>"Key not set. Answers are turned off."</td></tr>
+      <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Read-back, vision, diagnosis, reply</td><td>Live answers off; recorded samples offered</td></tr>
       <tr><td><code>WISPR_API_KEY</code></td><td>Server speech-to-text for Hindi and Bengali</td><td>Chrome speech recognition in the page</td></tr>
       <tr><td><code>ODIA_VOICE_API_KEY</code></td><td>Odia listening and Odia voice replies</td><td>Odia by typing, replies as text</td></tr>
       <tr><td><code>DATABASE_URL</code></td><td>Postgres search, audit and escalation tables</td><td>Local keyword search, logs in <code>var/</code></td></tr>

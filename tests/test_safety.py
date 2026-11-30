@@ -141,7 +141,7 @@ def test_banned_alias_blocks(tables):
 def test_except_scope_blocks_other_crops_only(tables):
     a = CULTURAL.model_copy(update={"text": "testwheatonly can be used."})
     assert run(diag([a]), tables, crop="paddy").status == "block"
-    approved, banned = tables
+    _approved, banned = tables
     assert not safety_data.banned_hits("testwheatonly", "wheat", banned)
 
 

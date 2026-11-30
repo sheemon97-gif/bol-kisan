@@ -59,9 +59,7 @@ GOOD = Diagnosis(
     confidence=0.8,
     needs_expert=False,
     actions=[
-        Action(
-            kind="cultural", text="Keep water in the field.", source_id="niphm-rice-ipm:p20:0"
-        ),
+        Action(kind="cultural", text="Keep water in the field.", source_id="niphm-rice-ipm:p20:0"),
         Action(
             kind="chemical",
             text="Spray the approved fungicide.",
@@ -174,8 +172,13 @@ def _answered(monkeypatch, sid):
         return _orch(GOOD)(*args, **kwargs)
 
     monkeypatch.setattr(orchestrator, "run", run)
-    final = talk(sid, ("choice", "lang:hi"), ("text", "धान के पत्तों पर धब्बे हैं"),
-                 ("choice", "yes"), ("choice", "photo:skip"))
+    final = talk(
+        sid,
+        ("choice", "lang:hi"),
+        ("text", "धान के पत्तों पर धब्बे हैं"),
+        ("choice", "yes"),
+        ("choice", "photo:skip"),
+    )
     return final, calls
 
 

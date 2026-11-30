@@ -14,8 +14,8 @@ import sys
 
 os.environ["BOLKISAN_SPEECH_MODE"] = "mock"  # before app imports: replies as text, no TTS calls
 
-from app import config  # noqa: E402
-from app.pipeline import Incoming, handle  # noqa: E402
+from app import config
+from app.pipeline import Incoming, handle
 
 OUT = config.DATA_DIR / "samples.json"
 

@@ -74,8 +74,10 @@ def yes_or_no(text: str, lang: str) -> bool | None:
         return None
 
     def match(key: str) -> bool:
-        return any(t == w.lower() or w.lower() in t.split() or (" " in w and w.lower() in t)
-                   for w in config.words(lang, key))
+        return any(
+            t == w.lower() or w.lower() in t.split() or (" " in w and w.lower() in t)
+            for w in config.words(lang, key)
+        )
 
     if match("no_words"):
         return False

@@ -46,7 +46,7 @@ def supported_languages() -> list[str]:
     return list(languages()["languages"].keys())
 
 
-PLACEHOLDER = re.compile(r"^(replace[-_ ]?me|changeme|your[-_].*|<.*>|x+|\.\.\.)$", re.I)
+PLACEHOLDER = re.compile(r"^(replace[-_ ]?me|changeme|your[-_].*|<.*>|x+|\.\.\.)$", re.IGNORECASE)
 
 
 # Older names still accepted, so an existing .env keeps working after a rename.

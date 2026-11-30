@@ -42,7 +42,7 @@ def test_every_language_has_samples_with_an_answer_card(lang):
 
 def test_samples_file_holds_no_keys_or_audio():
     raw = samples.PATH.read_text(encoding="utf-8")
-    assert not re.search(r"sk-ant-|api[_-]?key|Bearer |audio_b64", raw, re.I)
+    assert not re.search(r"sk-ant-|api[_-]?key|Bearer |audio_b64", raw, re.IGNORECASE)
     for s in json.loads(raw):
         for t in s["turns"]:
             assert all(m["kind"] in {"text", "speak", "card", "choices"} for m in t["bot"])
@@ -94,4 +94,3 @@ def test_replay_is_labelled_and_follows_only_the_recorded_path():
 def test_bad_sample_choice_is_ignored(bad):
     handle("sample-test-005", Incoming(kind="choice", text="lang:hi"))
     assert handle("sample-test-005", Incoming(kind="choice", text=bad)) == []
-

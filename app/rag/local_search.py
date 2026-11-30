@@ -17,10 +17,46 @@ from app.config import DATA_DIR
 
 PASSAGES = DATA_DIR / "passages.jsonl"
 K1, B = 1.5, 0.75
-STOP = set(
-    """a an and are as at be by for from has have in is it its of on or that the this to was
-were will with which into than then also may can should per not no""".split()
-)
+STOP = {
+    "a",
+    "an",
+    "and",
+    "are",
+    "as",
+    "at",
+    "be",
+    "by",
+    "for",
+    "from",
+    "has",
+    "have",
+    "in",
+    "is",
+    "it",
+    "its",
+    "of",
+    "on",
+    "or",
+    "that",
+    "the",
+    "this",
+    "to",
+    "was",
+    "were",
+    "will",
+    "with",
+    "which",
+    "into",
+    "than",
+    "then",
+    "also",
+    "may",
+    "can",
+    "should",
+    "per",
+    "not",
+    "no",
+}
 
 
 def tokens(text: str) -> list[str]:

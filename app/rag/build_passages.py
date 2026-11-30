@@ -16,7 +16,7 @@ from app.rag.sources import sources
 MAX_CHARS = 1400
 NOISE = [
     re.compile(r"^\s*INTEGRATED PEST MANAGEMENT PACKAGE FOR RICE\s*$"),
-    re.compile(r"^\s*AESA BASED IPM.*$", re.I),
+    re.compile(r"^\s*AESA BASED IPM.*$", re.IGNORECASE),
     re.compile(r"^\s*\d{1,3}\s*$"),  # page numbers
     re.compile(r"https?://\S+"),
     re.compile(r"^\s*\d(\.\s*\d)*\.?\s*$"),  # image captions like '1. 2. 3.'

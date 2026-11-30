@@ -26,7 +26,9 @@ FastAPI (app/main.py) ──► pipeline.handle()  (app/pipeline.py, step machin
 The POC runs synchronously inside the request (no queue). WhatsApp in v1 adds `/webhook` → Redis queue → worker that calls the same `pipeline.handle()`.
 
 ## Session steps
-`choose_language → consent → awaiting_problem → confirming ⇄ fixing → photo_offer → done`
+`choose_language → [consent, off by default] → awaiting_problem → confirming ⇄ fixing → photo_offer → (diagnose) → feedback → [adding_context → (diagnose)] → done`
+
+Without `ANTHROPIC_API_KEY`, the language pick and any problem offer recorded samples (`app/samples.py`, `data/samples.json`). Each `sample:<id>:<turn>` button replays the next recorded turn; replies are labelled "Recorded sample (key not set)". Samples are recorded from the live pipeline with `python -m scripts.record_samples`.
 
 Sessions are in memory (`app/store.py`) for the POC. Audit and escalations go to Postgres when `DATABASE_URL` is set, otherwise to `var/*.jsonl`.
 

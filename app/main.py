@@ -37,7 +37,9 @@ def sim_status() -> dict:
 
     keys = {name: ("set" if config.key_set(name) else "key not set") for name in config.KEYS}
     voice_in = (
-        config.speech_mode() != "mock" and config.key_set("WISPR_API_KEY") and bool(shutil.which("ffmpeg"))
+        config.speech_mode() != "mock"
+        and config.key_set("WISPR_API_KEY")
+        and bool(shutil.which("ffmpeg"))
     )
     return {
         "keys": keys,
@@ -75,7 +77,7 @@ def sim_message(
     session_id: str = Form(..., min_length=8, max_length=64),
     kind: str = Form(...),
     text: str = Form(""),
-    file: UploadFile | None = File(None),
+    file: UploadFile | None = File(None),  # noqa: B008 - FastAPI dependency pattern
 ) -> dict:
     # Sync endpoint: FastAPI runs it in a threadpool, so blocking SDK calls are fine.
     if kind not in KINDS:
