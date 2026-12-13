@@ -109,7 +109,7 @@ choose_language ─► [consent, off by default] ─► awaiting_problem
    | `is_emergency` | 108 line (second net after the word list) |
    | not farming (cricket, loans, PM-Kisan, jokes…) | "I help with crop diseases, pests and fertiliser" |
    | crop is not paddy or wheat | "I help with paddy and wheat now; for other crops call KCC 1800-180-1551", case logged |
-   | no crop or no symptom | ask once: "which crop, paddy or wheat, and what do you see?", then use both messages |
+   | no crop named | ask once: "which crop, paddy or wheat, and what do you see?", then use both messages |
    | farmer named a banned product | warn at once: "<product> is banned in India, don't use it", then continue |
    | otherwise | read back the facts and ask "is that right?" |
 
@@ -323,7 +323,7 @@ Other tunables in `config/languages.yaml`: `confidence_threshold: 0.6`,
 
 ## 12. Testing and evaluation
 
-- **113 automated tests** (`make test`), with the AI calls stubbed and speech in mock mode:
+- **114 automated tests** (`make test`), with the AI calls stubbed and speech in mock mode:
   - `test_safety.py`: banned, restricted and crop-specific bans; unapproved and
     wrong-pest products; numbers written by the model; unsourced steps; the confidence gate
     and suspected path; tank dose maths; the banned-name app note.

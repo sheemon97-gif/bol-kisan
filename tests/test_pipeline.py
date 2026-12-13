@@ -350,3 +350,10 @@ def test_banned_product_named_by_farmer_is_warned_then_approved_advice(monkeypat
     final = talk(sid, ("choice", "yes"), ("choice", "photo:skip"))
     assert seen["banned"] == ["testbannedphos"]
     assert any(m["kind"] == "card" for m in final)
+
+
+def test_named_crop_without_symptom_is_read_back_not_asked(monkeypatch):
+    _stub_readback(monkeypatch, slots=Slots(crop="paddy", symptom=None))
+    out = talk("test-vague-00003", ("choice", "lang:hi"), ("text", "धान में फुदके हैं, नुकसान नहीं"))
+    assert out[0]["text"] != config.line("hi", "ask_details")
+    assert "सही है?" in out[0]["text"]

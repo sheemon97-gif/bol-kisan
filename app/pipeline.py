@@ -304,8 +304,10 @@ def _new_problem(s: Session, text: str, out: Out) -> None:
         out.text(config.line(lang, "crop_not_covered"), speak=True)
         s.step = "done"
         return
-    if (rb.crop_key == "unknown" or not rb.slots.symptom) and not asked_once and not s.vision:
-        s.clarify_text = text  # too vague to read back: ask once for the crop and what they see
+    if rb.crop_key == "unknown" and not asked_once and not s.vision:
+        # no crop named: ask once for the crop and what they see. A named crop is never
+        # asked again (a report like "hoppers seen, no damage" may have no symptom slot).
+        s.clarify_text = text
         out.text(config.line(lang, "ask_details"), speak=True)
         return
     _warn_banned(s, rb, text, out)
