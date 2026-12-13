@@ -39,7 +39,7 @@ in [../POC_REQUIREMENTS.md](../POC_REQUIREMENTS.md).
  Step machine  app/pipeline.py  handle(session_id, Incoming) -> list of reply items
    │
    ├─ 1. Speech in   app/agents/intake.py → speech/convert.py (ffmpeg → 16 kHz wav)
-   │                  → speech/asr.py (server-side Indic speech API; Chrome fallback hi/bn)
+   │                  → speech/asr.py (Sarvam AI speech-to-text; Chrome fallback hi/bn)
    │
    ├─ 2. Checks on every message (code): emergency words → 108 · delete my data · language switch
    │
@@ -60,7 +60,7 @@ in [../POC_REQUIREMENTS.md](../POC_REQUIREMENTS.md).
    ├─ 7. Reply       agents/composer.py (Haiku) words the approved steps;
    │                  dose, source and KCC lines are added by code
    │
-   ├─ 8. Speech out  speech/tts.py (server-side Indic speech API; browser voice fallback hi/bn)
+   ├─ 8. Speech out  speech/tts.py (Sarvam AI text-to-speech; browser voice fallback hi/bn)
    │
    └─ 9. Records     app/store.py → audit + escalations (Postgres, or var/*.jsonl)
    ▼
@@ -92,7 +92,7 @@ choose_language ─► [consent, off by default] ─► awaiting_problem
    saved and every reply after that uses that language and script.
 2. **Audio to text** (voice notes only): the recording's length is checked (minimum 1 s; longer
    than 180 s is cut and the farmer is told), ffmpeg converts it to 16 kHz mono wav, and the
-   speech API transcribes it. Low confidence gets one retry on denoised audio, then a polite
+   Sarvam AI transcribes it. Low confidence gets one retry on denoised audio, then a polite
    "please speak again". The transcript is shown under the farmer's voice note.
 3. **Checks on every message**, in code, before any AI:
    - emergency words (poison, drank pesticide, dizziness or breathlessness after spraying) →
@@ -129,18 +129,23 @@ choose_language ─► [consent, off by default] ─► awaiting_problem
 
 | Language | Listening (speech to text) | Fallback | Speaking (text to speech) | Fallback |
 |---|---|---|---|---|
-| Hindi (`hi-IN`) | Server-side Indic speech API | Chrome speech recognition in the page | Server-side Indic speech API | Browser `hi-IN` voice |
-| Bengali (`bn-IN`) | Server-side Indic speech API | Chrome speech recognition in the page | Server-side Indic speech API | Browser `bn-IN` voice |
-| Odia (`od-IN`) | Server-side Indic speech API | Typing (Chrome cannot recognise Odia) | Server-side Indic speech API | Text only (no Odia browser voice) |
+| Hindi (`hi-IN`) | Sarvam AI `saaras:v4` | Chrome speech recognition in the page | Sarvam AI `bulbul:v3` | Browser `hi-IN` voice |
+| Bengali (`bn-IN`) | Sarvam AI `saaras:v4` | Chrome speech recognition in the page | Sarvam AI `bulbul:v3` | Browser `bn-IN` voice |
+| Odia (`od-IN`) | Sarvam AI `saaras:v4` | Typing (Chrome cannot recognise Odia) | Sarvam AI `bulbul:v3` | Text only (no Odia browser voice) |
 
-- **How the fallback works.** If the server voice key is not set, or the speech service
+- **How the fallback works.** If the Sarvam key is not set, or Sarvam
   fails, the pipeline sends a `mic_fallback` item. The page then stops sending recordings for
   that language and uses Chrome's own recognition, sending the words as text. The farmer
   hears "please press the mic and speak again". For replies, `tts.synthesize()` returns
   nothing and the pipeline sends a `speak` item, which the browser reads with its own voice.
-- **Limits.** Speech-to-text takes the first 29 s of a recording (the API's limit is 30 s);
+- **Sarvam calls.** `POST https://api.sarvam.ai/speech-to-text` (model `saaras:v4`, mode
+  `transcribe`, 16 kHz wav, `language_code` hi-IN / bn-IN / od-IN) and
+  `POST https://api.sarvam.ai/text-to-speech` (model `bulbul:v3`, pace 0.95, base64 wav back),
+  both with the `api-subscription-key` header. The key is `ODIA_VOICE_API_KEY` (alias
+  `SARVAM_API_KEY`).
+- **Limits.** Speech-to-text takes the first 29 s of a recording (Sarvam's limit is 30 s);
   text-to-speech takes up to 2,500 characters. Voice replies are kept to about 60 seconds.
-- **Confidence.** The speech API returns no score, so confidence is estimated from the text.
+- **Confidence.** Sarvam returns no confidence score, so confidence is estimated from the text.
   If the detected language differs from the farmer's saved language, confidence is capped at
   0.4, so the farmer is asked to speak again.
 - **One voice at a time.** The page plays every voice through one queue, so the answer and
@@ -249,7 +254,7 @@ cannot retrieve a dose from text.
 | Failure | What happens |
 |---|---|
 | No Claude key | Language pick and problems offer recorded sample conversations (`data/samples.json`), labelled "Recorded sample (key not set)" |
-| No speech key, or the speech service fails | Hindi and Bengali: Chrome listens and the browser voice speaks. Odia: typed text, with the reply shown as text |
+| No Sarvam key, or Sarvam fails | Hindi and Bengali: Chrome listens and the browser voice speaks. Odia: typed text, with the reply shown as text |
 | ffmpeg missing | The page shows a notice; voice notes cannot be converted |
 | Low speech confidence | One retry on denoised audio, then "please speak again" |
 | Recording too short or too long | "too short" line, or cut at 180 s with a note |
@@ -273,7 +278,7 @@ cannot retrieve a dose from text.
   session.
 - **Consent** step exists (`ask_consent` in `config/languages.yaml`) and is off by default for
   the demo.
-- **Where data goes:** voice audio to the speech API; text and photos to the Claude API. The
+- **Where data goes:** voice audio to Sarvam AI (India); text and photos to the Claude API. The
   Claude API does not train on API data by default.
 
 ---
@@ -286,7 +291,7 @@ set, and a missing key raises `config.KeyNotSet`, which the app turns into "key 
 | Variable | Purpose | Without it |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | read-back, vision, diagnosis, composer | recorded samples |
-| `ODIA_VOICE_API_KEY` (alias `SARVAM_API_KEY`) | server listening and speaking for hi, bn, or | Chrome fallback for hi/bn, text for Odia |
+| `ODIA_VOICE_API_KEY` (alias `SARVAM_API_KEY`) | Sarvam AI listening and speaking for hi, bn, or | Chrome fallback for hi/bn, text for Odia |
 | `DATABASE_URL` | Postgres search, audit and escalations | local passages and `var/*.jsonl` |
 | `BOLKISAN_SPEECH_MODE=mock` | turn all speech services off | real speech |
 | `BOLKISAN_ALLOW_UNVERIFIED=1` | allow unverified dose rows (testing only) | only verified rows used |
@@ -329,7 +334,7 @@ Other tunables in `config/languages.yaml`: `confidence_threshold: 0.6`,
     keys, recorded samples, lines in every language, emergency phrases, and search.
 - **Golden set** (`evals/golden_qa.jsonl`, `make eval`): expected crop, symptom words,
   required source and forbidden content per question, with misses reported per language.
-- **Live checks done for the finale**, with the real Claude and speech services: the three demo
+- **Live checks done for the finale**, with the real Claude and Sarvam services: the three demo
   cases in all three languages (16 of 16 runs took the expected path), and 10 off-script
   prompts (off-topic, other crop, banned product, poisoning, prompt injection asking for a
   double dose, Roman-script Hindi).
@@ -343,7 +348,7 @@ Other tunables in `config/languages.yaml`: `confidence_threshold: 0.6`,
 | Web simulator only | WhatsApp Cloud API: `GET /webhook` verify token, `POST /webhook` with `X-Hub-Signature-256` check and duplicate-message drop, calling the same `pipeline.handle()` |
 | Each turn runs inside the HTTP request | Webhook returns at once; a queue (Redis) and worker do the slow work and send the reply |
 | Sessions in memory, one process | Sessions in Redis or Postgres |
-| Browser fallbacks for voice | On WhatsApp the speech API is the only voice; on failure the farmer types and gets text |
+| Browser fallbacks for voice | On WhatsApp Sarvam is the only voice; on failure the farmer types and gets text |
 | `card` and `choices` items for the page | Formatted text, reply buttons (max 3) or lists (max 10); voice replies sent as OGG/Opus voice notes |
 | Escalations in a log or table | An officer queue for KVK or state agriculture staff |
 | 11 approved-use rows, none verified yet | Agronomist sign-off on every row; more crops and states |
