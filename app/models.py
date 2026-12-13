@@ -25,6 +25,10 @@ class ReadbackResult(BaseModel):
     crop_key: CropKey
     slots: Slots
     readback: str = Field(description="One or two sentences in the farmer's language and script")
+    products: list[str] = Field(
+        default_factory=list,
+        description="Pesticides or chemicals the farmer named, in English spelling",
+    )
 
 
 class VisionResult(BaseModel):

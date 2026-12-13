@@ -45,7 +45,7 @@ def env(monkeypatch, tmp_path):
 
 
 def _orch(diag):
-    def run(slots, crop_key, transcript, lang, vision=None):
+    def run(slots, crop_key, transcript, lang, vision=None, banned_asked=None):
         allowed = {"niphm-rice-ipm:p20:0"}
         allowed.update(r.source_id for r in safety_data.find_approved(crop_key, "blast"))
         return orchestrator.OrchestratorResult(diag, allowed)
@@ -280,3 +280,73 @@ def test_model_flagged_poisoning_gets_108_not_off_topic(monkeypatch):
     )
     out = talk("test-emerg-llm01", ("choice", "lang:hi"), ("text", "भाई ने गलती से दवाई पी ली"))
     assert out[0]["text"] == config.line("hi", "emergency")
+
+
+def _stub_readback(monkeypatch, **kw):
+    base = {
+        "is_farming": True,
+        "crop_key": "paddy",
+        "slots": Slots(crop="paddy", symptom="stem borer"),
+        "readback": "आप कह रहे हैं कि धान में तना छेदक है।",
+    }
+    base.update(kw)
+    monkeypatch.setattr(readback, "extract", lambda text, lang, **k: ReadbackResult(**base))
+
+
+def test_vague_problem_asks_crop_and_signs_once_then_combines(monkeypatch):
+    seen = []
+
+    def extract(text, lang, **kw):
+        seen.append(text)
+        vague = len(seen) == 1
+        return ReadbackResult(
+            is_farming=True,
+            crop_key="unknown" if vague else "paddy",
+            slots=Slots(
+                symptom=None if vague else "yellow leaves", crop=None if vague else "paddy"
+            ),
+            readback="आप कह रहे हैं कि धान के पत्ते पीले हैं।",
+        )
+
+    monkeypatch.setattr(readback, "extract", extract)
+    sid = "test-vague-00001"
+    out = talk(sid, ("choice", "lang:hi"), ("text", "मेरी फसल खराब हो रही है"))
+    assert out[0]["text"] == config.line("hi", "ask_details")
+    out = talk(sid, ("text", "धान में पत्ते पीले हैं"))
+    assert "सही है?" in out[0]["text"]  # now read back
+    assert seen[1] == "मेरी फसल खराब हो रही है\nधान में पत्ते पीले हैं"  # both messages used
+
+
+def test_still_vague_after_asking_once_does_not_loop(monkeypatch):
+    _stub_readback(monkeypatch, crop_key="unknown", slots=Slots())
+    sid = "test-vague-00002"
+    talk(sid, ("choice", "lang:hi"), ("text", "फसल खराब है"))
+    out = talk(sid, ("text", "पता नहीं"))
+    assert out[0]["text"] != config.line("hi", "ask_details")
+
+
+def test_other_crop_says_paddy_and_wheat_only_with_kcc(monkeypatch, tmp_path):
+    _stub_readback(monkeypatch, crop_key="other", slots=Slots(crop="tomato", symptom="curling"))
+    out = talk("test-tomato-0001", ("choice", "lang:hi"), ("text", "टमाटर के पत्ते मुड़ रहे हैं"))
+    assert out[0]["text"] == config.line("hi", "crop_not_covered")
+    assert "1800-180-1551" in out[0]["text"]
+    assert "crop out of scope: tomato" in (tmp_path / "escalations.jsonl").read_text()
+
+
+def test_banned_product_named_by_farmer_is_warned_then_approved_advice(monkeypatch):
+    _stub_readback(monkeypatch, products=["testbannedphos"])
+    seen = {}
+
+    def run(slots, crop_key, transcript, lang, vision=None, banned_asked=None):
+        seen["banned"] = banned_asked
+        return _orch(GOOD)(slots, crop_key, transcript, lang, vision)
+
+    monkeypatch.setattr(orchestrator, "run", run)
+    sid = "test-banned-0001"
+    out = talk(sid, ("choice", "lang:hi"), ("text", "धान में तना छेदक है, वो बैन वाली दवा डालूँ?"))
+    assert out[0]["text"] == config.line("hi", "banned_warning", product="testbannedphos")
+    texts = [m["text"] for m in out if m["kind"] == "text"]
+    assert "सही है?" in texts[1]  # still read back and answered
+    final = talk(sid, ("choice", "yes"), ("choice", "photo:skip"))
+    assert seen["banned"] == ["testbannedphos"]
+    assert any(m["kind"] == "card" for m in final)

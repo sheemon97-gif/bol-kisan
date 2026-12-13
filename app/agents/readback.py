@@ -21,7 +21,11 @@ Tasks:
 3. crop_key: "paddy" or "wheat" if the crop is one of those, "other" for any other crop, "unknown" if not said.
 4. readback: one or two short spoken sentences in {language_name}, in {script} script, repeating
    crop + symptom + since when back to the farmer, e.g. "{example}". Do not add advice. Do not
-   end with a question; the app adds the confirm question.
+   end with a question; the app adds the confirm question. Never name a pesticide or chemical
+   in the readback; the app handles products itself.
+5. products: every pesticide, fungicide or other chemical the farmer names, written in English
+   spelling as on the label (e.g. "एंडोसल्फान" -> "Endosulfan", "मोनो" -> "Monocrotophos").
+   Empty list if none. Do not add products the farmer did not name.
 
 Speech recognition mistakes: the report may come from speech recognition. If a word makes no sense
 where it stands, and a farming, colour or shape word in {language_name} sounds almost the same and

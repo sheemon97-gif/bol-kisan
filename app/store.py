@@ -35,8 +35,12 @@ class Session:
     other_lang_streak: int = 0
     other_lang: str | None = None
     vision: VisionResult | None = None
+    clarify_text: str = ""  # a too-vague first message, kept while we ask for crop and signs
+    banned_asked: list[str] = field(default_factory=list)  # banned products the farmer named
 
     def reset_case(self) -> None:
+        self.clarify_text = ""
+        self.banned_asked = []
         self.slots = Slots()
         self.crop_key = "unknown"
         self.transcript = ""

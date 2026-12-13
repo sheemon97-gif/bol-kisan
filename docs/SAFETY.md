@@ -5,6 +5,7 @@ The checklist for contributors is `.claude/skills/safety-guardrails/SKILL.md`. T
 | Risk | Guardrail | Where |
 |---|---|---|
 | Banned or restricted product | Name/ingredient match against `banned_pesticides.csv` anywhere in the draft → block | `safety.check` |
+| Farmer names a banned product | Read-back lists products in English; code matches them against `banned_pesticides.csv` → `banned_warning` line at once, then the diagnosis runs with an app note never to write that name (the block above still applies) | `pipeline`, `readback`, `orchestrator` |
 | Unapproved product | Chemical action needs an `approved_uses` row for crop × pest → else dropped | `safety.check` |
 | Wrong dose | LLM never writes numbers in chemical actions; dose = row × 15 L, by code | `safety_data.tank_dose`, `dose_line` template |
 | Unsure diagnosis | confidence < 0.6 or `needs_expert` → sourced non-chemical steps only, marked suspected, plus KCC line and expert case; no actions or refusal → escalate | `safety.check`, `orchestrator`, `pipeline` |

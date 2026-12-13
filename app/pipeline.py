@@ -10,7 +10,7 @@ import base64
 import logging
 from dataclasses import dataclass, field
 
-from app import config, llm, samples, store
+from app import config, llm, safety_data, samples, store
 from app.agents import composer, escalation, intake, orchestrator, readback, safety, vision
 from app.store import Session
 
@@ -287,15 +287,43 @@ def _new_problem(s: Session, text: str, out: Out) -> None:
     if not text:
         out.text(config.line(lang, "ask_problem"), speak=True)
         return
+    if s.clarify_text:  # the farmer is answering "which crop, what do you see?"
+        text, s.clarify_text, asked_once = f"{s.clarify_text}\n{text}", "", True
+    else:
+        asked_once = False
     rb = readback.extract(text, lang, vision_signs=s.vision.visible_signs if s.vision else None)
     if _emergency(rb, lang, out):
         return
     if not rb.is_farming:
         out.text(config.line(lang, "off_topic"), speak=True)
         return
+    if rb.crop_key == "other":
+        # not paddy or wheat: say so plainly, give KCC, keep the case for an expert
+        s.slots, s.crop_key, s.transcript = rb.slots, rb.crop_key, text
+        escalation.escalate(s, f"crop out of scope: {rb.slots.crop}")
+        out.text(config.line(lang, "crop_not_covered"), speak=True)
+        s.step = "done"
+        return
+    if (rb.crop_key == "unknown" or not rb.slots.symptom) and not asked_once and not s.vision:
+        s.clarify_text = text  # too vague to read back: ask once for the crop and what they see
+        out.text(config.line(lang, "ask_details"), speak=True)
+        return
+    _warn_banned(s, rb, text, out)
     s.slots, s.crop_key, s.transcript = rb.slots, rb.crop_key, text
     s.misses = 0
     _read_back(s, rb.readback, out)
+
+
+def _warn_banned(s: Session, rb, text: str, out: Out) -> None:
+    """The farmer named a banned or restricted product: say so at once, in code. The diagnosis
+    is told not to repeat the name, so approved advice still follows."""
+    named = " ".join([*rb.products, text])
+    crop = rb.crop_key if rb.crop_key in ("paddy", "wheat") else ""
+    hits = [b.name for b in safety_data.banned_hits(named, crop) if b.name not in s.banned_asked]
+    if not hits:
+        return
+    s.banned_asked += hits
+    out.text(config.line(s.language, "banned_warning", product=", ".join(hits)), speak=True)
 
 
 def _read_back(s: Session, line: str, out: Out) -> None:
@@ -316,7 +344,8 @@ def _confirm(s: Session, msg: Incoming, text: str, out: Out) -> None:
         return
     if answer:
         if s.crop_key not in ("paddy", "wheat"):
-            out.text(escalation.escalate(s, f"crop out of scope: {s.slots.crop}"), speak=True)
+            escalation.escalate(s, f"crop out of scope: {s.slots.crop}")
+            out.text(config.line(lang, "crop_not_covered"), speak=True)
             s.step = "done"
             return
         if s.vision:
@@ -371,7 +400,9 @@ def _handle_photo(s: Session, msg: Incoming, out: Out) -> None:
 def _diagnose(s: Session, out: Out) -> None:
     lang = s.language
     s.step = "done"
-    res = orchestrator.run(s.slots, s.crop_key, s.transcript, lang, s.vision)
+    res = orchestrator.run(
+        s.slots, s.crop_key, s.transcript, lang, s.vision, banned_asked=s.banned_asked
+    )
     audit = {
         "farmer_hash": s.farmer_hash,
         "language": lang,
@@ -463,5 +494,6 @@ def _feedback(s: Session, msg: Incoming, text: str, out: Out) -> None:
         s.slots, s.crop_key, s.transcript = rb.slots, rb.crop_key, text
         _read_back(s, rb.readback, out)
         return
+    _warn_banned(s, rb, text, out)
     s.transcript += f"\nMore details from the farmer: {text}"
     _diagnose(s, out)

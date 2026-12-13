@@ -304,3 +304,24 @@ def test_sample_answer_is_printed_in_full():
             texts = [m["text"] for m in items if m["kind"] == "text"]
             spoken = [m["text"] for m in items if m["kind"] == "speak"]
             assert spoken and all(texts.count(x) == 1 for x in spoken)
+
+
+def test_banned_name_from_farmer_reaches_orchestrator_only_as_app_note(monkeypatch):
+    """The farmer's banned product is passed outside <farmer_report>, and the model is told not to
+    write it; if it still does, safety.check blocks the answer as before."""
+    sent = {}
+
+    def create(**kw):
+        sent["content"] = kw["messages"][0]["content"]
+        raise orchestrator.llm.LLMError("stop")
+
+    monkeypatch.setattr(orchestrator.llm, "create_with_fallback", create)
+    orchestrator.run(Slots(), "paddy", "x", "hi", banned_asked=["Endosulfan"])
+    report, note = sent["content"].split("</farmer_report>")
+    assert "Endosulfan" in note and "Endosulfan" not in report
+    assert "Never write those names" in orchestrator.SYSTEM
+
+
+def test_banned_warning_matches_farmer_products_in_english(tables):
+    _, banned = tables
+    assert safety_data.banned_hits("testbannedphos", "paddy", banned)
