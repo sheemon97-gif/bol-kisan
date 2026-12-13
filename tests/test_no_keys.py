@@ -33,7 +33,6 @@ def test_main_screen_and_status_without_keys():
     st = c.get("/sim/status").json()
     assert st["keys"] == {
         "ANTHROPIC_API_KEY": "key not set",
-        "WISPR_API_KEY": "key not set",
         "ODIA_VOICE_API_KEY": "key not set",
     }
     assert st["answers"] is False and st["voice_input"] is False
@@ -71,17 +70,17 @@ def test_real_looking_value_counts_as_set(monkeypatch):
     assert config.key_set("WISPR_API_KEY")
 
 
-def test_without_wispr_key_voice_falls_back_to_browser():
+def test_without_speech_key_voice_falls_back_to_browser():
     st = TestClient(app).get("/sim/status").json()
     assert st["voice_mode"] == "browser"
 
 
-def test_with_wispr_key_and_ffmpeg_voice_stays_on_server(monkeypatch):
+def test_with_speech_key_and_ffmpeg_voice_stays_on_server(monkeypatch):
     import shutil
 
     if not shutil.which("ffmpeg"):
         pytest.skip("ffmpeg not installed")
-    monkeypatch.setenv("WISPR_API_KEY", "abc123-not-a-real-key-but-not-a-placeholder")
+    monkeypatch.setenv("ODIA_VOICE_API_KEY", "abc123-not-a-real-key-but-not-a-placeholder")
     assert TestClient(app).get("/sim/status").json()["voice_mode"] == "server"
 
 
@@ -106,4 +105,4 @@ def test_server_voice_languages_follow_keys(monkeypatch):
     assert c.get("/sim/status").json()["server_voice_bcp47"] == []
     if shutil.which("ffmpeg"):
         monkeypatch.setenv("ODIA_VOICE_API_KEY", "abc123-not-a-real-key-but-not-a-placeholder")
-        assert c.get("/sim/status").json()["server_voice_bcp47"] == ["or-IN"]
+        assert c.get("/sim/status").json()["server_voice_bcp47"] == ["hi-IN", "bn-IN", "or-IN"]

@@ -102,13 +102,31 @@ def test_happy_path_hindi(monkeypatch):
     assert speak["text"] in [m["text"] for m in final if m["kind"] == "text"]  # printed in full
 
 
-def test_low_confidence_escalates_with_kcc(monkeypatch):
+def test_low_confidence_sends_safe_steps_no_chemical_and_kcc(monkeypatch, tmp_path):
     monkeypatch.setattr(orchestrator, "run", _orch(GOOD.model_copy(update={"confidence": 0.3})))
     sid = "test-escalate-01"
     final = talk(
         sid,
         ("choice", "lang:bn"),
         ("text", "ধানের পাতায় দাগ"),
+        ("choice", "yes"),
+        ("choice", "photo:skip"),
+    )
+    card = next(m["card"] for m in final if m["kind"] == "card")
+    assert card["dose"] == "—"  # no chemical, no dose for an unconfirmed diagnosis
+    texts = [m["text"] for m in final if m["kind"] == "text"]
+    assert config.line("bn", "suspected_kcc") in texts
+    assert not any("TESTFUNGICIDE" in t or "গ্রাম" in t for t in texts)
+    assert "suspected" in (tmp_path / "escalations.jsonl").read_text()  # case goes to an expert
+
+
+def test_low_confidence_with_only_chemical_escalates_with_kcc(monkeypatch):
+    only_chem = GOOD.model_copy(update={"confidence": 0.3, "actions": GOOD.actions[1:]})
+    monkeypatch.setattr(orchestrator, "run", _orch(only_chem))
+    final = talk(
+        "test-escalate-02",
+        ("choice", "lang:hi"),
+        ("text", "धान में धब्बे"),
         ("choice", "yes"),
         ("choice", "photo:skip"),
     )
@@ -131,7 +149,7 @@ def test_two_misses_then_skip_photo_escalates(monkeypatch):
 def test_off_topic_and_emergency_and_delete():
     sid = "test-misc-000001"
     talk(sid, ("choice", "lang:hi"))
-    assert "खेती" in talk(sid, ("text", "mujhe loan chahiye"))[0]["text"]
+    assert talk(sid, ("text", "mujhe loan chahiye"))[0]["text"] == config.line("hi", "off_topic")
     assert "108" in talk(sid, ("text", "bhai ne zeher pi liya"))[0]["text"]
     talk(sid, ("text", "mera data hatao"))
     assert store.sessions.get(sid).language is None  # session wiped
@@ -213,3 +231,52 @@ def test_page_plays_one_voice_at_a_time():
 def test_readback_prompt_corrects_misheard_words_but_adds_no_signs():
     system = readback._system("hi")
     assert "आँख जैसे धब्बे" in system and "never add a sign" in system
+
+
+def test_off_topic_follow_up_is_not_added_to_the_case(monkeypatch):
+    sid = "test-feedback-03"
+    _, calls = _answered(monkeypatch, sid)
+    out = talk(sid, ("text", "who won the cricket loan match"))  # "loan" -> not farming in stub
+    assert out[0]["text"] == config.line("hi", "off_topic")
+    assert len(calls) == 1  # no second diagnosis
+    out = talk(sid, ("text", "पौधे 40 दिन के हैं"))  # real details still work afterwards
+    assert len(calls) == 2 and "cricket" not in calls[1][2]
+
+
+def test_follow_up_about_another_crop_starts_a_new_case(monkeypatch):
+    sid = "test-feedback-04"
+    _, calls = _answered(monkeypatch, sid)
+    monkeypatch.setattr(
+        readback,
+        "extract",
+        lambda text, lang, **kw: ReadbackResult(
+            is_farming=True,
+            crop_key="wheat",
+            slots=Slots(crop="wheat", symptom="yellow stripes"),
+            readback="आप कह रहे हैं कि गेहूँ में पीली धारियाँ हैं।",
+        ),
+    )
+    out = talk(sid, ("text", "गेहूँ में भी पीली धारियाँ हैं"))
+    assert "गेहूँ" in out[0]["text"] and len(calls) == 1  # read back first, no paddy re-diagnosis
+    assert store.sessions.get(sid).crop_key == "wheat"
+
+
+def test_off_topic_slot_correction_is_refused(monkeypatch):
+    sid = "test-fixing-0001"
+    talk(sid, ("choice", "lang:hi"), ("text", "धान में धब्बे"), ("choice", "no"))
+    talk(sid, ("choice", "slot:symptom"))
+    out = talk(sid, ("text", "loan kab milega"))
+    assert out[0]["text"] == config.line("hi", "off_topic")
+    assert store.sessions.get(sid).slots.symptom == "spindle-shaped spots on leaves"
+
+
+def test_model_flagged_poisoning_gets_108_not_off_topic(monkeypatch):
+    monkeypatch.setattr(
+        readback,
+        "extract",
+        lambda text, lang, **kw: ReadbackResult(
+            is_emergency=True, is_farming=False, crop_key="unknown", slots=Slots(), readback="-"
+        ),
+    )
+    out = talk("test-emerg-llm01", ("choice", "lang:hi"), ("text", "भाई ने गलती से दवाई पी ली"))
+    assert out[0]["text"] == config.line("hi", "emergency")

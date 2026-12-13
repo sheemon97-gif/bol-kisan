@@ -20,7 +20,7 @@ SLOT_KEYS = ("crop", "symptom", "since_when")
 KEY_HELP = {
     "ANTHROPIC_API_KEY": "Answers are turned off.",
     "WISPR_API_KEY": "Voice input is turned off; type the message instead.",
-    "ODIA_VOICE_API_KEY": "Odia voice input is turned off; type the message instead.",
+    "ODIA_VOICE_API_KEY": "Server voice is turned off.",
 }
 SCRIPT_TO_LANG = {"bengali": "bn", "odia": "or"}  # Devanagari is shared by bho/hi
 
@@ -73,6 +73,16 @@ def _speak(text: str, lang: str) -> bytes | None:
     return tts.synthesize(text, lang)
 
 
+def _browser_mic(lang: str, out: Out) -> bool:
+    """Server speech-to-text is off or failed. If this language falls back to the browser,
+    tell the simulator to use Chrome's speech recognition from now on."""
+    cfg = config.lang_cfg(lang)
+    if cfg["asr"].get("fallback") != "browser":
+        return False
+    out.items.append({"kind": "mic_fallback", "bcp47": cfg["bcp47"]})
+    return True
+
+
 def _yes_no(lang: str) -> list[tuple[str, str]]:
     return [("yes", config.label(lang, "yes")), ("no", config.label(lang, "no"))]
 
@@ -106,7 +116,11 @@ def handle(session_id: str, msg: Incoming) -> list[dict]:
             return out.items
         out.text(f"🔑 Key not set. {KEY_HELP.get(e.name, '')}".strip(), role="system")
         if e.name in ("WISPR_API_KEY", "ODIA_VOICE_API_KEY"):
-            out.text(config.line(s.language or out.lang, "voice_unavailable"))
+            lang = s.language or out.lang
+            if _browser_mic(lang, out):
+                out.text(config.line(lang, "voice_retry"))
+            else:
+                out.text(config.line(lang, "voice_unavailable"))
     except llm.LLMError as e:
         log.warning("LLM failure: %s", e)
         out.text(escalation.escalate(s, f"llm error: {e}"), speak=True)
@@ -153,6 +167,8 @@ def _handle(s: Session, msg: Incoming, out: Out) -> None:
             key = {"too_short": "too_short", "low_confidence": "rerecord"}.get(
                 res.reason, "voice_unavailable"
             )  # asr_error: service down or no key
+            if key == "voice_unavailable" and _browser_mic(lang, out):
+                key = "voice_retry"  # the next tap on the mic uses Chrome's recognition
             out.text(config.line(lang, key), speak=True)
             return
         text = res.text
@@ -213,6 +229,12 @@ def _handle(s: Session, msg: Incoming, out: Out) -> None:
             )
         elif text and s.focus_slot:
             rb = readback.extract(text, lang, current=s.slots, focus=s.focus_slot)
+            if _emergency(rb, lang, out):
+                return
+            if not rb.is_farming:
+                out.text(config.line(lang, "off_topic"), speak=True)
+                out.text(config.line(lang, "reask_slot", slot=config.label(lang, s.focus_slot)))
+                return
             s.slots, s.crop_key = rb.slots, rb.crop_key
             s.transcript += f"\n{text}"
             s.focus_slot = None
@@ -253,12 +275,21 @@ def _maybe_switch_language(s: Session, text: str, out: Out) -> bool:
     return True
 
 
+def _emergency(rb, lang: str, out: Out) -> bool:
+    """Second net after the word list: the model spotted possible poisoning or injury."""
+    if rb.is_emergency:
+        out.text(config.line(lang, "emergency"), speak=True)
+    return rb.is_emergency
+
+
 def _new_problem(s: Session, text: str, out: Out) -> None:
     lang = s.language
     if not text:
         out.text(config.line(lang, "ask_problem"), speak=True)
         return
     rb = readback.extract(text, lang, vision_signs=s.vision.visible_signs if s.vision else None)
+    if _emergency(rb, lang, out):
+        return
     if not rb.is_farming:
         out.text(config.line(lang, "off_topic"), speak=True)
         return
@@ -373,6 +404,12 @@ def _diagnose(s: Session, out: Out) -> None:
     out.card(reply.card)
     out.audio(reply.voice_text)
     out.text(reply.voice_text)  # everything spoken can also be read
+    if verdict.status == "suspected":
+        # safe steps went out; the case still goes to an expert and the farmer to KCC
+        escalation.escalate(
+            s, "suspected: " + "; ".join(verdict.reasons), {"diagnosis": res.diagnosis.model_dump()}
+        )
+        out.text(config.line(lang, "suspected_kcc"), speak=True)
     _ask_feedback(s, out)
 
 
@@ -411,6 +448,20 @@ def _feedback(s: Session, msg: Incoming, text: str, out: Out) -> None:
     if not text:
         out.text(config.line(lang, "add_context"), speak=True)
         return
-    # Extra details (typed, spoken, or straight after the answer): add them and answer again.
+    # Extra details (typed, spoken, or straight after the answer): add them and answer again,
+    # but only if they are about crops. Off-topic text never reaches the diagnosis.
+    rb = readback.extract(text, lang, open_case=s.slots)
+    if _emergency(rb, lang, out):
+        return
+    if not rb.is_farming:
+        s.step = "adding_context"
+        out.text(config.line(lang, "off_topic"), speak=True)
+        return
+    if rb.crop_key in ("paddy", "wheat", "other") and rb.crop_key != s.crop_key:
+        # a different crop is a new problem, not more detail on this one
+        s.reset_case()
+        s.slots, s.crop_key, s.transcript = rb.slots, rb.crop_key, text
+        _read_back(s, rb.readback, out)
+        return
     s.transcript += f"\nMore details from the farmer: {text}"
     _diagnose(s, out)

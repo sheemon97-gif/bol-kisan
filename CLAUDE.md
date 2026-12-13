@@ -12,8 +12,8 @@ Full scope: `POC_REQUIREMENTS.md`. Behaviour: `docs/PRD.md`. Design: `docs/ARCHI
 - `make test` – pytest
 - `make ingest` – build the RAG index from `data/sources.yaml`
 - `make eval` – run `evals/golden_qa.jsonl`, report misses per language
-- `BOLKISAN_SPEECH_MODE=mock make dev` – run without a Wispr key (typed text only)
-- Speech: Wispr Flow speech-to-text for hi and bn when `WISPR_API_KEY` is set; without it the simulator falls back to Chrome's speech recognition (in the page, sends text). Replies are read aloud by the browser voice (hi-IN / bn-IN); Odia has no browser voice or Chrome recognition, so it uses a server-side Indic speech API (`ODIA_VOICE_API_KEY`) for listening and speaking, and falls back to text only
+- `BOLKISAN_SPEECH_MODE=mock make dev` – run with no speech services (typed text only)
+- Speech: a server-side Indic speech API (`ODIA_VOICE_API_KEY`) listens and speaks for hi, bn and or, routed by `config/languages.yaml`. Hindi and Bengali fall back to Chrome's speech recognition (in the page, sends text) and the browser voice (hi-IN / bn-IN) when the key is missing or the API fails. Odia has no browser fallback, so without the key it is text only. The Wispr Flow adapter stays in `app/speech/asr.py` but no language uses it by default
 
 ## Folder map
 - `app/main.py` routes · `app/pipeline.py` the step machine (channel-agnostic)

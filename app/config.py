@@ -65,8 +65,7 @@ def env(name: str, default: str | None = None) -> str | None:
 # Keys whose absence turns a feature off (shown as "key not set" in the app).
 KEYS = {
     "ANTHROPIC_API_KEY": "answers (read-back, diagnosis, reply)",
-    "WISPR_API_KEY": "voice input (speech-to-text)",
-    "ODIA_VOICE_API_KEY": "Odia voice (listening and replies)",
+    "ODIA_VOICE_API_KEY": "voice for Hindi, Bengali and Odia (listening and replies)",
 }
 
 

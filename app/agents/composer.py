@@ -18,6 +18,8 @@ Use the farmer's own words for inputs (urea, DAP). Keep the voice script to abou
 Input is approved JSON. You may reword, but you must not add any fact, product, dose, number of
 days or quantity that is not in it. Do NOT mention any dose or quantity at all; the app appends
 the dose line itself.
+If "unconfirmed" is true: say it is only a suspected problem, give the safe steps to do now, and
+do not name or suggest any medicine, spray or chemical. The app adds the helpline line itself.
 
 Return:
 - voice_script: problem in one sentence, then the actions in order.
@@ -68,8 +70,12 @@ def source_names(source_ids: list[str], lang: str = "hi") -> str:
 
 def compose(diag: Diagnosis, verdict: SafetyVerdict, lang: str) -> Reply:
     cfg = config.lang_cfg(lang)
+    unconfirmed = verdict.status == "suspected"
     payload = {
-        "diagnosis": diag.diagnosis,
+        # unconfirmed: only the suspected pest name, so no product named in the LLM's
+        # free-text diagnosis can reach the farmer
+        "diagnosis": (diag.pest_or_disease or diag.diagnosis) if unconfirmed else diag.diagnosis,
+        "unconfirmed": unconfirmed,
         "actions": [
             {"kind": a.kind, "text": a.text, "product": a.product} for a in verdict.actions
         ],

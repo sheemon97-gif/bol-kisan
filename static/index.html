@@ -297,10 +297,10 @@ const mic = document.getElementById("mic");
 const presence = document.getElementById("presence");
 let sid;
 let farmerLang = null;     // bcp47 of the language the farmer picked
-let voiceMode = "server";  // "browser" when there is no Wispr key (set from /sim/status)
-let serverVoice = [];      // bcp47 codes the server transcribes itself (Odia)
+let voiceMode = "browser"; // "server" when the server transcribes some language (set from /sim/status)
+let serverVoice = [];      // bcp47 codes the server transcribes itself (Sarvam key set)
 // Record audio for the server, or let Chrome recognise speech in the page?
-function useBrowserRecognition() { return voiceMode === "browser" && !serverVoice.includes(farmerLang); }
+function useBrowserRecognition() { return !serverVoice.includes(farmerLang); }
 const TITLE = { "hi-IN": "बोल किसान", "bn-IN": "বোল কিষাণ", "or-IN": "ବୋଲ କିଷାନ" };
 let saidNoVoice = {};       // say "no voice" once per language, not on every message
 // Every page load is a new farmer, so it always opens on the Hindi / Bengali choice.
@@ -465,6 +465,9 @@ function render(items) {
         });
         speak(m.text, m.bcp47, vn);
       }
+    } else if (m.kind === "mic_fallback") {
+      // Server speech-to-text failed or is off: Chrome listens for this language from now on.
+      serverVoice = serverVoice.filter((c) => c !== m.bcp47);
     } else if (m.kind === "choices") {
       const d = document.createElement("div"); d.className = "choices";
       for (const c of m.choices) {
@@ -669,12 +672,12 @@ mic.addEventListener("click", () => {
 
 // Presenter notes: what is not configured yet, instead of failing later.
 fetch("/sim/status").then((r) => r.json()).then((st) => {
-  voiceMode = st.voice_mode || "server";
+  voiceMode = st.voice_mode || "browser";
   serverVoice = st.server_voice_bcp47 || [];
   const off = Object.entries(st.keys).filter(([, v]) => v !== "set").map(([k]) =>
-    k === "WISPR_API_KEY" && Recognition ? `${k}: key not set, using Chrome speech recognition`
+    k === "ODIA_VOICE_API_KEY" && Recognition ? `${k}: key not set, Chrome listens and speaks for Hindi and Bengali; Odia is text only`
                                          : `${k}: key not set (${st.features[k]} off)`);
-  if (!st.ffmpeg && voiceMode === "server") off.push("ffmpeg not installed (voice input off)");
+  if (!st.ffmpeg) off.push("ffmpeg not installed (voice input off)");
   // Hidden by default (clean demo screen); open /?setup to see what is not configured.
   // A feature used without its key still says "key not set" in the chat.
   if (off.length && new URLSearchParams(location.search).has("setup")) {

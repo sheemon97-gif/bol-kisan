@@ -7,10 +7,13 @@ Wispr Flow REST API (api-docs.wisprflow.ai):
   -> {"id", "text", "detected_language", "total_time", "generated_tokens"}
 No confidence score is returned, so confidence is estimated (see wispr_confidence).
 
-Sarvam AI (docs.sarvam.ai), used for Odia, which Chrome's speech recognition cannot do:
+Sarvam AI (docs.sarvam.ai), used for Hindi, Bengali and Odia (ODIA_VOICE_API_KEY):
   POST https://api.sarvam.ai/speech-to-text, header api-subscription-key
   multipart: file (wav), language_code (od-IN), model (saaras:v4), mode=transcribe
   -> {"request_id", "transcript", "language_code"}. Max 30 s per request.
+
+"browser" in the config means Chrome's speech recognition in the page: it is not a server
+provider, so the chain skips it here and the pipeline tells the page to switch to it.
 """
 
 from __future__ import annotations
@@ -157,6 +160,8 @@ def transcribe(wav: bytes, lang: str) -> ASRResult:
     chain = ["mock"] if config.speech_mode() == "mock" else [cfg["provider"], cfg.get("fallback")]
     errors = []
     for name in filter(None, chain):
+        if name not in PROVIDERS:  # "browser": done in the page, not here
+            continue
         try:
             return PROVIDERS[name](wav, lang)
         except ASRError as e:

@@ -1,6 +1,9 @@
 # Speech routing per language. Switching a provider is a config change, not a code change.
-# ASR providers: wispr | sarvam | mock        TTS providers: browser | syspin | sarvam
-# With no Wispr key the simulator uses Chrome's speech recognition (bcp47 below).
+# ASR providers: sarvam | wispr | mock | browser (Chrome, in the page)
+# TTS providers: sarvam | syspin | browser (the page's built-in voice)
+# Sarvam (ODIA_VOICE_API_KEY) listens and speaks for all three languages. For Hindi and Bengali
+# the browser is the fallback: no key, or Sarvam fails -> Chrome listens and the page speaks.
+# Odia has no Chrome recognition or browser voice, so without the key it is text only.
 # BOLKISAN_SPEECH_MODE=mock overrides every provider with mock (typed text only).
 # Demo languages: Hindi, Bengali and Odia. Bhojpuri lines stay in config/lines.yaml for later.
 default: hi
@@ -21,9 +24,13 @@ languages:
     doc_language: hi
     fallback_language: hi
     asr:
-      provider: wispr
+      provider: sarvam
+      language_code: hi-IN
+      fallback: browser       # Chrome's speech recognition in the page
     tts:
-      provider: browser
+      provider: sarvam
+      language_code: hi-IN
+      fallback: browser       # the page's hi-IN voice
 
   bn:
     name: Bengali
@@ -34,9 +41,13 @@ languages:
     doc_language: bn
     fallback_language: hi
     asr:
-      provider: wispr         # language is always passed: Wispr cannot detect Bengali
+      provider: sarvam
+      language_code: bn-IN
+      fallback: browser       # Chrome's speech recognition in the page
     tts:
-      provider: browser
+      provider: sarvam
+      language_code: bn-IN
+      fallback: browser       # the page's bn-IN voice
 
   or:
     name: Odia

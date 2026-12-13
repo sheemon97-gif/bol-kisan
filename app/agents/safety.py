@@ -70,13 +70,19 @@ def check(
             )
         kept.append(a)
 
+    kept.sort(key=lambda a: ORDER[a.kind])
+    unsure = diag.needs_expert or diag.confidence < CONFIDENCE_THRESHOLD
+    if unsure:
+        # Unconfirmed diagnosis: never a chemical or a dose. Sourced non-chemical steps
+        # still go out, marked "suspected", and the farmer is sent to KCC for the rest.
+        safe = [a for a in kept if a.kind != "chemical"]
+        if len(safe) < len(kept):
+            reasons.append("held back chemical advice: diagnosis not confirmed")
+        if not safe:
+            reasons.append("no non-chemical actions left after checks")
+            return SafetyVerdict(status="block", reasons=reasons)
+        return SafetyVerdict(status="suspected", reasons=reasons, actions=safe)
     if not kept:
         reasons.append("no actions left after checks")
-    blocking = diag.needs_expert or diag.confidence < CONFIDENCE_THRESHOLD or not kept
-    kept.sort(key=lambda a: ORDER[a.kind])
-    return SafetyVerdict(
-        status="block" if blocking else "pass",
-        reasons=reasons,
-        actions=[] if blocking else kept,
-        doses=[] if blocking else doses,
-    )
+        return SafetyVerdict(status="block", reasons=reasons)
+    return SafetyVerdict(status="pass", reasons=reasons, actions=kept, doses=doses)

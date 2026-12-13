@@ -36,21 +36,17 @@ def sim_status() -> dict:
     import shutil
 
     keys = {name: ("set" if config.key_set(name) else "key not set") for name in config.KEYS}
-    voice_in = (
-        config.speech_mode() != "mock"
-        and config.key_set("WISPR_API_KEY")
-        and bool(shutil.which("ffmpeg"))
-    )
+    server_voice = _server_voice_langs()
     return {
         "keys": keys,
         "features": {name: config.KEYS[name] for name in config.KEYS},
-        "voice_input": voice_in,
-        # "server": Wispr transcribes the recording. "browser": no Wispr key (or mock mode), so
-        # the simulator uses Chrome's speech recognition and sends the words as typed text.
-        "voice_mode": "server" if voice_in else "browser",
-        # Languages the server can transcribe itself (e.g. Odia): the simulator
-        # records audio for these even when everything else uses Chrome's recognition.
-        "server_voice_bcp47": _server_voice_langs(),
+        "voice_input": bool(server_voice),
+        # "server": the server transcribes recordings for at least one language.
+        # "browser": no speech key (or mock mode), so Chrome's speech recognition is used.
+        "voice_mode": "server" if server_voice else "browser",
+        # Languages the server transcribes itself (Sarvam with its key set). For the others
+        # the simulator uses Chrome's speech recognition and sends the words as text.
+        "server_voice_bcp47": server_voice,
         "answers": config.key_set("ANTHROPIC_API_KEY"),
         "ffmpeg": bool(shutil.which("ffmpeg")),
         "search": "postgres" if config.env("DATABASE_URL") else "local passages",

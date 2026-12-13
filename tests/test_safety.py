@@ -101,12 +101,51 @@ def test_unsourced_action_is_dropped(tables):
     assert run(diag([a]), tables).status == "block"
 
 
-def test_low_confidence_blocks(tables):
-    assert run(diag([CULTURAL], confidence=0.4), tables).status == "block"
+def test_low_confidence_keeps_only_non_chemical_steps(tables):
+    v = run(diag([CHEM, CULTURAL], confidence=0.4), tables)
+    assert v.status == "suspected"
+    assert [a.kind for a in v.actions] == ["cultural"]
+    assert v.doses == []  # never a dose for an unconfirmed diagnosis
+    assert any("held back chemical" in r for r in v.reasons)
 
 
-def test_needs_expert_blocks(tables):
-    assert run(diag([CULTURAL], needs_expert=True), tables).status == "block"
+def test_needs_expert_keeps_only_non_chemical_steps(tables):
+    v = run(diag([CHEM, CULTURAL], needs_expert=True), tables)
+    assert v.status == "suspected" and v.doses == []
+    assert all(a.kind != "chemical" for a in v.actions)
+
+
+def test_low_confidence_with_only_chemical_blocks(tables):
+    v = run(diag([CHEM], confidence=0.4), tables)
+    assert v.status == "block" and v.actions == [] and v.doses == []
+
+
+def test_low_confidence_unsourced_step_still_dropped(tables):
+    a = CULTURAL.model_copy(update={"source_id": "made-up-source"})
+    assert run(diag([a], confidence=0.4), tables).status == "block"
+
+
+def test_low_confidence_banned_product_still_blocks(tables):
+    a = CULTURAL.model_copy(update={"text": "You can also use testbannedphos."})
+    v = run(diag([a], confidence=0.4), tables)
+    assert v.status == "block" and "banned" in v.reasons[0]
+
+
+def test_suspected_composer_never_sees_free_text_diagnosis(monkeypatch, tables):
+    from app.agents import composer
+
+    seen = {}
+
+    def parse(model, system, user, schema):
+        seen["user"] = user
+        return schema(voice_script="x", card_problem="x", card_action="x")
+
+    monkeypatch.setattr(composer.llm, "parse", parse)
+    d = diag([CULTURAL], confidence=0.4).model_copy(
+        update={"diagnosis": "Maybe blast, spray TESTFUNGICIDE"}
+    )
+    composer.compose(d, run(d, tables), "hi")
+    assert "TESTFUNGICIDE" not in seen["user"] and '"unconfirmed": true' in seen["user"]
 
 
 def test_tank_dose_formatting():

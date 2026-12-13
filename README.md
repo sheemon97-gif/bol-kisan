@@ -23,8 +23,8 @@ All variables are optional and listed with placeholder values in [.env.example](
 | Variable | What it turns on | Without it |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Read-back, photo check, diagnosis and the reply (Claude Sonnet 5.5 and Haiku 5.5) | Language choice works; live answers are off and the chat offers recorded samples instead |
-| `WISPR_API_KEY` | Server speech-to-text for Hindi and Bengali (Wispr Flow) | The page uses Chrome's own speech recognition for Hindi and Bengali |
-| `ODIA_VOICE_API_KEY` | Odia speech-to-text and Odia voice replies (an Indic speech API) | Odia works by typing; replies are shown as text |
+| `ODIA_VOICE_API_KEY` | Speech-to-text and voice replies for Hindi, Bengali and Odia (an Indic speech API) | Hindi and Bengali: Chrome's own speech recognition and the browser voice (also used if the speech API fails). Odia: typing, replies shown as text |
+| `WISPR_API_KEY` | Optional Wispr Flow speech-to-text adapter; used only if `config/languages.yaml` routes a language to `wispr` | Not used by default |
 | `DATABASE_URL` | Postgres + pgvector search, audit and escalation tables (`docker compose --profile db up`) | Keyword search over `data/passages.jsonl`; logs go to `var/*.jsonl` |
 | `BOLKISAN_SPEECH_MODE` | `mock` = typed text only, no speech services | Normal speech routing |
 | `BOLKISAN_ALLOW_UNVERIFIED` | `1` = also use approved-use rows not yet marked `verified=yes` (local demo only) | Only verified rows are used; otherwise the bot escalates |

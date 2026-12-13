@@ -14,12 +14,12 @@ Smallholder farmers in Bihar and Jharkhand (Hindi) and West Bengal (Bengali). Bh
 1. **Choose language**: two buttons (हिन्दी / বাংলা).
 2. **Consent**: the consent line is shown and spoken. "हाँ / হ্যাঁ" or tapping Yes continues. No → nothing is stored.
 3. **Problem**: the farmer records a voice note (1 s – 3 min) or types.
-4. **Transcribe**: Wispr Flow, with the saved language passed explicitly. Confidence < 0.6 → denoise, retry once → otherwise "please re-record".
+4. **Transcribe**: a server-side Indic speech API (Hindi, Bengali, Odia), with the saved language passed explicitly; Hindi and Bengali fall back to Chrome's speech recognition if it is unavailable. Confidence < 0.6 → denoise, retry once → otherwise "please re-record".
 5. **Read-back**: Haiku extracts `{crop, plant_part, symptom, since_when, already_sprayed}` and reads crop + symptom + duration back, then asks "सही है?" / "ঠিক তো?". Yes → step 6. No → "which part is wrong?" (crop / symptom / since when), then only that fact is re-asked. After 2 misses → ask for a photo; skipping it escalates.
 6. **Photo (optional)**: Sonnet vision → visible signs. Blurry → ask for a daylight close-up.
 7. **Diagnose**: the Sonnet orchestrator uses `rag_search` and `check_pesticide`, and submits `{diagnosis, confidence, actions[], source_ids[]}`.
 8. **Safety check (code)**: see `SAFETY.md`. Block → escalation.
-9. **Reply**: spoken aloud by the browser voice (about 60 s) plus a 4-line card: problem / what to do / dose per 15-litre tank + waiting period / source.
+9. **Reply**: spoken aloud by the Indic speech API voice, or the browser voice as the Hindi/Bengali fallback (about 60 s) plus a 4-line card: problem / what to do / dose per 15-litre tank + waiting period / source.
 
 ## Replies
 - Card example (Hindi, illustrative only):

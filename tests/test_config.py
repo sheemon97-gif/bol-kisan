@@ -93,4 +93,13 @@ def test_script_detection():
 
 def test_emergency_and_delete():
     assert intake.is_emergency("hamra bhai zeher pi liya")
+    for t in [
+        "मेरे भाई ने गलती से कीटनाशक पी लिया है",
+        "स्प्रे करने के बाद सांस लेने में दिक्कत",
+        "আমার ভাই কীটনাশক খেয়ে ফেলেছে",
+        "ମୋ ଭାଇ କୀଟନାଶକ ପିଇଦେଇଛି",
+        "ସ୍ପ୍ରେ କଲାପରେ ମୁଣ୍ଡ ବୁଲାଉଛି",
+    ]:
+        assert intake.is_emergency(t), t
+    assert not intake.is_emergency("धान की पत्तियाँ पीली हो रही हैं")
     assert intake.is_delete_request("mera data hatao", "hi")

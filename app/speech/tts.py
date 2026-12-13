@@ -5,7 +5,8 @@ sends a `speak` item and the simulator reads the text aloud with the browser's b
 voice (hi-IN / bn-IN). Provider per language comes from config/languages.yaml:
   browser - no server voice (default for the demo; zero setup)
   syspin  - self-hosted IISc SYSPIN server, POST /synthesize {text, language, voice} -> wav
-  sarvam  - Sarvam AI Bulbul (used for Odia, which has no browser voice). ODIA_VOICE_API_KEY.
+  sarvam  - Sarvam AI Bulbul, for Hindi, Bengali and Odia. ODIA_VOICE_API_KEY. Without the key
+            or on failure, Hindi and Bengali fall back to the browser voice; Odia to text.
             POST https://api.sarvam.ai/text-to-speech, header api-subscription-key,
             {text (<= 2500 chars), language_code e.g. od-IN, model} -> {"audios": [base64 wav]}
 """

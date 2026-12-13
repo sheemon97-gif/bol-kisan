@@ -18,6 +18,9 @@ class Slots(BaseModel):
 
 
 class ReadbackResult(BaseModel):
+    is_emergency: bool = Field(
+        False, description="A person may be poisoned or hurt (e.g. drank pesticide)"
+    )
     is_farming: bool
     crop_key: CropKey
     slots: Slots
@@ -56,7 +59,7 @@ class DoseInfo(BaseModel):
 
 
 class SafetyVerdict(BaseModel):
-    status: Literal["pass", "block"]
+    status: Literal["pass", "suspected", "block"]
     reasons: list[str] = []
     actions: list[Action] = []
     doses: list[DoseInfo] = []

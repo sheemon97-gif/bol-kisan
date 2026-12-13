@@ -9,7 +9,7 @@ FastAPI (app/main.py) ──► pipeline.handle()  (app/pipeline.py, step machin
       ┌───────────────────────┼──────────────────────────────────────────┐
       ▼                       ▼                                          ▼
  speech/convert (ffmpeg)   agents/readback (Haiku)              agents/vision (Sonnet)
- speech/asr (Wispr Flow)        │                                        │
+ speech/asr (Indic speech API)  │                                        │
                                 ▼                                        ▼
                      agents/orchestrator (Sonnet + tools: rag_search, check_pesticide, submit_diagnosis)
                                 │
@@ -20,7 +20,7 @@ FastAPI (app/main.py) ──► pipeline.handle()  (app/pipeline.py, step machin
                      agents/composer (Haiku) + code-built dose/source lines
                                 │
                                 ▼
-                     speech/tts (router) ──► JSON reply: text / speak (browser voice) / audio / card / choices
+                     speech/tts (router) ──► JSON reply: text / speak (browser voice fallback) / audio / card / choices
 ```
 
 The POC runs synchronously inside the request (no queue). WhatsApp in v1 adds `/webhook` → Redis queue → worker that calls the same `pipeline.handle()`.
